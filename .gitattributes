@@ -1,0 +1,11 @@
+# Normalise every text file to LF so content hashes of fixtures and bundled
+# corpora are identical on Windows and Linux checkouts.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.gif binary
+*.npy binary
+*.sqlite3 binary
+*.whl binary
+*.gz binary
+*.zip binary
