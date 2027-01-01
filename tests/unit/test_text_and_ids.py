@@ -94,6 +94,7 @@ def test_lexical_terms_fold_case_accents_plurals_and_split_identifiers() -> None
         "thing",
         "class",
     ]
+    assert lexical_terms("led leads written writes") == ["lead", "lead", "writ", "writ"]
     assert lexical_terms("the of and", remove_stopwords=True) == []
     assert lexical_terms("the status", remove_stopwords=False) == ["the", "status"]
 

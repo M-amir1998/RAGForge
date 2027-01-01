@@ -74,6 +74,15 @@ def fold(text: str) -> str:
 
 
 _VOWELS = frozenset("aeiouy")
+# A few frequent irregular verb forms that suffix stripping cannot relate.
+# Only forms with one obvious base are listed ("left" and "found" are not).
+_IRREGULAR = {
+    "led": "lead", "ran": "run", "wrote": "write", "written": "write", "held": "hold",
+    "built": "build", "made": "make", "took": "take", "taken": "take", "gave": "give",
+    "given": "give", "kept": "keep", "sent": "send", "began": "begin", "begun": "begin",
+    "won": "win", "paid": "pay", "sold": "sell", "bought": "buy", "met": "meet",
+    "knew": "know", "known": "know", "grew": "grow", "grown": "grow", "became": "become",
+}  # fmt: skip
 
 
 @lru_cache(maxsize=50_000)
@@ -83,9 +92,11 @@ def _stem(term: str) -> str:
     Removes plural and simple verb endings (``-s``, ``-es``, ``-ies``, ``-ed``,
     ``-ied``, ``-ing``) and a final ``-e``, so that "retries", "retried",
     "retrying" and "retry" meet, as do "schedule" and "scheduled". It is much
-    more conservative than a Porter stemmer and does not handle irregular
-    forms ("led" vs "lead"). Stems are matching keys, not words.
+    more conservative than a Porter stemmer. A short table maps the most
+    common irregular verb forms ("led" -> "lead"). Stems are matching keys,
+    not words.
     """
+    term = _IRREGULAR.get(term, term)
     if not term.isascii() or not term.isalpha() or len(term) < 4:
         return term
     if term.endswith(("ies", "ied")) and len(term) > 4:
