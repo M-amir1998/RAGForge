@@ -2,18 +2,24 @@
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
+from typing import Any
 
-from pydantic import ValidationError
+from pydantic import BaseModel, ValidationError
 
 from ragforge import registry
 from ragforge.contracts.errors import StrategyError
 from ragforge.contracts.models import MetadataValue
 from ragforge.contracts.protocols import Strategy
 from ragforge.strategies import single_shot
+from ragforge.strategies.adaptive import AdaptiveParams, AdaptiveStrategy
 from ragforge.strategies.advanced import AdvancedParams, AdvancedStrategy
+from ragforge.strategies.agentic import AgenticParams, AgenticStrategy
+from ragforge.strategies.corrective import CorrectiveParams, CorrectiveStrategy
 from ragforge.strategies.graph import GraphParams, GraphStrategy
+from ragforge.strategies.multi_hop import MultiHopParams, MultiHopStrategy
+from ragforge.strategies.self_eval import SelfEvalParams, SelfEvaluatingStrategy
 from ragforge.strategies.single_shot import SingleShotStrategy
 
 
@@ -51,28 +57,36 @@ def _hybrid(params: Mapping[str, MetadataValue]) -> Strategy:
     return single_shot.hybrid()
 
 
-def _advanced(params: Mapping[str, MetadataValue]) -> Strategy:
-    try:
-        return AdvancedStrategy(AdvancedParams.model_validate(dict(params)))
-    except ValidationError as exc:
-        raise _bad_params("advanced", exc) from exc
+def _with_params(
+    name: str, strategy: Callable[[Any], Strategy], model: type[BaseModel]
+) -> registry.StrategyFactory:
+    """Factory that validates the parameter mapping with the strategy's own model."""
+
+    def factory(params: Mapping[str, MetadataValue]) -> Strategy:
+        try:
+            return strategy(model.model_validate(dict(params)))
+        except ValidationError as exc:
+            raise _bad_params(name, exc) from exc
+
+    return factory
 
 
-def _graph(params: Mapping[str, MetadataValue]) -> Strategy:
-    try:
-        return GraphStrategy(GraphParams.model_validate(dict(params)))
-    except ValidationError as exc:
-        raise _bad_params("graph", exc) from exc
+BUILTIN_STRATEGIES: dict[str, registry.StrategyFactory] = {
+    "naive": _naive,
+    "bm25": _bm25,
+    "hybrid": _hybrid,
+    "advanced": _with_params("advanced", AdvancedStrategy, AdvancedParams),
+    "graph": _with_params("graph", GraphStrategy, GraphParams),
+    "corrective": _with_params("corrective", CorrectiveStrategy, CorrectiveParams),
+    "self-eval": _with_params("self-eval", SelfEvaluatingStrategy, SelfEvalParams),
+    "adaptive": _with_params("adaptive", AdaptiveStrategy, AdaptiveParams),
+    "agentic": _with_params("agentic", AgenticStrategy, AgenticParams),
+    "multi-hop": _with_params("multi-hop", MultiHopStrategy, MultiHopParams),
+}
 
 
 def _register_builtins() -> None:
-    for name, factory in (
-        ("naive", _naive),
-        ("bm25", _bm25),
-        ("hybrid", _hybrid),
-        ("advanced", _advanced),
-        ("graph", _graph),
-    ):
+    for name, factory in BUILTIN_STRATEGIES.items():
         if name not in registry.strategies:
             registry.strategies.register(name, factory)
 
@@ -95,10 +109,21 @@ def list_strategies() -> list[StrategyInfo]:
 
 
 __all__ = [
+    "BUILTIN_STRATEGIES",
+    "AdaptiveParams",
+    "AdaptiveStrategy",
     "AdvancedParams",
     "AdvancedStrategy",
+    "AgenticParams",
+    "AgenticStrategy",
+    "CorrectiveParams",
+    "CorrectiveStrategy",
     "GraphParams",
     "GraphStrategy",
+    "MultiHopParams",
+    "MultiHopStrategy",
+    "SelfEvalParams",
+    "SelfEvaluatingStrategy",
     "SingleShotStrategy",
     "StrategyInfo",
     "create_strategy",

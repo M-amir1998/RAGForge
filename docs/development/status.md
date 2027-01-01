@@ -32,8 +32,8 @@ actually run; see the date next to each.
 | M4 Hybrid/advanced retrieval | done | RRF, lexical/MMR/cross-encoder rerankers, rewriting, context assembly |
 | M5 Grounded generation | done | extractive demo, Ollama, OpenAI-compatible, Transformers, replay; citations; abstention; budgets |
 | M6 Graph strategy | done | rule-based entity/relation extraction, bounded traversal, `graph` strategy with ablation switch; LLM extraction and Neo4j deferred |
-| M7 Corrective/self/adaptive | pending | |
-| M8 Agentic/multi-hop | pending | |
+| M7 Corrective/self/adaptive | done | lexical and model graders, bounded correction loop, draft/check/revise/prune, logged routing |
+| M8 Agentic/multi-hop | done | allowlisted read-only tools with rule and model planners; decomposition with bridging; all nine strategies (plus a BM25 baseline) run end to end offline |
 | M9 Evaluation harness | pending | |
 | M10 Real CPU benchmark | pending | |
 | M11 Optional backends/service | pending | |

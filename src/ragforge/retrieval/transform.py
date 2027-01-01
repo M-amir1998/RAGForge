@@ -142,11 +142,11 @@ class RuleDecomposer:
         self.max_parts = max_parts
 
     def transform(self, query: str, ctx: RunContext) -> list[str]:
-        parts = self._split(query.strip())
+        parts = self.split(query.strip())
         ctx.event("transform", self.name, parts=len(parts))
         return parts[: self.max_parts]
 
-    def _split(self, query: str) -> list[str]:
+    def split(self, query: str) -> list[str]:
         pieces = [piece.strip() for piece in _CONJUNCTION.split(query) if piece.strip()]
         if len(pieces) > 1:
             return [piece if piece.endswith("?") else piece + "?" for piece in pieces]
