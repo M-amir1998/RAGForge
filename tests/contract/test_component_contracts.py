@@ -87,8 +87,17 @@ def test_sparse_crud_and_query_semantics(sparse: SparseIndex) -> None:
 
 # --------------------------------------------------------------------------- dense indexes
 
+
+def _qdrant(_: Path) -> DenseIndex:
+    pytest.importorskip("qdrant_client")
+    from ragforge.indexing.qdrant import QdrantDenseIndex, make_client
+
+    return QdrantDenseIndex(make_client(), "contract", len(KEYWORDS))  # in-memory local mode
+
+
 DENSE_FACTORIES: dict[str, Callable[[Path], DenseIndex]] = {
     "numpy": lambda _: NumpyDenseIndex(len(KEYWORDS)),
+    "qdrant(local mode)": _qdrant,
 }
 
 
