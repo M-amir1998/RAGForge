@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import logging
+import os
 import time
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 from types import TracebackType
 
@@ -49,6 +51,8 @@ from ragforge.strategies import create_strategy
 from ragforge.strategies.common import finish
 from ragforge.text.tokenize import make_tokenizer
 
+logger = logging.getLogger("ragforge.pipeline")
+
 
 class RAGPipeline:
     """Index documents and answer questions with a configurable RAG strategy.
@@ -69,6 +73,7 @@ class RAGPipeline:
         self.loaders = loaders
         self._lock = ReadWriteLock()
         self._strategies: dict[tuple[str, tuple[tuple[str, MetadataValue], ...]], Strategy] = {}
+        self._observers: list[Callable[[AnswerResult], None]] = []
         self._closed = False
 
     # ------------------------------------------------------------------ construction
@@ -155,6 +160,14 @@ class RAGPipeline:
     def open(cls, config: PipelineConfig) -> RAGPipeline:
         """Open an existing index for querying; raises ``IndexStateError`` if absent."""
         return cls.from_config(config, create=False)
+
+    def add_observer(self, observer: Callable[[AnswerResult], None]) -> None:
+        """Call ``observer`` with every finished answer (metrics, tracing).
+
+        Observers run after the answer is complete and must not raise; an
+        exception from one is logged and does not affect the caller.
+        """
+        self._observers.append(observer)
 
     # ------------------------------------------------------------------ ingestion
 
@@ -305,38 +318,56 @@ class RAGPipeline:
         chosen = self._strategy(strategy, params)
         ctx = self._context(budget, cancellation)
         with self._lock.read():
+            result = self._answer(cleaned, chosen, ctx)
+        logger.info(
+            "ask run=%s strategy=%s status=%s termination=%s llm_calls=%d latency_ms=%.1f",
+            result.run_id,
+            result.strategy,
+            result.status.value,
+            result.termination,
+            result.usage.llm_calls,
+            result.latency_ms,
+        )
+        for observer in self._observers:
             try:
-                return chosen.answer(cleaned, self.toolbox, ctx)
-            except BudgetExceededError as exc:
-                return finish(
-                    cleaned,
-                    chosen.name,
-                    self.toolbox,
-                    ctx,
-                    status=AnswerStatus.ABSTAINED,
-                    reason=f"budget_exhausted:{exc.resource}",
-                    termination="budget_exhausted",
-                )
-            except OperationCancelledError:
-                return finish(
-                    cleaned,
-                    chosen.name,
-                    self.toolbox,
-                    ctx,
-                    status=AnswerStatus.ERROR,
-                    reason="cancelled",
-                    termination="cancelled",
-                )
-            except ProviderError as exc:
-                return finish(
-                    cleaned,
-                    chosen.name,
-                    self.toolbox,
-                    ctx,
-                    status=AnswerStatus.ERROR,
-                    reason=f"{type(exc).__name__}: {exc}",
-                    termination="provider_error",
-                )
+                observer(result)
+            except Exception:
+                logger.exception("answer observer failed (run %s)", result.run_id)
+        return result
+
+    def _answer(self, question: str, strategy: Strategy, ctx: RunContext) -> AnswerResult:
+        try:
+            return strategy.answer(question, self.toolbox, ctx)
+        except BudgetExceededError as exc:
+            return finish(
+                question,
+                strategy.name,
+                self.toolbox,
+                ctx,
+                status=AnswerStatus.ABSTAINED,
+                reason=f"budget_exhausted:{exc.resource}",
+                termination="budget_exhausted",
+            )
+        except OperationCancelledError:
+            return finish(
+                question,
+                strategy.name,
+                self.toolbox,
+                ctx,
+                status=AnswerStatus.ERROR,
+                reason="cancelled",
+                termination="cancelled",
+            )
+        except ProviderError as exc:
+            return finish(
+                question,
+                strategy.name,
+                self.toolbox,
+                ctx,
+                status=AnswerStatus.ERROR,
+                reason=f"{type(exc).__name__}: {exc}",
+                termination="provider_error",
+            )
 
     # ------------------------------------------------------------------ inspection
 
@@ -354,6 +385,10 @@ class RAGPipeline:
             embedder.clear()
 
     # ------------------------------------------------------------------ lifecycle
+
+    @property
+    def closed(self) -> bool:
+        return self._closed
 
     def _ensure_open(self) -> None:
         if self._closed:
@@ -403,4 +438,13 @@ def _build_chunker(config: PipelineConfig, tokenizer: Tokenizer, embedder: Embed
 def _build_dense(config: PipelineConfig, dimension: int) -> DenseIndex:
     if config.index.dense_backend == "numpy":
         return NumpyDenseIndex(dimension, max_vectors=config.limits.max_chunks)
-    raise ConfigError(f"dense backend {config.index.dense_backend!r} is not available yet")
+    from ragforge.indexing.qdrant import QdrantDenseIndex, make_client
+
+    settings = config.index.qdrant
+    api_key = None
+    if settings.api_key_env:
+        api_key = os.environ.get(settings.api_key_env)
+        if not api_key:
+            raise ConfigError(f"environment variable {settings.api_key_env} is not set")
+    client = make_client(path=settings.path, url=settings.url, api_key=api_key)
+    return QdrantDenseIndex(client, settings.collection, dimension)

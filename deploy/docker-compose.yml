@@ -1,0 +1,86 @@
+# Local deployment profiles. Nothing here is started automatically.
+#
+#   docker compose -f deploy/docker-compose.yml up ragforge            # service only
+#   docker compose -f deploy/docker-compose.yml --profile qdrant up    # + Qdrant
+#   docker compose -f deploy/docker-compose.yml --profile metrics up   # + Prometheus
+#
+# Before starting, build an index on the host in ./demo (or any directory) and
+# point RAGFORGE_PROJECT_DIR at it:
+#   ragforge init --directory demo
+#   ragforge ingest --config demo/ragforge.yaml --input demo/documents
+#
+# All published ports bind to 127.0.0.1. Memory limits are set per service so
+# that one profile fits a 16 GB laptop; do not start every profile at once.
+#
+# STATUS: written but not executed. Docker was not running on the development
+# machine, so these files have not been validated end to end.
+
+name: ragforge
+
+services:
+  ragforge:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: ragforge:dev
+    environment:
+      RAGFORGE_SERVE_CONCURRENCY: "2"
+      RAGFORGE_SERVE_MAX_WAITING: "8"
+      RAGFORGE_SERVE_TIMEOUT: "120"
+      # RAGFORGE_API_TOKEN: set in an .env file next to this compose file, never here
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ${RAGFORGE_PROJECT_DIR:-../demo}:/data
+    ports:
+      - "127.0.0.1:8000:8000"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 1g
+    cpus: 2.0
+    restart: "no"
+    networks: [ragforge]
+
+  qdrant:
+    profiles: [qdrant]
+    image: qdrant/qdrant:v1.12.4
+    volumes:
+      - qdrant-data:/qdrant/storage
+    ports:
+      - "127.0.0.1:6333:6333"
+    mem_limit: 1g
+    cpus: 1.0
+    restart: "no"
+    networks: [ragforge]
+
+  prometheus:
+    profiles: [metrics]
+    image: prom/prometheus:v2.55.1
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=2d
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "127.0.0.1:9090:9090"
+    mem_limit: 512m
+    cpus: 0.5
+    restart: "no"
+    networks: [ragforge]
+
+networks:
+  ragforge:
+    driver: bridge
+
+volumes:
+  # Named volumes are removed only by an explicit
+  #   docker compose -f deploy/docker-compose.yml down --volumes
+  # which affects this project's volumes and nothing else.
+  qdrant-data:
+  prometheus-data:

@@ -5,6 +5,8 @@ loading, no logging configuration. Heavy optional dependencies are imported
 only when a component that needs them is actually used.
 """
 
+import logging
+
 from ragforge._version import __version__
 from ragforge.config import PipelineConfig
 from ragforge.contracts import (
@@ -22,6 +24,9 @@ from ragforge.contracts import (
     RetrievedChunk,
 )
 from ragforge.orchestration import RAGPipeline, Toolbox
+
+# Library convention: no output unless the application configures logging.
+logging.getLogger("ragforge").addHandler(logging.NullHandler())
 
 __all__ = [
     "AnswerResult",

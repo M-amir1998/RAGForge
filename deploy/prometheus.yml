@@ -1,0 +1,9 @@
+# Scrape configuration for the optional "metrics" compose profile.
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: ragforge
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["ragforge:8000"]

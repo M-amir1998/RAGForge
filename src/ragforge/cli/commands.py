@@ -10,7 +10,7 @@ from typing import Any
 from ragforge.cli import doctor as doctor_module
 from ragforge.cli.output import EXIT_FAILURE, EXIT_OK, EXIT_PARTIAL, emit, emit_json
 from ragforge.config.schema import PipelineConfig
-from ragforge.contracts.errors import ConfigError
+from ragforge.contracts.errors import ConfigError, MissingExtraError
 from ragforge.contracts.models import AnswerResult, AnswerStatus, IngestReport, RetrievalResult
 from ragforge.orchestration.pipeline import RAGPipeline
 from ragforge.strategies import list_strategies
@@ -263,3 +263,41 @@ def index_rebuild(args: argparse.Namespace) -> int:
         manifest = pipeline.manifest
     emit(f"Rebuilt search indexes for {manifest.chunk_count} chunks from the store.")
     return EXIT_OK
+
+
+# --------------------------------------------------------------------------- serve
+
+
+def register_serve(sub: Any) -> None:
+    serve = sub.add_parser(
+        "serve",
+        help="run the HTTP API (needs the 'serve' extra)",
+        description=(
+            "Serve an existing index over HTTP. Single process, query-only, loopback by "
+            "default. Limits are set with RAGFORGE_SERVE_CONCURRENCY, "
+            "RAGFORGE_SERVE_MAX_WAITING and RAGFORGE_SERVE_TIMEOUT; setting "
+            "RAGFORGE_API_TOKEN requires that bearer token on /v1 routes."
+        ),
+    )
+    serve.add_argument("--config", "-c", default="ragforge.yaml")
+    serve.add_argument("--host", default="127.0.0.1", help="bind address (default: loopback)")
+    serve.add_argument("--port", type=int, default=8000)
+    serve.set_defaults(handler=_serve)
+
+
+def _serve(args: argparse.Namespace) -> int:
+    try:
+        from ragforge.serving.server import LOOPBACK_HOSTS, run_server
+    except ImportError as exc:
+        raise MissingExtraError("the HTTP API", "serve") from exc
+    from ragforge.telemetry.logging import configure_logging
+
+    config = _config(args)
+    configure_logging()
+    if args.host not in LOOPBACK_HOSTS:
+        emit(
+            "warning: binding to a non-loopback address exposes the API to the network. "
+            "There is no built-in TLS; put an authenticating reverse proxy in front and set "
+            "RAGFORGE_API_TOKEN."
+        )
+    return run_server(config, host=args.host, port=args.port)

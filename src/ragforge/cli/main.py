@@ -115,6 +115,7 @@ def build_parser() -> argparse.ArgumentParser:
     rebuild.set_defaults(handler=commands.index_rebuild)
 
     benchmark_commands.register(sub)
+    commands.register_serve(sub)
     return parser
 
 
