@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="628" height="574" viewBox="0 0 628 574" role="img" aria-label="Latency per query by system. hotpotqa-distractor (validation), n=20 queries, embedding sentence-transformers/all-MiniLM-L6-v2, run hotpotqa-strategies-20270101" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
+<rect width="628" height="574" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-size="15" text-anchor="start" fill="#191919" font-weight="600">Latency per query by system</text>
+<text x="16.0" y="44.0" font-size="11" text-anchor="start" fill="#666666" font-weight="400">hotpotqa-distractor (validation), n=20 queries, embedding sentence-transformers/all-MiniLM-L6-v2, run hotpotqa-strategies-20270101</text>
+<rect x="88.0" y="55.0" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="103.0" y="64.0" font-size="11" text-anchor="start" fill="#666666" font-weight="400">p50</text>
+<rect x="140.2" y="55.0" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="155.2" y="64.0" font-size="11" text-anchor="start" fill="#666666" font-weight="400">p95</text>
+<line x1="88.0" y1="84.0" x2="88.0" y2="534.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="88.0" y="550.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">0.00 ms</text>
+<line x1="203.0" y1="84.0" x2="203.0" y2="534.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="203.0" y="550.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">25.0 ms</text>
+<line x1="318.0" y1="84.0" x2="318.0" y2="534.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="318.0" y="550.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">50.0 ms</text>
+<line x1="433.0" y1="84.0" x2="433.0" y2="534.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="433.0" y="550.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">75.0 ms</text>
+<line x1="548.0" y1="84.0" x2="548.0" y2="534.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="548.0" y="550.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">100 ms</text>
+<text x="318.0" y="568.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">milliseconds (first call per query, single process)</text>
+<text x="78.0" y="112.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">naive</text>
+<path d="M88.0,91.0 h96.5 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-96.5 z" fill="#257de0"><title>naive - p50: 21.9 ms</title></path>
+<text x="194.5" y="103.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">21.9 ms</text>
+<path d="M88.0,109.0 h148.2 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-148.2 z" fill="#f47230"><title>naive - p95: 33.1 ms</title></path>
+<text x="246.2" y="121.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">33.1 ms</text>
+<text x="78.0" y="162.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">hybrid</text>
+<path d="M88.0,141.0 h108.2 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-108.2 z" fill="#257de0"><title>hybrid - p50: 24.4 ms</title></path>
+<text x="206.2" y="153.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">24.4 ms</text>
+<path d="M88.0,159.0 h180.2 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-180.2 z" fill="#f47230"><title>hybrid - p95: 40.0 ms</title></path>
+<text x="278.2" y="171.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">40.0 ms</text>
+<text x="78.0" y="212.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">advanced</text>
+<path d="M88.0,191.0 h290.2 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-290.2 z" fill="#257de0"><title>advanced - p50: 64.0 ms</title></path>
+<text x="388.2" y="203.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">64.0 ms</text>
+<path d="M88.0,209.0 h374.0 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-374.0 z" fill="#f47230"><title>advanced - p95: 82.2 ms</title></path>
+<text x="472.0" y="221.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">82.2 ms</text>
+<text x="78.0" y="262.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">graph</text>
+<path d="M88.0,241.0 h119.2 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-119.2 z" fill="#257de0"><title>graph - p50: 26.8 ms</title></path>
+<text x="217.2" y="253.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">26.8 ms</text>
+<path d="M88.0,259.0 h193.4 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-193.4 z" fill="#f47230"><title>graph - p95: 42.9 ms</title></path>
+<text x="291.4" y="271.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">42.9 ms</text>
+<text x="78.0" y="312.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">corrective</text>
+<path d="M88.0,291.0 h194.3 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-194.3 z" fill="#257de0"><title>corrective - p50: 43.1 ms</title></path>
+<text x="292.3" y="303.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">43.1 ms</text>
+<path d="M88.0,309.0 h293.8 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-293.8 z" fill="#f47230"><title>corrective - p95: 64.7 ms</title></path>
+<text x="391.8" y="321.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">64.7 ms</text>
+<text x="78.0" y="362.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">self-eval</text>
+<path d="M88.0,341.0 h127.4 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-127.4 z" fill="#257de0"><title>self-eval - p50: 28.6 ms</title></path>
+<text x="225.4" y="353.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">28.6 ms</text>
+<path d="M88.0,359.0 h204.1 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-204.1 z" fill="#f47230"><title>self-eval - p95: 45.2 ms</title></path>
+<text x="302.1" y="371.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">45.2 ms</text>
+<text x="78.0" y="412.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">adaptive</text>
+<path d="M88.0,391.0 h163.0 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-163.0 z" fill="#257de0"><title>adaptive - p50: 36.3 ms</title></path>
+<text x="261.0" y="403.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">36.3 ms</text>
+<path d="M88.0,409.0 h310.4 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-310.4 z" fill="#f47230"><title>adaptive - p95: 68.3 ms</title></path>
+<text x="408.4" y="421.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">68.3 ms</text>
+<text x="78.0" y="462.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">agentic</text>
+<path d="M88.0,441.0 h103.0 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-103.0 z" fill="#257de0"><title>agentic - p50: 23.3 ms</title></path>
+<text x="201.0" y="453.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">23.3 ms</text>
+<path d="M88.0,459.0 h142.4 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-142.4 z" fill="#f47230"><title>agentic - p95: 31.8 ms</title></path>
+<text x="240.4" y="471.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">31.8 ms</text>
+<text x="78.0" y="512.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">multi-hop</text>
+<path d="M88.0,491.0 h164.9 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-164.9 z" fill="#257de0"><title>multi-hop - p50: 36.7 ms</title></path>
+<text x="262.9" y="503.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">36.7 ms</text>
+<path d="M88.0,509.0 h278.8 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-278.8 z" fill="#f47230"><title>multi-hop - p95: 61.5 ms</title></path>
+<text x="376.8" y="521.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">61.5 ms</text>
+</svg>

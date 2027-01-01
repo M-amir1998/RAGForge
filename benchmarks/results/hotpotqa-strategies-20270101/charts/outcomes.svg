@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="588" height="430" viewBox="0 0 588 430" role="img" aria-label="Outcome of each run by strategy. hotpotqa-distractor (validation), n=20 queries, embedding sentence-transformers/all-MiniLM-L6-v2, run hotpotqa-strategies-20270101" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
+<rect width="588" height="430" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-size="15" text-anchor="start" fill="#191919" font-weight="600">Outcome of each run by strategy</text>
+<text x="16.0" y="44.0" font-size="11" text-anchor="start" fill="#666666" font-weight="400">hotpotqa-distractor (validation), n=20 queries, embedding sentence-transformers/all-MiniLM-L6-v2, run hotpotqa-strategies-20270101</text>
+<rect x="88.0" y="55.0" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="103.0" y="64.0" font-size="11" text-anchor="start" fill="#666666" font-weight="400">answered</text>
+<rect x="172.2" y="55.0" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="187.2" y="64.0" font-size="11" text-anchor="start" fill="#666666" font-weight="400">partial</text>
+<rect x="250.0" y="55.0" width="10" height="10" rx="2" fill="#00b894"/>
+<text x="265.0" y="64.0" font-size="11" text-anchor="start" fill="#666666" font-weight="400">abstained</text>
+<rect x="340.6" y="55.0" width="10" height="10" rx="2" fill="#f2a600"/>
+<text x="355.6" y="64.0" font-size="11" text-anchor="start" fill="#666666" font-weight="400">error</text>
+<line x1="88.0" y1="84.0" x2="88.0" y2="390.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="318.0" y="424.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">number of questions</text>
+<text x="78.0" y="105.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">naive</text>
+<rect x="88.0" y="91" width="274.0" height="20" rx="2" fill="#257de0"><title>naive - answered: 12</title></rect>
+<text x="225.0" y="105.0" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="400">12</text>
+<rect x="364.0" y="91" width="182.0" height="20" rx="2" fill="#00b894"><title>naive - abstained: 8</title></rect>
+<text x="455.0" y="105.0" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="400">8</text>
+<text x="78.0" y="139.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">hybrid</text>
+<rect x="88.0" y="125" width="343.0" height="20" rx="2" fill="#257de0"><title>hybrid - answered: 15</title></rect>
+<text x="259.5" y="139.0" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="400">15</text>
+<rect x="433.0" y="125" width="113.0" height="20" rx="2" fill="#00b894"><title>hybrid - abstained: 5</title></rect>
+<text x="489.5" y="139.0" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="400">5</text>
+<text x="78.0" y="173.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">advanced</text>
+<rect x="88.0" y="159" width="320.0" height="20" rx="2" fill="#257de0"><title>advanced - answered: 14</title></rect>
+<text x="248.0" y="173.0" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="400">14</text>
+<rect x="410.0" y="159" width="136.0" height="20" rx="2" fill="#00b894"><title>advanced - abstained: 6</title></rect>
+<text x="478.0" y="173.0" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="400">6</text>
+<text x="78.0" y="207.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">graph</text>
+<rect x="88.0" y="193" width="297.0" height="20" rx="2" fill="#257de0"><title>graph - answered: 13</title></rect>
+<text x="236.5" y="207.0" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="400">13</text>
+<rect x="387.0" y="193" width="159.0" height="20" rx="2" fill="#00b894"><title>graph - abstained: 7</title></rect>
+<text x="466.5" y="207.0" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="400">7</text>
+<text x="78.0" y="241.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">corrective</text>
+<rect x="88.0" y="227" width="274.0" height="20" rx="2" fill="#257de0"><title>corrective - answered: 12</title></rect>
+<text x="225.0" y="241.0" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="400">12</text>
+<rect x="364.0" y="227" width="182.0" height="20" rx="2" fill="#00b894"><title>corrective - abstained: 8</title></rect>
+<text x="455.0" y="241.0" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="400">8</text>
+<text x="78.0" y="275.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">self-eval</text>
+<rect x="88.0" y="261" width="343.0" height="20" rx="2" fill="#257de0"><title>self-eval - answered: 15</title></rect>
+<text x="259.5" y="275.0" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="400">15</text>
+<rect x="433.0" y="261" width="113.0" height="20" rx="2" fill="#00b894"><title>self-eval - abstained: 5</title></rect>
+<text x="489.5" y="275.0" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="400">5</text>
+<text x="78.0" y="309.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">adaptive</text>
+<rect x="88.0" y="295" width="366.0" height="20" rx="2" fill="#257de0"><title>adaptive - answered: 16</title></rect>
+<text x="271.0" y="309.0" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="400">16</text>
+<rect x="456.0" y="295" width="90.0" height="20" rx="2" fill="#00b894"><title>adaptive - abstained: 4</title></rect>
+<text x="501.0" y="309.0" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="400">4</text>
+<text x="78.0" y="343.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">agentic</text>
+<rect x="88.0" y="329" width="343.0" height="20" rx="2" fill="#257de0"><title>agentic - answered: 15</title></rect>
+<text x="259.5" y="343.0" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="400">15</text>
+<rect x="433.0" y="329" width="113.0" height="20" rx="2" fill="#00b894"><title>agentic - abstained: 5</title></rect>
+<text x="489.5" y="343.0" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="400">5</text>
+<text x="78.0" y="377.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">multi-hop</text>
+<rect x="88.0" y="363" width="412.0" height="20" rx="2" fill="#257de0"><title>multi-hop - answered: 18</title></rect>
+<text x="294.0" y="377.0" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="400">18</text>
+<rect x="502.0" y="363" width="44.0" height="20" rx="2" fill="#00b894"><title>multi-hop - abstained: 2</title></rect>
+<text x="524.0" y="377.0" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="400">2</text>
+</svg>

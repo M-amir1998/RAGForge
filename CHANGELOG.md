@@ -45,7 +45,9 @@ First development series (`0.1.0.dev0`). Not published to PyPI.
   Prometheus metrics, OpenTelemetry export of recorded traces.
 - CLI: `doctor`, `init`, `ingest`, `ask`, `retrieve`, `strategies list`,
   `index ...`, `benchmark ...`, `data ...`, `serve`.
-- Benchmark results with raw records under `benchmarks/results/`.
+- Benchmark results with raw records under `benchmarks/results/`: SciFact
+  retrieval with real embeddings, and all nine strategies on a HotpotQA
+  sample with recorded Claude responses.
 - Guides, architecture overview, ADRs, research references and licences.
 - Jenkinsfile and the portable `scripts/ci.py` runner; packaging tests that
   install the wheel and sdist into clean environments.

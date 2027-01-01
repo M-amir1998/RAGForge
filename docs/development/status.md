@@ -35,7 +35,7 @@ was actually run on the date given next to it.
 | M7 Corrective/self/adaptive | done | |
 | M8 Agentic/multi-hop | done | all nine strategies plus a BM25 baseline run end to end offline |
 | M9 Evaluation harness | done | metrics, dataset adapters, checksummed fetch, resumable runner, reports, comparison |
-| M10 Real CPU benchmark | SciFact retrieval done; HotpotQA answer run with recorded Claude responses: see handoff.md | |
+| M10 Real CPU benchmark | done | SciFact retrieval with real embeddings; HotpotQA answers for all nine strategies with recorded Claude responses |
 | M11 Optional backends/service | Qdrant (embedded mode) and FastAPI service done and tested. Docker files written, not executed. Neo4j deferred. | |
 | M12 Observability and hardening | done | JSON logging with redaction, Prometheus, OpenTelemetry, injection filter, adversarial fixtures, bounded concurrency |
 | M13 Release candidate | packaging tests pass (wheel and sdist in clean environments, Git-URL install) | |
@@ -72,9 +72,21 @@ are reserved and currently have no tests.
 |---|---|---|
 | `scifact-retrieval-20270101` | BEIR SciFact, full test split (300 queries, 5,183 documents), `all-MiniLM-L6-v2` on CPU, five systems | `benchmarks/results/scifact-retrieval-20270101/` |
 
-Headline numbers (nDCG@10): BM25 0.667, dense 0.648, hybrid RRF 0.704,
+| `hotpotqa-strategies-20270101` | 20 HotpotQA questions, nine strategies, Claude Haiku answers (replayed recording) | `benchmarks/results/hotpotqa-strategies-20270101/` |
+| `hotpotqa-hybrid-sonnet-20270101`, `hotpotqa-hybrid-opus-20270101` | same questions, hybrid strategy, Claude Sonnet / Opus | `benchmarks/results/` |
+| `demo-retrieval-quick-20270101`, `demo-strategies-20270101` | offline fixtures with test components | `benchmarks/results/` |
+
+SciFact headline numbers (nDCG@10): BM25 0.667, dense 0.648, hybrid RRF 0.704,
 hybrid + lexical reranker 0.652, hybrid + cross-encoder 0.712. Index build
 620 s (8.4 documents/s), 35.8 MB on disk, peak process memory 830 MB.
+
+HotpotQA headline numbers (share of answers containing the reference): naive
+0.35, hybrid 0.40, advanced 0.45, graph 0.50, corrective 0.35, self-eval
+0.40, adaptive 0.60, agentic 0.50, multi-hop 0.70. Only multi-hop and
+adaptive differ from hybrid with a bootstrap interval excluding 0. Sonnet and
+Opus on hybrid: 0.45 each. Model responses collected: 196 (Haiku) + 20
+(Sonnet) + 20 (Opus), through 30 Claude Code subagent calls of roughly 50 to
+65 thousand tokens each.
 
 A pilot of the same benchmark before embeddings were batched across
 documents indexed at 8.4 documents/s as well: batching made no measurable

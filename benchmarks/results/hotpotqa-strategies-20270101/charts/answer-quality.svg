@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="628" height="574" viewBox="0 0 628 574" role="img" aria-label="Answer quality by strategy. hotpotqa-distractor (validation), n=20 queries, embedding sentence-transformers/all-MiniLM-L6-v2, run hotpotqa-strategies-20270101 (answerable only)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
+<rect width="628" height="574" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-size="15" text-anchor="start" fill="#191919" font-weight="600">Answer quality by strategy</text>
+<text x="16.0" y="44.0" font-size="11" text-anchor="start" fill="#666666" font-weight="400">hotpotqa-distractor (validation), n=20 queries, embedding sentence-transformers/all-MiniLM-L6-v2, run hotpotqa-strategies-20270101 (answerable only)</text>
+<rect x="88.0" y="55.0" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="103.0" y="64.0" font-size="11" text-anchor="start" fill="#666666" font-weight="400">token F1</text>
+<rect x="172.2" y="55.0" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="187.2" y="64.0" font-size="11" text-anchor="start" fill="#666666" font-weight="400">contains reference</text>
+<line x1="88.0" y1="84.0" x2="88.0" y2="534.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="88.0" y="550.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">0.0%</text>
+<line x1="203.0" y1="84.0" x2="203.0" y2="534.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="203.0" y="550.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">25.0%</text>
+<line x1="318.0" y1="84.0" x2="318.0" y2="534.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="318.0" y="550.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">50.0%</text>
+<line x1="433.0" y1="84.0" x2="433.0" y2="534.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="433.0" y="550.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">75.0%</text>
+<line x1="548.0" y1="84.0" x2="548.0" y2="534.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="548.0" y="550.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">100.0%</text>
+<text x="318.0" y="568.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">mean over answerable questions</text>
+<text x="78.0" y="112.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">naive</text>
+<path d="M88.0,91.0 h33.7 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-33.7 z" fill="#257de0"><title>naive - token F1: 8.2%</title></path>
+<text x="131.7" y="103.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">8.2%</text>
+<path d="M88.0,109.0 h157.0 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-157.0 z" fill="#f47230"><title>naive - contains reference: 35.0%</title></path>
+<text x="255.0" y="121.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">35.0%</text>
+<text x="78.0" y="162.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">hybrid</text>
+<path d="M88.0,141.0 h65.5 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-65.5 z" fill="#257de0"><title>hybrid - token F1: 15.1%</title></path>
+<text x="163.5" y="153.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">15.1%</text>
+<path d="M88.0,159.0 h180.0 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-180.0 z" fill="#f47230"><title>hybrid - contains reference: 40.0%</title></path>
+<text x="278.0" y="171.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">40.0%</text>
+<text x="78.0" y="212.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">advanced</text>
+<path d="M88.0,191.0 h53.8 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-53.8 z" fill="#257de0"><title>advanced - token F1: 12.6%</title></path>
+<text x="151.8" y="203.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">12.6%</text>
+<path d="M88.0,209.0 h203.0 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-203.0 z" fill="#f47230"><title>advanced - contains reference: 45.0%</title></path>
+<text x="301.0" y="221.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">45.0%</text>
+<text x="78.0" y="262.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">graph</text>
+<path d="M88.0,241.0 h54.3 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-54.3 z" fill="#257de0"><title>graph - token F1: 12.7%</title></path>
+<text x="152.3" y="253.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">12.7%</text>
+<path d="M88.0,259.0 h226.0 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-226.0 z" fill="#f47230"><title>graph - contains reference: 50.0%</title></path>
+<text x="324.0" y="271.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">50.0%</text>
+<text x="78.0" y="312.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">corrective</text>
+<path d="M88.0,291.0 h45.6 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-45.6 z" fill="#257de0"><title>corrective - token F1: 10.8%</title></path>
+<text x="143.6" y="303.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">10.8%</text>
+<path d="M88.0,309.0 h157.0 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-157.0 z" fill="#f47230"><title>corrective - contains reference: 35.0%</title></path>
+<text x="255.0" y="321.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">35.0%</text>
+<text x="78.0" y="362.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">self-eval</text>
+<path d="M88.0,341.0 h63.9 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-63.9 z" fill="#257de0"><title>self-eval - token F1: 14.8%</title></path>
+<text x="161.9" y="353.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">14.8%</text>
+<path d="M88.0,359.0 h180.0 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-180.0 z" fill="#f47230"><title>self-eval - contains reference: 40.0%</title></path>
+<text x="278.0" y="371.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">40.0%</text>
+<text x="78.0" y="412.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">adaptive</text>
+<path d="M88.0,391.0 h57.8 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-57.8 z" fill="#257de0"><title>adaptive - token F1: 13.4%</title></path>
+<text x="155.8" y="403.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">13.4%</text>
+<path d="M88.0,409.0 h272.0 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-272.0 z" fill="#f47230"><title>adaptive - contains reference: 60.0%</title></path>
+<text x="370.0" y="421.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">60.0%</text>
+<text x="78.0" y="462.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">agentic</text>
+<path d="M88.0,441.0 h63.9 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-63.9 z" fill="#257de0"><title>agentic - token F1: 14.8%</title></path>
+<text x="161.9" y="453.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">14.8%</text>
+<path d="M88.0,459.0 h226.0 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-226.0 z" fill="#f47230"><title>agentic - contains reference: 50.0%</title></path>
+<text x="324.0" y="471.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">50.0%</text>
+<text x="78.0" y="512.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">multi-hop</text>
+<path d="M88.0,491.0 h62.2 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-62.2 z" fill="#257de0"><title>multi-hop - token F1: 14.4%</title></path>
+<text x="160.2" y="503.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">14.4%</text>
+<path d="M88.0,509.0 h318.0 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-318.0 z" fill="#f47230"><title>multi-hop - contains reference: 70.0%</title></path>
+<text x="416.0" y="521.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">70.0%</text>
+</svg>

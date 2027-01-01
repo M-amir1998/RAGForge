@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="562" height="158" viewBox="0 0 562 158" role="img" aria-label="Outcome of each run by strategy. hotpotqa-distractor (validation), n=20 queries, embedding sentence-transformers/all-MiniLM-L6-v2, run hotpotqa-hybrid-sonnet-20270101" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
+<rect width="562" height="158" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-size="15" text-anchor="start" fill="#191919" font-weight="600">Outcome of each run by strategy</text>
+<text x="16.0" y="44.0" font-size="11" text-anchor="start" fill="#666666" font-weight="400">hotpotqa-distractor (validation), n=20 queries, embedding sentence-transformers/all-MiniLM-L6-v2, run hotpotqa-hybrid-sonnet-20270101</text>
+<rect x="62.4" y="55.0" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="77.4" y="64.0" font-size="11" text-anchor="start" fill="#666666" font-weight="400">answered</text>
+<rect x="146.6" y="55.0" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="161.6" y="64.0" font-size="11" text-anchor="start" fill="#666666" font-weight="400">partial</text>
+<rect x="224.4" y="55.0" width="10" height="10" rx="2" fill="#00b894"/>
+<text x="239.4" y="64.0" font-size="11" text-anchor="start" fill="#666666" font-weight="400">abstained</text>
+<rect x="315.0" y="55.0" width="10" height="10" rx="2" fill="#f2a600"/>
+<text x="330.0" y="64.0" font-size="11" text-anchor="start" fill="#666666" font-weight="400">error</text>
+<line x1="62.4" y1="84.0" x2="62.4" y2="118.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="292.4" y="152.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">number of questions</text>
+<text x="52.4" y="105.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">hybrid</text>
+<rect x="62.4" y="91" width="320.0" height="20" rx="2" fill="#257de0"><title>hybrid - answered: 14</title></rect>
+<text x="222.4" y="105.0" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="400">14</text>
+<rect x="384.4" y="91" width="136.0" height="20" rx="2" fill="#00b894"><title>hybrid - abstained: 6</title></rect>
+<text x="452.4" y="105.0" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="400">6</text>
+</svg>
