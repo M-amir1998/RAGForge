@@ -11,6 +11,7 @@ provenance and hash, query ids, environment, Git commit), raw per-query
 | `scifact-retrieval-20270101` | real embeddings, public dataset | retrieval quality and latency of BM25, dense, hybrid and reranked hybrid on BEIR SciFact |
 | `hotpotqa-strategies-20270101` | real embeddings; Claude Haiku answers replayed from a recording | answer quality, evidence coverage and cost of the nine strategies on 20 HotpotQA questions |
 | `hotpotqa-hybrid-sonnet-20270101`, `hotpotqa-hybrid-opus-20270101` | same questions, hybrid strategy, Claude Sonnet / Opus answers | generator comparison; see `hotpotqa-haiku-vs-sonnet.md` and `hotpotqa-haiku-vs-opus.md` |
+| `hotpotqa-ablations-20270101` | same questions and recording | each strategy with its mechanism on and off; the off variants coincide with plain hybrid |
 | `demo-retrieval-quick-20270101` | offline fixture, test embedder | that the retrieval benchmark path works; regression numbers only |
 | `demo-strategies-20270101` | offline fixture, test embedder and extractive demo generator | that all strategies run end to end with citations, abstention and routing; regression numbers only |
 

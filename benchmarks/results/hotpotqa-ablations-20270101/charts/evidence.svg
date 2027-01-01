@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="885" height="674" viewBox="0 0 885 674" role="img" aria-label="Gold evidence in the final context. hotpotqa-distractor (validation), n=20 queries, embedding sentence-transformers/all-MiniLM-L6-v2, run hotpotqa-ablations-20270101 (answerable only)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
+<rect width="885" height="674" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-size="15" text-anchor="start" fill="#191919" font-weight="600">Gold evidence in the final context</text>
+<text x="16.0" y="44.0" font-size="11" text-anchor="start" fill="#666666" font-weight="400">hotpotqa-distractor (validation), n=20 queries, embedding sentence-transformers/all-MiniLM-L6-v2, run hotpotqa-ablations-20270101 (answerable only)</text>
+<rect x="132.8" y="55.0" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="147.8" y="64.0" font-size="11" text-anchor="start" fill="#666666" font-weight="400">gold documents found</text>
+<rect x="293.8" y="55.0" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="308.8" y="64.0" font-size="11" text-anchor="start" fill="#666666" font-weight="400">all gold documents found</text>
+<line x1="132.8" y1="84.0" x2="132.8" y2="634.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="132.8" y="650.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">0.0%</text>
+<line x1="247.8" y1="84.0" x2="247.8" y2="634.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="247.8" y="650.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">25.0%</text>
+<line x1="362.8" y1="84.0" x2="362.8" y2="634.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="362.8" y="650.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">50.0%</text>
+<line x1="477.8" y1="84.0" x2="477.8" y2="634.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="477.8" y="650.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">75.0%</text>
+<line x1="592.8" y1="84.0" x2="592.8" y2="634.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="592.8" y="650.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">100.0%</text>
+<text x="362.8" y="668.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">share of questions / of gold documents</text>
+<text x="122.8" y="112.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">hybrid</text>
+<path d="M132.8,91.0 h341.0 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-341.0 z" fill="#257de0"><title>hybrid - gold documents found: 75.0%</title></path>
+<text x="483.8" y="103.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">75.0%</text>
+<path d="M132.8,109.0 h249.0 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-249.0 z" fill="#f47230"><title>hybrid - all gold documents found: 55.0%</title></path>
+<text x="391.8" y="121.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">55.0%</text>
+<text x="122.8" y="162.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">graph-on</text>
+<path d="M132.8,141.0 h318.0 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-318.0 z" fill="#257de0"><title>graph-on - gold documents found: 70.0%</title></path>
+<text x="460.8" y="153.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">70.0%</text>
+<path d="M132.8,159.0 h226.0 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-226.0 z" fill="#f47230"><title>graph-on - all gold documents found: 50.0%</title></path>
+<text x="368.8" y="171.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">50.0%</text>
+<text x="122.8" y="212.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">graph-off</text>
+<path d="M132.8,191.0 h341.0 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-341.0 z" fill="#257de0"><title>graph-off - gold documents found: 75.0%</title></path>
+<text x="483.8" y="203.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">75.0%</text>
+<path d="M132.8,209.0 h249.0 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-249.0 z" fill="#f47230"><title>graph-off - all gold documents found: 55.0%</title></path>
+<text x="391.8" y="221.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">55.0%</text>
+<text x="122.8" y="262.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">corrective-on</text>
+<path d="M132.8,241.0 h341.0 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-341.0 z" fill="#257de0"><title>corrective-on - gold documents found: 75.0%</title></path>
+<text x="483.8" y="253.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">75.0%</text>
+<path d="M132.8,259.0 h249.0 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-249.0 z" fill="#f47230"><title>corrective-on - all gold documents found: 55.0%</title></path>
+<text x="391.8" y="271.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">55.0%</text>
+<text x="122.8" y="312.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">corrective-off</text>
+<path d="M132.8,291.0 h341.0 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-341.0 z" fill="#257de0"><title>corrective-off - gold documents found: 75.0%</title></path>
+<text x="483.8" y="303.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">75.0%</text>
+<path d="M132.8,309.0 h249.0 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-249.0 z" fill="#f47230"><title>corrective-off - all gold documents found: 55.0%</title></path>
+<text x="391.8" y="321.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">55.0%</text>
+<text x="122.8" y="362.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">self-check-on</text>
+<path d="M132.8,341.0 h341.0 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-341.0 z" fill="#257de0"><title>self-check-on - gold documents found: 75.0%</title></path>
+<text x="483.8" y="353.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">75.0%</text>
+<path d="M132.8,359.0 h249.0 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-249.0 z" fill="#f47230"><title>self-check-on - all gold documents found: 55.0%</title></path>
+<text x="391.8" y="371.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">55.0%</text>
+<text x="122.8" y="412.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">self-check-off</text>
+<path d="M132.8,391.0 h341.0 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-341.0 z" fill="#257de0"><title>self-check-off - gold documents found: 75.0%</title></path>
+<text x="483.8" y="403.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">75.0%</text>
+<path d="M132.8,409.0 h249.0 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-249.0 z" fill="#f47230"><title>self-check-off - all gold documents found: 55.0%</title></path>
+<text x="391.8" y="421.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">55.0%</text>
+<text x="122.8" y="462.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">adaptive-routing</text>
+<path d="M132.8,441.0 h375.5 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-375.5 z" fill="#257de0"><title>adaptive-routing - gold documents found: 82.5%</title></path>
+<text x="518.3" y="453.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">82.5%</text>
+<path d="M132.8,459.0 h318.0 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-318.0 z" fill="#f47230"><title>adaptive-routing - all gold documents found: 70.0%</title></path>
+<text x="460.8" y="471.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">70.0%</text>
+<text x="122.8" y="512.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">fixed-single-step</text>
+<path d="M132.8,491.0 h341.0 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-341.0 z" fill="#257de0"><title>fixed-single-step - gold documents found: 75.0%</title></path>
+<text x="483.8" y="503.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">75.0%</text>
+<path d="M132.8,509.0 h249.0 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-249.0 z" fill="#f47230"><title>fixed-single-step - all gold documents found: 55.0%</title></path>
+<text x="391.8" y="521.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">55.0%</text>
+<text x="122.8" y="562.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">multi-hop-on</text>
+<path d="M132.8,541.0 h398.5 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-398.5 z" fill="#257de0"><title>multi-hop-on - gold documents found: 87.5%</title></path>
+<text x="541.3" y="553.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">87.5%</text>
+<path d="M132.8,559.0 h364.0 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-364.0 z" fill="#f47230"><title>multi-hop-on - all gold documents found: 80.0%</title></path>
+<text x="506.8" y="571.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">80.0%</text>
+<text x="122.8" y="612.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">multi-hop-off</text>
+<path d="M132.8,591.0 h341.0 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-341.0 z" fill="#257de0"><title>multi-hop-off - gold documents found: 75.0%</title></path>
+<text x="483.8" y="603.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">75.0%</text>
+<path d="M132.8,609.0 h249.0 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-249.0 z" fill="#f47230"><title>multi-hop-off - all gold documents found: 55.0%</title></path>
+<text x="391.8" y="621.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">55.0%</text>
+</svg>

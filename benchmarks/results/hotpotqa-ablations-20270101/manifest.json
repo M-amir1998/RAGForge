@@ -1,0 +1,641 @@
+{
+  "completed_at": "2027-01-01T03:18:45+00:00",
+  "config": {
+    "baseline": "hybrid",
+    "dataset": {
+      "max_documents": null,
+      "max_queries": 20,
+      "name": "hotpotqa",
+      "path": null,
+      "seed": 7,
+      "split": "test"
+    },
+    "description": "Mechanism on/off pairs (graph expansion, correction, self-check, routing, multi-hop iteration) on the seeded 20-question HotpotQA sample, replayed from recorded Claude Haiku responses.",
+    "index_cache": ".ragforge/index-cache",
+    "k_values": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "latency_repeats": 2,
+    "mode": "answer",
+    "name": "hotpotqa-ablations",
+    "pipeline": {
+      "budget": {
+        "max_llm_calls": 8,
+        "max_retrieval_calls": 12,
+        "max_seconds": 300
+      },
+      "chunking": {
+        "chunk_tokens": 200,
+        "overlap_tokens": 20,
+        "strategy": "recursive"
+      },
+      "context": {
+        "max_evidence_items": 4,
+        "max_evidence_tokens": 700
+      },
+      "embedding": {
+        "batch_size": 16,
+        "model": "sentence-transformers/all-MiniLM-L6-v2",
+        "provider": "sentence-transformers",
+        "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "threads": 4
+      },
+      "generation": {
+        "max_output_tokens": 160,
+        "model": "claude-haiku (Claude Code subagent)",
+        "provider": "replay",
+        "replay_path": "benchmarks/recordings/hotpotqa-haiku.jsonl"
+      },
+      "graph": {
+        "enabled": true,
+        "max_hops": 1
+      },
+      "retrieval": {
+        "candidate_k": 20,
+        "top_k": 4
+      }
+    },
+    "retrieval_depth": 30,
+    "schema_version": 1,
+    "systems": [
+      {
+        "description": "",
+        "latency_repeats": null,
+        "name": "hybrid",
+        "overrides": {},
+        "params": {},
+        "retriever": null,
+        "strategy": "hybrid"
+      },
+      {
+        "description": "",
+        "latency_repeats": null,
+        "name": "graph-on",
+        "overrides": {},
+        "params": {},
+        "retriever": null,
+        "strategy": "graph"
+      },
+      {
+        "description": "same seeds, no graph expansion",
+        "latency_repeats": null,
+        "name": "graph-off",
+        "overrides": {},
+        "params": {
+          "expand": false
+        },
+        "retriever": null,
+        "strategy": "graph"
+      },
+      {
+        "description": "",
+        "latency_repeats": null,
+        "name": "corrective-on",
+        "overrides": {},
+        "params": {
+          "grader": "llm"
+        },
+        "retriever": null,
+        "strategy": "corrective"
+      },
+      {
+        "description": "retrieval is graded but never corrected",
+        "latency_repeats": null,
+        "name": "corrective-off",
+        "overrides": {},
+        "params": {
+          "correct": false,
+          "grader": "llm"
+        },
+        "retriever": null,
+        "strategy": "corrective"
+      },
+      {
+        "description": "",
+        "latency_repeats": null,
+        "name": "self-check-on",
+        "overrides": {},
+        "params": {
+          "verifier": "llm"
+        },
+        "retriever": null,
+        "strategy": "self-eval"
+      },
+      {
+        "description": "the draft is returned unchecked",
+        "latency_repeats": null,
+        "name": "self-check-off",
+        "overrides": {},
+        "params": {
+          "check": false
+        },
+        "retriever": null,
+        "strategy": "self-eval"
+      },
+      {
+        "description": "",
+        "latency_repeats": null,
+        "name": "adaptive-routing",
+        "overrides": {},
+        "params": {
+          "decompose": "llm",
+          "router": "llm"
+        },
+        "retriever": null,
+        "strategy": "adaptive"
+      },
+      {
+        "description": "every question forced onto the single-step route",
+        "latency_repeats": null,
+        "name": "fixed-single-step",
+        "overrides": {},
+        "params": {
+          "force": "single_step"
+        },
+        "retriever": null,
+        "strategy": "adaptive"
+      },
+      {
+        "description": "",
+        "latency_repeats": null,
+        "name": "multi-hop-on",
+        "overrides": {},
+        "params": {
+          "decompose": "llm"
+        },
+        "retriever": null,
+        "strategy": "multi-hop"
+      },
+      {
+        "description": "single retrieval with the original question",
+        "latency_repeats": null,
+        "name": "multi-hop-off",
+        "overrides": {},
+        "params": {
+          "iterate": false
+        },
+        "retriever": null,
+        "strategy": "multi-hop"
+      }
+    ],
+    "warmup_queries": 2
+  },
+  "dataset": {
+    "content_hash": "22fe91fea3fd7d30",
+    "document_count": 200,
+    "license": "CC BY-SA 4.0",
+    "name": "hotpotqa-distractor",
+    "notes": [
+      "Seeded sample of 20 of 7405 development questions (seed 7).",
+      "Shared corpus = union of the 10 paragraphs of each sampled question. Bounded candidate retrieval; not comparable to distractor or full-wiki leaderboards.",
+      "Gold supporting paragraph titles are used for scoring only."
+    ],
+    "query_count": 20,
+    "revision": "sha256:c20b638ca82b21d04fe12e14ff417ad05153d4d215a65de54497fca4e972f7c6",
+    "sampling_seed": 7,
+    "source": "https://hotpotqa.github.io/ (development set, distractor setting)",
+    "split": "validation"
+  },
+  "description": "Mechanism on/off pairs (graph expansion, correction, self-check, routing, multi-hop iteration) on the seeded 20-question HotpotQA sample, replayed from recorded Claude Haiku responses.",
+  "environment": {
+    "cpu_count": 12,
+    "device": "cpu",
+    "machine": "AMD64",
+    "memory_gb": 16.8,
+    "packages": {
+      "PyYAML": "6.0.5",
+      "numpy": "2.6.0",
+      "psutil": "7.2.2",
+      "pydantic": "2.14.4",
+      "qdrant-client": "1.21.0",
+      "sentence-transformers": "6.3.0",
+      "torch": "2.16.0",
+      "transformers": "5.27.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "python": "3.12.13",
+    "ragforge": "0.1.0.dev0"
+  },
+  "fingerprint": "104d78509ea4634d",
+  "git": {
+    "commit": "4336d8a76013194df395c165d81c2ba1bd1e3c39",
+    "dirty": false
+  },
+  "index": {
+    "chunking": {
+      "name": "recursive",
+      "params": {
+        "chunk_tokens": 200,
+        "overlap_tokens": 20
+      },
+      "tokenizer": "regex-v1",
+      "version": 1
+    },
+    "chunks": 206,
+    "content_version": "8b609acf02c03138",
+    "documents": 200,
+    "documents_embedded": 0,
+    "documents_per_second": null,
+    "embedding": {
+      "dimension": 384,
+      "kind": "neural",
+      "name": "sentence-transformers/all-MiniLM-L6-v2",
+      "normalized": true,
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+    },
+    "generator": {
+      "kind": "replay",
+      "model": "claude-haiku (Claude Code subagent)",
+      "provider": "replay",
+      "revision": null
+    },
+    "index_bytes": 807690,
+    "ingest_seconds": 9.811,
+    "reused_existing_index": true,
+    "rss_after_bytes": 730963968,
+    "rss_before_bytes": 290238464
+  },
+  "mode": "answer",
+  "name": "hotpotqa-ablations",
+  "passes": 1,
+  "peak_rss_bytes": 1551011840,
+  "pipeline": {
+    "budget": {
+      "max_llm_calls": 8,
+      "max_prompt_tokens": 24000,
+      "max_retrieval_calls": 12,
+      "max_seconds": 300.0,
+      "max_tool_calls": 16
+    },
+    "chunking": {
+      "chunk_tokens": 200,
+      "overlap_tokens": 20,
+      "semantic_threshold": 0.35,
+      "strategy": "recursive",
+      "tokenizer": "regex"
+    },
+    "context": {
+      "compress": false,
+      "injection_filter": "drop",
+      "max_evidence_items": 4,
+      "max_evidence_tokens": 700,
+      "parent_expansion": false,
+      "redundancy_threshold": 0.9
+    },
+    "embedding": {
+      "batch_size": 16,
+      "dimension": 384,
+      "document_prefix": "",
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "provider": "sentence-transformers",
+      "query_cache_size": 1024,
+      "query_prefix": "",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "threads": 4
+    },
+    "generation": {
+      "api_key_env": null,
+      "base_url": null,
+      "context_window": 4096,
+      "input_price_per_mtok": null,
+      "max_output_tokens": 160,
+      "max_retries": 2,
+      "model": "claude-haiku (Claude Code subagent)",
+      "output_price_per_mtok": null,
+      "provider": "replay",
+      "replay_path": "benchmarks/recordings/hotpotqa-haiku.jsonl",
+      "seed": 0,
+      "temperature": 0.0,
+      "threads": 4,
+      "timeout_seconds": 120.0
+    },
+    "graph": {
+      "enabled": true,
+      "extractor": "rule",
+      "max_entities_per_chunk": 24,
+      "max_expanded_chunks": 12,
+      "max_hops": 1,
+      "max_neighbors_per_node": 8,
+      "max_nodes": 200000
+    },
+    "limits": {
+      "max_answer_chars": 8000,
+      "max_chunks": 250000,
+      "max_documents": 50000,
+      "max_file_bytes": 5000000,
+      "max_query_chars": 2000
+    },
+    "privacy": {
+      "record_content": false
+    },
+    "reranking": {
+      "batch_size": 16,
+      "candidates": 20,
+      "mmr_lambda": 0.7,
+      "model": null,
+      "provider": "none",
+      "revision": null
+    },
+    "retrieval": {
+      "bm25": {
+        "b": 0.75,
+        "k1": 1.2,
+        "remove_stopwords": true
+      },
+      "candidate_k": 20,
+      "dense_weight": 1.0,
+      "rrf_k": 60,
+      "sparse_weight": 1.0,
+      "top_k": 4
+    },
+    "schema_version": 1,
+    "strategy": {
+      "name": "hybrid",
+      "params": {}
+    }
+  },
+  "query_ids": [
+    "5a737e4655429908901be2cc",
+    "5a749e1855429979e28829c3",
+    "5a75462d5542996c70cfaed3",
+    "5a762a645542992d0ec0603d",
+    "5a764c0b55429976ec32bd89",
+    "5a77671255429966f1a36d21",
+    "5a77a8b45542995d83181253",
+    "5a7c00a55542996dd594b87e",
+    "5a8099935542996402f6a58b",
+    "5a82a55955429966c78a6a70",
+    "5a89ddf25542992e4fca83ff",
+    "5a8c9641554299585d9e36f5",
+    "5a8f141e55429918e830d181",
+    "5ab1d49b554299722f9b4c8e",
+    "5ab2d28b55429916697740ee",
+    "5ab8633c55429919ba4e22d6",
+    "5aba8f1b55429955dce3ee85",
+    "5abdd0f15542991f6610604d",
+    "5ac3adc35542995ef918c1e2",
+    "5ae377415542992e3233c40a"
+  ],
+  "run_id": "hotpotqa-ablations-20270101",
+  "schema_version": 1,
+  "started_at": "2027-01-01T03:18:24+00:00",
+  "status": "completed",
+  "systems": {
+    "adaptive-routing": {
+      "description": "",
+      "errors_in_this_pass": 0,
+      "generator": {
+        "kind": "replay",
+        "model": "claude-haiku (Claude Code subagent)",
+        "provider": "replay",
+        "revision": null
+      },
+      "index_load_seconds": 0.327,
+      "overrides": {},
+      "params": {
+        "decompose": "llm",
+        "router": "llm"
+      },
+      "passes": 1,
+      "queries_run": 20,
+      "queries_run_total": 20,
+      "rss_bytes": 765816832,
+      "target": "adaptive",
+      "wall_seconds": 1.547,
+      "wall_seconds_total": 1.547,
+      "warmup_seconds": 0.0
+    },
+    "corrective-off": {
+      "description": "retrieval is graded but never corrected",
+      "errors_in_this_pass": 0,
+      "generator": {
+        "kind": "replay",
+        "model": "claude-haiku (Claude Code subagent)",
+        "provider": "replay",
+        "revision": null
+      },
+      "index_load_seconds": 0.325,
+      "overrides": {},
+      "params": {
+        "correct": false,
+        "grader": "llm"
+      },
+      "passes": 1,
+      "queries_run": 20,
+      "queries_run_total": 20,
+      "rss_bytes": 1248956416,
+      "target": "corrective",
+      "wall_seconds": 0.9,
+      "wall_seconds_total": 0.9,
+      "warmup_seconds": 0.0
+    },
+    "corrective-on": {
+      "description": "",
+      "errors_in_this_pass": 0,
+      "generator": {
+        "kind": "replay",
+        "model": "claude-haiku (Claude Code subagent)",
+        "provider": "replay",
+        "revision": null
+      },
+      "index_load_seconds": 0.463,
+      "overrides": {},
+      "params": {
+        "grader": "llm"
+      },
+      "passes": 1,
+      "queries_run": 20,
+      "queries_run_total": 20,
+      "rss_bytes": 1144815616,
+      "target": "corrective",
+      "wall_seconds": 1.243,
+      "wall_seconds_total": 1.243,
+      "warmup_seconds": 0.0
+    },
+    "fixed-single-step": {
+      "description": "every question forced onto the single-step route",
+      "errors_in_this_pass": 0,
+      "generator": {
+        "kind": "replay",
+        "model": "claude-haiku (Claude Code subagent)",
+        "provider": "replay",
+        "revision": null
+      },
+      "index_load_seconds": 0.303,
+      "overrides": {},
+      "params": {
+        "force": "single_step"
+      },
+      "passes": 1,
+      "queries_run": 20,
+      "queries_run_total": 20,
+      "rss_bytes": 867831808,
+      "target": "adaptive",
+      "wall_seconds": 0.764,
+      "wall_seconds_total": 0.764,
+      "warmup_seconds": 0.0
+    },
+    "graph-off": {
+      "description": "same seeds, no graph expansion",
+      "errors_in_this_pass": 0,
+      "generator": {
+        "kind": "replay",
+        "model": "claude-haiku (Claude Code subagent)",
+        "provider": "replay",
+        "revision": null
+      },
+      "index_load_seconds": 0.393,
+      "overrides": {},
+      "params": {
+        "expand": false
+      },
+      "passes": 1,
+      "queries_run": 20,
+      "queries_run_total": 20,
+      "rss_bytes": 1044135936,
+      "target": "graph",
+      "wall_seconds": 0.812,
+      "wall_seconds_total": 0.812,
+      "warmup_seconds": 0.0
+    },
+    "graph-on": {
+      "description": "",
+      "errors_in_this_pass": 0,
+      "generator": {
+        "kind": "replay",
+        "model": "claude-haiku (Claude Code subagent)",
+        "provider": "replay",
+        "revision": null
+      },
+      "index_load_seconds": 0.362,
+      "overrides": {},
+      "params": {},
+      "passes": 1,
+      "queries_run": 20,
+      "queries_run_total": 20,
+      "rss_bytes": 944775168,
+      "target": "graph",
+      "wall_seconds": 0.812,
+      "wall_seconds_total": 0.812,
+      "warmup_seconds": 0.0
+    },
+    "hybrid": {
+      "description": "",
+      "errors_in_this_pass": 0,
+      "generator": {
+        "kind": "replay",
+        "model": "claude-haiku (Claude Code subagent)",
+        "provider": "replay",
+        "revision": null
+      },
+      "index_load_seconds": 0.354,
+      "overrides": {},
+      "params": {},
+      "passes": 1,
+      "queries_run": 20,
+      "queries_run_total": 20,
+      "rss_bytes": 840617984,
+      "target": "hybrid",
+      "wall_seconds": 0.768,
+      "wall_seconds_total": 0.768,
+      "warmup_seconds": 0.0
+    },
+    "multi-hop-off": {
+      "description": "single retrieval with the original question",
+      "errors_in_this_pass": 0,
+      "generator": {
+        "kind": "replay",
+        "model": "claude-haiku (Claude Code subagent)",
+        "provider": "replay",
+        "revision": null
+      },
+      "index_load_seconds": 0.316,
+      "overrides": {},
+      "params": {
+        "iterate": false
+      },
+      "passes": 1,
+      "queries_run": 20,
+      "queries_run_total": 20,
+      "rss_bytes": 1062576128,
+      "target": "multi-hop",
+      "wall_seconds": 0.724,
+      "wall_seconds_total": 0.724,
+      "warmup_seconds": 0.0
+    },
+    "multi-hop-on": {
+      "description": "",
+      "errors_in_this_pass": 0,
+      "generator": {
+        "kind": "replay",
+        "model": "claude-haiku (Claude Code subagent)",
+        "provider": "replay",
+        "revision": null
+      },
+      "index_load_seconds": 0.326,
+      "overrides": {},
+      "params": {
+        "decompose": "llm"
+      },
+      "passes": 1,
+      "queries_run": 20,
+      "queries_run_total": 20,
+      "rss_bytes": 966664192,
+      "target": "multi-hop",
+      "wall_seconds": 1.234,
+      "wall_seconds_total": 1.234,
+      "warmup_seconds": 0.0
+    },
+    "self-check-off": {
+      "description": "the draft is returned unchecked",
+      "errors_in_this_pass": 0,
+      "generator": {
+        "kind": "replay",
+        "model": "claude-haiku (Claude Code subagent)",
+        "provider": "replay",
+        "revision": null
+      },
+      "index_load_seconds": 0.344,
+      "overrides": {},
+      "params": {
+        "check": false
+      },
+      "passes": 1,
+      "queries_run": 20,
+      "queries_run_total": 20,
+      "rss_bytes": 1451995136,
+      "target": "self-eval",
+      "wall_seconds": 0.743,
+      "wall_seconds_total": 0.743,
+      "warmup_seconds": 0.0
+    },
+    "self-check-on": {
+      "description": "",
+      "errors_in_this_pass": 0,
+      "generator": {
+        "kind": "replay",
+        "model": "claude-haiku (Claude Code subagent)",
+        "provider": "replay",
+        "revision": null
+      },
+      "index_load_seconds": 0.351,
+      "overrides": {},
+      "params": {
+        "verifier": "llm"
+      },
+      "passes": 1,
+      "queries_run": 20,
+      "queries_run_total": 20,
+      "rss_bytes": 1349316608,
+      "target": "self-eval",
+      "wall_seconds": 0.883,
+      "wall_seconds_total": 0.883,
+      "warmup_seconds": 0.0
+    }
+  },
+  "timing_method": "time.perf_counter around each call, single process, sequential queries; first call per query reported as latency, immediate repeats separately"
+}

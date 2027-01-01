@@ -388,3 +388,37 @@ def test_stacked_and_scatter_charts_are_well_formed() -> None:
     assert scatter.count("<circle") == 3
     for name in ("bm25", "hybrid", "rerank"):
         assert f">{name}</text>" in scatter  # every point is labelled directly
+
+
+def test_scatter_labels_stay_attached_to_their_points() -> None:
+    import re
+    import xml.etree.ElementTree as ET
+
+    subtitle = "a deliberately long subtitle " * 6
+    chart = svg.scatter_chart(
+        "Quality vs calls",
+        subtitle,
+        [
+            ("graph", 1.0, 0.50),
+            ("agentic", 1.0, 0.50),
+            ("advanced", 1.0, 0.47),
+            ("multi-hop", 3.1, 0.7),
+        ],
+        x_label="calls",
+        y_label="contains",
+        y_maximum=1.0,
+    )
+    root = ET.fromstring(chart)
+    # Coincident points share one dot and one combined label.
+    assert chart.count("<circle") == 3
+    assert ">graph, agentic</text>" in chart
+    # The label that had to move is tied to its dot by a leader line.
+    namespace = "{http://www.w3.org/2000/svg}"
+    circles = {
+        (float(c.get("cx", 0)), float(c.get("cy", 0))) for c in root.iter(f"{namespace}circle")
+    }
+    lines = re.findall(r'<line x1="([\d.]+)" y1="([\d.]+)" x2="[\d.]+" y2="[\d.]+"', chart)
+    leaders = [(x, y) for x, y in lines if (float(x) - 6, float(y)) in circles]
+    assert len(leaders) == 1  # exactly one label was moved, and it is anchored at its dot
+    # The canvas is wide enough for the long subtitle.
+    assert float(root.get("width", 0)) >= len(subtitle) * 5.8

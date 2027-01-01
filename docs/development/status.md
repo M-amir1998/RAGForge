@@ -49,11 +49,13 @@ Run on 2027-01-01 on the machine above.
 |---|---|---|
 | Format and lint | `python scripts/ci.py lint` | passed |
 | Types | `python scripts/ci.py types` (mypy strict, 91 source files) | passed on 3.12 and 3.11 |
-| Tests, Python 3.12.13 | `python scripts/ci.py test` | 523 passed, 0 failed, 0 skipped; 8 opt-in tests deselected; line+branch coverage 95% |
-| Tests, Python 3.11.15 | `python -m pytest` in a separate 3.11 environment | 523 passed, 0 failed, 0 skipped |
+| Tests, Python 3.12.13 | `python scripts/ci.py test` | 524 passed, 0 failed, 0 skipped; 8 opt-in tests deselected; line+branch coverage 95% |
+| Tests, Python 3.11.15 | `python -m pytest` in a separate 3.11 environment | 524 passed, 0 failed, 0 skipped |
 | Real-model tests | `pytest -m real_model` | 2 passed (pinned `all-MiniLM-L6-v2` and `ms-marco-MiniLM-L6-v2` checkpoints) |
 | Packaging | `python scripts/ci.py build package` | wheel and sdist built, `twine check` passed, 6 packaging tests passed (metadata, archive contents, wheel install, sdist install, light extras, each in a clean environment outside the repository) |
 | Git-URL install | `pip install "ragforge-amir @ git+https://github.com/M-amir1998/RAGForge.git"` in a fresh venv, then the README demo | worked (commit `4780f6d`) |
+| Contributor install | `pip install -c constraints/dev.txt -e ".[dev,serve,pdf,qdrant,telemetry,eval]"` in a fresh venv, then lint, types, tests | installed; 523 passed |
+| HTTP service as a process | `ragforge serve` on loopback with `RAGFORGE_API_TOKEN` set: `/healthz`, `/readyz`, 401 without token, query with token, `/metrics`, `examples/http_client.py`; stopped afterwards | worked |
 | Repository hygiene | `python scripts/ci.py secrets` | passed |
 | Benchmark smoke | `python scripts/ci.py bench` | passed |
 | Dependency audit | `python scripts/ci.py audit` (pip-audit 2.10.1) | no known vulnerabilities found |
@@ -90,7 +92,14 @@ Opus on hybrid: 0.45 each. Model responses collected: 196 (Haiku) + 20
 
 A pilot of the same benchmark before embeddings were batched across
 documents indexed at 8.4 documents/s as well: batching made no measurable
-difference on this corpus, because the model forward pass dominates.
+difference on this corpus. Measured on 150 SciFact documents: ingestion
+takes 1.1 s with the hashing embedder and 15.8 s with MiniLM, so the model
+accounts for over 90% of indexing time. 1,858 of 9,276 SciFact chunks (20%)
+exceed the model's 256 word-piece input and are truncated for the dense
+vector.
+
+The on/off ablation run (`hotpotqa-ablations-20270101`) replays entirely from
+the Haiku recording with no additional model responses.
 
 ## Resource use on the development machine
 

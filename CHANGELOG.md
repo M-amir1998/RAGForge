@@ -49,8 +49,10 @@ First development series (`0.1.0.dev0`). Not published to PyPI.
   retrieval with real embeddings, and all nine strategies on a HotpotQA
   sample with recorded Claude responses.
 - Guides, architecture overview, ADRs, research references and licences.
+- One configuration preset per strategy under `configs/strategies/`.
 - Jenkinsfile and the portable `scripts/ci.py` runner; packaging tests that
-  install the wheel and sdist into clean environments.
+  install the wheel and sdist into clean environments; regression tests for
+  defects found during development.
 
 ### Known limitations
 

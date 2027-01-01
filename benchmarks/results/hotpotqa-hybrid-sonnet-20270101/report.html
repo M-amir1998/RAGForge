@@ -12,8 +12,8 @@
 <h2>Results</h2>
 <table><thead><tr><th>Strategy</th><th>Answerable</th><th>EM</th><th>Token F1</th><th>Contains ref.</th><th>Answered</th><th>Citation coverage</th><th>Citation integrity</th><th>Support</th><th>Evidence recall</th><th>All gold found</th></tr></thead><tbody><tr><td>hybrid</td><td>20</td><td>0.000</td><td>0.132</td><td>0.450</td><td>70.0%</td><td>100.0%</td><td>100.0%</td><td>0.964</td><td>0.750</td><td>0.550</td></tr></tbody></table>
 <p>EM, token F1 and &#x27;contains reference&#x27; are means over answerable questions; an abstention scores 0. Citation integrity is a mechanical check of ids and quotes. &#x27;Support&#x27; is a heuristic score and not a measure of correctness.</p>
-<figure><svg xmlns="http://www.w3.org/2000/svg" width="602" height="174" viewBox="0 0 602 174" role="img" aria-label="Answer quality by strategy. hotpotqa-distractor (validation), n=20 queries, embedding sentence-transformers/all-MiniLM-L6-v2, run hotpotqa-hybrid-sonnet-20270101 (answerable only)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
-<rect width="602" height="174" fill="#ffffff"/>
+<figure><svg xmlns="http://www.w3.org/2000/svg" width="908" height="174" viewBox="0 0 908 174" role="img" aria-label="Answer quality by strategy. hotpotqa-distractor (validation), n=20 queries, embedding sentence-transformers/all-MiniLM-L6-v2, run hotpotqa-hybrid-sonnet-20270101 (answerable only)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
+<rect width="908" height="174" fill="#ffffff"/>
 <text x="16.0" y="26.0" font-size="15" text-anchor="start" fill="#191919" font-weight="600">Answer quality by strategy</text>
 <text x="16.0" y="44.0" font-size="11" text-anchor="start" fill="#666666" font-weight="400">hotpotqa-distractor (validation), n=20 queries, embedding sentence-transformers/all-MiniLM-L6-v2, run hotpotqa-hybrid-sonnet-20270101 (answerable only)</text>
 <rect x="62.4" y="55.0" width="10" height="10" rx="2" fill="#257de0"/>
@@ -38,8 +38,8 @@
 <text x="275.4" y="121.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">45.0%</text>
 </svg>
 </figure>
-<figure><svg xmlns="http://www.w3.org/2000/svg" width="602" height="174" viewBox="0 0 602 174" role="img" aria-label="Gold evidence in the final context. hotpotqa-distractor (validation), n=20 queries, embedding sentence-transformers/all-MiniLM-L6-v2, run hotpotqa-hybrid-sonnet-20270101 (answerable only)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
-<rect width="602" height="174" fill="#ffffff"/>
+<figure><svg xmlns="http://www.w3.org/2000/svg" width="908" height="174" viewBox="0 0 908 174" role="img" aria-label="Gold evidence in the final context. hotpotqa-distractor (validation), n=20 queries, embedding sentence-transformers/all-MiniLM-L6-v2, run hotpotqa-hybrid-sonnet-20270101 (answerable only)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
+<rect width="908" height="174" fill="#ffffff"/>
 <text x="16.0" y="26.0" font-size="15" text-anchor="start" fill="#191919" font-weight="600">Gold evidence in the final context</text>
 <text x="16.0" y="44.0" font-size="11" text-anchor="start" fill="#666666" font-weight="400">hotpotqa-distractor (validation), n=20 queries, embedding sentence-transformers/all-MiniLM-L6-v2, run hotpotqa-hybrid-sonnet-20270101 (answerable only)</text>
 <rect x="62.4" y="55.0" width="10" height="10" rx="2" fill="#257de0"/>
@@ -64,8 +64,8 @@
 <text x="321.4" y="121.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">55.0%</text>
 </svg>
 </figure>
-<figure><svg xmlns="http://www.w3.org/2000/svg" width="562" height="158" viewBox="0 0 562 158" role="img" aria-label="Outcome of each run by strategy. hotpotqa-distractor (validation), n=20 queries, embedding sentence-transformers/all-MiniLM-L6-v2, run hotpotqa-hybrid-sonnet-20270101" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
-<rect width="562" height="158" fill="#ffffff"/>
+<figure><svg xmlns="http://www.w3.org/2000/svg" width="803" height="158" viewBox="0 0 803 158" role="img" aria-label="Outcome of each run by strategy. hotpotqa-distractor (validation), n=20 queries, embedding sentence-transformers/all-MiniLM-L6-v2, run hotpotqa-hybrid-sonnet-20270101" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
+<rect width="803" height="158" fill="#ffffff"/>
 <text x="16.0" y="26.0" font-size="15" text-anchor="start" fill="#191919" font-weight="600">Outcome of each run by strategy</text>
 <text x="16.0" y="44.0" font-size="11" text-anchor="start" fill="#666666" font-weight="400">hotpotqa-distractor (validation), n=20 queries, embedding sentence-transformers/all-MiniLM-L6-v2, run hotpotqa-hybrid-sonnet-20270101</text>
 <rect x="62.4" y="55.0" width="10" height="10" rx="2" fill="#257de0"/>
@@ -88,40 +88,40 @@
 <h3>Cost per question (means)</h3>
 <table><thead><tr><th>Strategy</th><th>Model calls</th><th>Retrievals</th><th>Tool calls</th><th>Prompt tokens</th><th>Completion tokens</th><th>Estimated token counts</th><th>Mean hops</th></tr></thead><tbody><tr><td>hybrid</td><td>1.00</td><td>1.00</td><td>0.00</td><td>598.5</td><td>23.1</td><td>100.0%</td><td>0.00</td></tr></tbody></table>
 <p>Strategies differ in how many model calls and how much context they use; compare quality together with this table, not in isolation.</p>
-<figure><svg xmlns="http://www.w3.org/2000/svg" width="734" height="414" viewBox="0 0 734 414" role="img" aria-label="Answers containing the reference against model calls per question. hotpotqa-distractor (validation), n=20 queries, embedding sentence-transformers/all-MiniLM-L6-v2, run hotpotqa-hybrid-sonnet-20270101" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
-<rect width="734" height="414" fill="#ffffff"/>
+<figure><svg xmlns="http://www.w3.org/2000/svg" width="803" height="436" viewBox="0 0 803 436" role="img" aria-label="Answers containing the reference against model calls per question. hotpotqa-distractor (validation), n=20 queries, embedding sentence-transformers/all-MiniLM-L6-v2, run hotpotqa-hybrid-sonnet-20270101" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
+<rect width="803" height="436" fill="#ffffff"/>
 <text x="16.0" y="26.0" font-size="15" text-anchor="start" fill="#191919" font-weight="600">Answers containing the reference against model calls per question</text>
 <text x="16.0" y="44.0" font-size="11" text-anchor="start" fill="#666666" font-weight="400">hotpotqa-distractor (validation), n=20 queries, embedding sentence-transformers/all-MiniLM-L6-v2, run hotpotqa-hybrid-sonnet-20270101</text>
-<line x1="64.0" y1="62.0" x2="64.0" y2="362.0" stroke="#c2c2c2" stroke-width="1"/>
-<line x1="64.0" y1="362.0" x2="584.0" y2="362.0" stroke="#c2c2c2" stroke-width="1"/>
-<text x="64.0" y="378.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">0.000</text>
-<text x="56.0" y="366.0" font-size="11" text-anchor="end" fill="#666666" font-weight="400">0.000</text>
-<line x1="194.0" y1="62.0" x2="194.0" y2="362.0" stroke="#e7e7e7" stroke-width="1"/>
-<line x1="64.0" y1="287.0" x2="584.0" y2="287.0" stroke="#e7e7e7" stroke-width="1"/>
-<text x="194.0" y="378.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">0.250</text>
-<text x="56.0" y="291.0" font-size="11" text-anchor="end" fill="#666666" font-weight="400">0.250</text>
-<line x1="324.0" y1="62.0" x2="324.0" y2="362.0" stroke="#e7e7e7" stroke-width="1"/>
-<line x1="64.0" y1="212.0" x2="584.0" y2="212.0" stroke="#e7e7e7" stroke-width="1"/>
-<text x="324.0" y="378.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">0.500</text>
-<text x="56.0" y="216.0" font-size="11" text-anchor="end" fill="#666666" font-weight="400">0.500</text>
-<line x1="454.0" y1="62.0" x2="454.0" y2="362.0" stroke="#e7e7e7" stroke-width="1"/>
-<line x1="64.0" y1="137.0" x2="584.0" y2="137.0" stroke="#e7e7e7" stroke-width="1"/>
-<text x="454.0" y="378.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">0.750</text>
-<text x="56.0" y="141.0" font-size="11" text-anchor="end" fill="#666666" font-weight="400">0.750</text>
-<line x1="584.0" y1="62.0" x2="584.0" y2="362.0" stroke="#e7e7e7" stroke-width="1"/>
-<line x1="64.0" y1="62.0" x2="584.0" y2="62.0" stroke="#e7e7e7" stroke-width="1"/>
-<text x="584.0" y="378.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">1.00</text>
-<text x="56.0" y="66.0" font-size="11" text-anchor="end" fill="#666666" font-weight="400">1.00</text>
-<text x="324.0" y="406.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">mean model calls per question</text>
-<text x="16.0" y="54.0" font-size="11" text-anchor="start" fill="#666666" font-weight="400">contains reference</text>
-<circle cx="584.0" cy="227.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>hybrid: mean model calls per question 1.00, contains reference 0.450</title></circle>
-<text x="594.0" y="231.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">hybrid</text>
+<line x1="64.0" y1="84.0" x2="64.0" y2="384.0" stroke="#c2c2c2" stroke-width="1"/>
+<line x1="64.0" y1="384.0" x2="584.0" y2="384.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="64.0" y="400.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">0.000</text>
+<text x="56.0" y="388.0" font-size="11" text-anchor="end" fill="#666666" font-weight="400">0.000</text>
+<line x1="194.0" y1="84.0" x2="194.0" y2="384.0" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="64.0" y1="309.0" x2="584.0" y2="309.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="194.0" y="400.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">0.250</text>
+<text x="56.0" y="313.0" font-size="11" text-anchor="end" fill="#666666" font-weight="400">0.250</text>
+<line x1="324.0" y1="84.0" x2="324.0" y2="384.0" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="64.0" y1="234.0" x2="584.0" y2="234.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="324.0" y="400.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">0.500</text>
+<text x="56.0" y="238.0" font-size="11" text-anchor="end" fill="#666666" font-weight="400">0.500</text>
+<line x1="454.0" y1="84.0" x2="454.0" y2="384.0" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="64.0" y1="159.0" x2="584.0" y2="159.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="454.0" y="400.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">0.750</text>
+<text x="56.0" y="163.0" font-size="11" text-anchor="end" fill="#666666" font-weight="400">0.750</text>
+<line x1="584.0" y1="84.0" x2="584.0" y2="384.0" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="64.0" y1="84.0" x2="584.0" y2="84.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="584.0" y="400.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">1.00</text>
+<text x="56.0" y="88.0" font-size="11" text-anchor="end" fill="#666666" font-weight="400">1.00</text>
+<text x="324.0" y="428.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">mean model calls per question</text>
+<text x="64.0" y="72.0" font-size="11" text-anchor="start" fill="#666666" font-weight="400">contains reference</text>
+<circle cx="584.0" cy="249.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>hybrid: mean model calls per question 1.00, contains reference 0.450</title></circle>
+<text x="594.0" y="253.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">hybrid</text>
 </svg>
 </figure>
 <h3>Latency</h3>
 <table><thead><tr><th>System</th><th>n</th><th>mean ms</th><th>p50 ms</th><th>p95 ms</th><th>p99 ms</th><th>Index load s</th><th>Warm-up s</th></tr></thead><tbody><tr><td>hybrid</td><td>20</td><td>20.5</td><td>19.8</td><td>26.1</td><td>28.5</td><td>0.35</td><td>0.0</td></tr></tbody></table>
-<figure><svg xmlns="http://www.w3.org/2000/svg" width="602" height="174" viewBox="0 0 602 174" role="img" aria-label="Latency per query by system. hotpotqa-distractor (validation), n=20 queries, embedding sentence-transformers/all-MiniLM-L6-v2, run hotpotqa-hybrid-sonnet-20270101" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
-<rect width="602" height="174" fill="#ffffff"/>
+<figure><svg xmlns="http://www.w3.org/2000/svg" width="803" height="174" viewBox="0 0 803 174" role="img" aria-label="Latency per query by system. hotpotqa-distractor (validation), n=20 queries, embedding sentence-transformers/all-MiniLM-L6-v2, run hotpotqa-hybrid-sonnet-20270101" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
+<rect width="803" height="174" fill="#ffffff"/>
 <text x="16.0" y="26.0" font-size="15" text-anchor="start" fill="#191919" font-weight="600">Latency per query by system</text>
 <text x="16.0" y="44.0" font-size="11" text-anchor="start" fill="#666666" font-weight="400">hotpotqa-distractor (validation), n=20 queries, embedding sentence-transformers/all-MiniLM-L6-v2, run hotpotqa-hybrid-sonnet-20270101</text>
 <rect x="62.4" y="55.0" width="10" height="10" rx="2" fill="#257de0"/>

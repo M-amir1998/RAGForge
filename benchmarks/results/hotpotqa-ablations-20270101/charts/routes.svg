@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="192" viewBox="0 0 780 192" role="img" aria-label="Routing decisions. hotpotqa-distractor (validation), n=20 queries, embedding sentence-transformers/all-MiniLM-L6-v2, run hotpotqa-ablations-20270101" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
+<rect width="780" height="192" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-size="15" text-anchor="start" fill="#191919" font-weight="600">Routing decisions</text>
+<text x="16.0" y="44.0" font-size="11" text-anchor="start" fill="#666666" font-weight="400">hotpotqa-distractor (validation), n=20 queries, embedding sentence-transformers/all-MiniLM-L6-v2, run hotpotqa-ablations-20270101</text>
+<rect x="132.8" y="55.0" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="147.8" y="64.0" font-size="11" text-anchor="start" fill="#666666" font-weight="400">multi_step</text>
+<rect x="229.8" y="55.0" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="244.8" y="64.0" font-size="11" text-anchor="start" fill="#666666" font-weight="400">single_step</text>
+<line x1="132.8" y1="84.0" x2="132.8" y2="152.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="362.8" y="186.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">number of questions</text>
+<text x="122.8" y="105.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">adaptive-routing</text>
+<rect x="132.8" y="91" width="343.0" height="20" rx="2" fill="#257de0"><title>adaptive-routing - multi_step: 15</title></rect>
+<text x="304.3" y="105.0" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="400">15</text>
+<rect x="477.8" y="91" width="113.0" height="20" rx="2" fill="#f47230"><title>adaptive-routing - single_step: 5</title></rect>
+<text x="534.3" y="105.0" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="400">5</text>
+<text x="122.8" y="139.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">fixed-single-step</text>
+<rect x="132.8" y="125" width="458.0" height="20" rx="2" fill="#f47230"><title>fixed-single-step - single_step: 20</title></rect>
+<text x="361.8" y="139.0" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="400">20</text>
+</svg>

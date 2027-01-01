@@ -104,42 +104,44 @@
 <table><thead><tr><th>System</th><th>n</th><th>mean ms</th><th>p50 ms</th><th>p95 ms</th><th>p99 ms</th><th>Index load s</th><th>Warm-up s</th></tr></thead><tbody><tr><td>bm25</td><td>300</td><td>6.8</td><td>6.3</td><td>12.4</td><td>16.4</td><td>3.946</td><td>0.026</td></tr><tr><td>dense</td><td>300</td><td>26.9</td><td>25.4</td><td>40.6</td><td>49.9</td><td>4.586</td><td>0.082</td></tr><tr><td>hybrid-rrf</td><td>300</td><td>34.3</td><td>32.5</td><td>51.6</td><td>63.7</td><td>3.545</td><td>0.094</td></tr><tr><td>hybrid-rerank-lexical</td><td>300</td><td>40.6</td><td>38.4</td><td>65.8</td><td>77.2</td><td>3.652</td><td>0.104</td></tr><tr><td>hybrid-rerank-cross-encoder</td><td>300</td><td>2381.3</td><td>2377.8</td><td>3052.2</td><td>3289.9</td><td>3.984</td><td>6.967</td></tr></tbody></table>
 <p>Immediate repeats of the same query (query-embedding cache warm):</p>
 <table><thead><tr><th>System</th><th>n</th><th>repeat p50 ms</th><th>repeat p95 ms</th></tr></thead><tbody><tr><td>bm25</td><td>600</td><td>5.5</td><td>11.9</td></tr><tr><td>dense</td><td>600</td><td>2.8</td><td>5.4</td></tr><tr><td>hybrid-rrf</td><td>600</td><td>10.0</td><td>17.2</td></tr><tr><td>hybrid-rerank-lexical</td><td>600</td><td>14.3</td><td>25.5</td></tr><tr><td>hybrid-rerank-cross-encoder</td><td>0</td><td>n/a</td><td>n/a</td></tr></tbody></table>
-<figure><svg xmlns="http://www.w3.org/2000/svg" width="734" height="414" viewBox="0 0 734 414" role="img" aria-label="nDCG@10 against query latency. scifact (test), n=300 queries, embedding sentence-transformers/all-MiniLM-L6-v2, run scifact-retrieval-20270101" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
-<rect width="734" height="414" fill="#ffffff"/>
+<figure><svg xmlns="http://www.w3.org/2000/svg" width="774" height="436" viewBox="0 0 774 436" role="img" aria-label="nDCG@10 against query latency. scifact (test), n=300 queries, embedding sentence-transformers/all-MiniLM-L6-v2, run scifact-retrieval-20270101" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
+<rect width="774" height="436" fill="#ffffff"/>
 <text x="16.0" y="26.0" font-size="15" text-anchor="start" fill="#191919" font-weight="600">nDCG@10 against query latency</text>
 <text x="16.0" y="44.0" font-size="11" text-anchor="start" fill="#666666" font-weight="400">scifact (test), n=300 queries, embedding sentence-transformers/all-MiniLM-L6-v2, run scifact-retrieval-20270101</text>
-<line x1="64.0" y1="62.0" x2="64.0" y2="362.0" stroke="#c2c2c2" stroke-width="1"/>
-<line x1="64.0" y1="362.0" x2="584.0" y2="362.0" stroke="#c2c2c2" stroke-width="1"/>
-<text x="64.0" y="378.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">0.000</text>
-<text x="56.0" y="366.0" font-size="11" text-anchor="end" fill="#666666" font-weight="400">0.000</text>
-<line x1="194.0" y1="62.0" x2="194.0" y2="362.0" stroke="#e7e7e7" stroke-width="1"/>
-<line x1="64.0" y1="287.0" x2="584.0" y2="287.0" stroke="#e7e7e7" stroke-width="1"/>
-<text x="194.0" y="378.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">625</text>
-<text x="56.0" y="291.0" font-size="11" text-anchor="end" fill="#666666" font-weight="400">0.250</text>
-<line x1="324.0" y1="62.0" x2="324.0" y2="362.0" stroke="#e7e7e7" stroke-width="1"/>
-<line x1="64.0" y1="212.0" x2="584.0" y2="212.0" stroke="#e7e7e7" stroke-width="1"/>
-<text x="324.0" y="378.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">1,250</text>
-<text x="56.0" y="216.0" font-size="11" text-anchor="end" fill="#666666" font-weight="400">0.500</text>
-<line x1="454.0" y1="62.0" x2="454.0" y2="362.0" stroke="#e7e7e7" stroke-width="1"/>
-<line x1="64.0" y1="137.0" x2="584.0" y2="137.0" stroke="#e7e7e7" stroke-width="1"/>
-<text x="454.0" y="378.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">1,875</text>
-<text x="56.0" y="141.0" font-size="11" text-anchor="end" fill="#666666" font-weight="400">0.750</text>
-<line x1="584.0" y1="62.0" x2="584.0" y2="362.0" stroke="#e7e7e7" stroke-width="1"/>
-<line x1="64.0" y1="62.0" x2="584.0" y2="62.0" stroke="#e7e7e7" stroke-width="1"/>
-<text x="584.0" y="378.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">2,500</text>
-<text x="56.0" y="66.0" font-size="11" text-anchor="end" fill="#666666" font-weight="400">1.00</text>
-<text x="324.0" y="406.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">median retrieval latency (ms, first call per query)</text>
-<text x="16.0" y="54.0" font-size="11" text-anchor="start" fill="#666666" font-weight="400">nDCG@10</text>
-<circle cx="558.6" cy="148.4" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>hybrid-rerank-cross-encoder: median retrieval latency (ms, first call per query) 2,378, nDCG@10 0.712</title></circle>
-<text x="568.6" y="152.4" font-size="11" text-anchor="start" fill="#191919" font-weight="400">hybrid-rerank-cross-encoder</text>
-<circle cx="70.8" cy="150.8" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>hybrid-rrf: median retrieval latency (ms, first call per query) 32.5, nDCG@10 0.704</title></circle>
-<text x="80.8" y="167.8" font-size="11" text-anchor="start" fill="#191919" font-weight="400">hybrid-rrf</text>
-<circle cx="65.3" cy="161.8" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>bm25: median retrieval latency (ms, first call per query) 6.33, nDCG@10 0.667</title></circle>
-<text x="75.3" y="191.8" font-size="11" text-anchor="start" fill="#191919" font-weight="400">bm25</text>
-<circle cx="72.0" cy="166.4" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>hybrid-rerank-lexical: median retrieval latency (ms, first call per query) 38.4, nDCG@10 0.652</title></circle>
-<text x="82.0" y="209.4" font-size="11" text-anchor="start" fill="#191919" font-weight="400">hybrid-rerank-lexical</text>
-<circle cx="69.3" cy="167.7" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>dense: median retrieval latency (ms, first call per query) 25.4, nDCG@10 0.648</title></circle>
-<text x="79.3" y="223.7" font-size="11" text-anchor="start" fill="#191919" font-weight="400">dense</text>
+<line x1="64.0" y1="84.0" x2="64.0" y2="384.0" stroke="#c2c2c2" stroke-width="1"/>
+<line x1="64.0" y1="384.0" x2="584.0" y2="384.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="64.0" y="400.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">0.000</text>
+<text x="56.0" y="388.0" font-size="11" text-anchor="end" fill="#666666" font-weight="400">0.000</text>
+<line x1="194.0" y1="84.0" x2="194.0" y2="384.0" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="64.0" y1="309.0" x2="584.0" y2="309.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="194.0" y="400.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">625</text>
+<text x="56.0" y="313.0" font-size="11" text-anchor="end" fill="#666666" font-weight="400">0.250</text>
+<line x1="324.0" y1="84.0" x2="324.0" y2="384.0" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="64.0" y1="234.0" x2="584.0" y2="234.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="324.0" y="400.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">1,250</text>
+<text x="56.0" y="238.0" font-size="11" text-anchor="end" fill="#666666" font-weight="400">0.500</text>
+<line x1="454.0" y1="84.0" x2="454.0" y2="384.0" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="64.0" y1="159.0" x2="584.0" y2="159.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="454.0" y="400.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">1,875</text>
+<text x="56.0" y="163.0" font-size="11" text-anchor="end" fill="#666666" font-weight="400">0.750</text>
+<line x1="584.0" y1="84.0" x2="584.0" y2="384.0" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="64.0" y1="84.0" x2="584.0" y2="84.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="584.0" y="400.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">2,500</text>
+<text x="56.0" y="88.0" font-size="11" text-anchor="end" fill="#666666" font-weight="400">1.00</text>
+<text x="324.0" y="428.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">median retrieval latency (ms, first call per query)</text>
+<text x="64.0" y="72.0" font-size="11" text-anchor="start" fill="#666666" font-weight="400">nDCG@10</text>
+<circle cx="559.0" cy="170.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>hybrid-rerank-cross-encoder: median retrieval latency (ms, first call per query) 2,378, nDCG@10 0.712</title></circle>
+<text x="569.0" y="174.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">hybrid-rerank-cross-encoder</text>
+<circle cx="71.0" cy="173.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>hybrid-rrf: median retrieval latency (ms, first call per query) 32.5, nDCG@10 0.704</title></circle>
+<text x="81.0" y="177.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">hybrid-rrf</text>
+<line x1="71.0" y1="184.0" x2="84.0" y2="210.0" stroke="#c2c2c2" stroke-width="1"/>
+<circle cx="65.0" cy="184.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>bm25: median retrieval latency (ms, first call per query) 6.33, nDCG@10 0.667</title></circle>
+<text x="87.0" y="214.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">bm25</text>
+<circle cx="72.0" cy="188.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>hybrid-rerank-lexical: median retrieval latency (ms, first call per query) 38.4, nDCG@10 0.652</title></circle>
+<text x="82.0" y="192.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">hybrid-rerank-lexical</text>
+<line x1="75.0" y1="190.0" x2="88.0" y2="229.0" stroke="#c2c2c2" stroke-width="1"/>
+<circle cx="69.0" cy="190.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>dense: median retrieval latency (ms, first call per query) 25.4, nDCG@10 0.648</title></circle>
+<text x="91.0" y="233.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">dense</text>
 </svg>
 </figure>
 <figure><svg xmlns="http://www.w3.org/2000/svg" width="737" height="374" viewBox="0 0 737 374" role="img" aria-label="Latency per query by system. scifact (test), n=300 queries, embedding sentence-transformers/all-MiniLM-L6-v2, run scifact-retrieval-20270101" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>

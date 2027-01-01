@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="588" height="464" viewBox="0 0 588 464" role="img" aria-label="Outcome of each run by strategy. ragforge-demo (all), n=32 queries, embedding ragforge/hashing-embedder, run demo-strategies-20270101" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
-<rect width="588" height="464" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="612" height="464" viewBox="0 0 612 464" role="img" aria-label="Outcome of each run by strategy. ragforge-demo (all), n=32 queries, embedding ragforge/hashing-embedder, run demo-strategies-20270101" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
+<rect width="612" height="464" fill="#ffffff"/>
 <text x="16.0" y="26.0" font-size="15" text-anchor="start" fill="#191919" font-weight="600">Outcome of each run by strategy</text>
 <text x="16.0" y="44.0" font-size="11" text-anchor="start" fill="#666666" font-weight="400">ragforge-demo (all), n=32 queries, embedding ragforge/hashing-embedder, run demo-strategies-20270101</text>
 <rect x="88.0" y="55.0" width="10" height="10" rx="2" fill="#257de0"/>

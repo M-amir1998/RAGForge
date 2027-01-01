@@ -209,17 +209,23 @@ What this run supports, and what it does not:
   did not test, at about 70 times the latency on this CPU.
 - The free lexical reranker made results *worse* than unreranked hybrid here.
   It is kept as a no-model option and ablation, not as a recommendation.
-- Index build: 620 s for 5,183 documents (8.4 documents/s, embedding bound),
-  35.8 MB on disk, 3.5 to 4.6 s to open, 830 MB peak process memory.
+- Index build: 620 s for 5,183 documents (8.4 documents/s), 35.8 MB on disk,
+  3.5 to 4.6 s to open, 830 MB peak process memory. In a separate check on
+  150 of these documents, ingestion took 1.1 s with the hashing embedder and
+  15.8 s with MiniLM, so the embedding model accounts for over 90% of it.
+- 20% of the chunks are longer than the model's 256 word-piece input and are
+  truncated for the dense vector (on average 8% of such a chunk is cut off);
+  BM25 indexes them in full. Chunk size was not tuned to avoid this.
 - One dataset, one embedding model, one laptop. Latency is single-process
   wall-clock time on a machine running other programs.
 
 Report, charts and raw records:
 [benchmarks/results/scifact-retrieval-20270101](benchmarks/results/scifact-retrieval-20270101/report.md).
-Reproduce:
+Reproduce from the root of a clone of this repository (the benchmark
+configurations are not part of the installed package):
 
 ```bash
-pip install "ragforge-amir[embeddings,eval] @ git+https://github.com/M-amir1998/RAGForge.git"
+pip install -e ".[embeddings,eval]"
 ragforge data fetch scifact
 ragforge benchmark run --config configs/benchmarks/scifact-retrieval.yaml
 ```
@@ -258,25 +264,34 @@ How far this goes:
   indistinguishable from `hybrid` in this run.
 - The gain of multi-hop comes with about three times the model calls and
   twice the prompt tokens. The table is quality *and* cost, not a ranking.
-- Retrieval, not the generator, was the limit for single-shot strategies:
-  on the `hybrid` strategy Claude Sonnet and Claude Opus both scored 0.45
-  against Haiku's 0.40 (difference 0.05, interval 0.00 to 0.15), with the
-  same contexts.
+- A stronger generator did not measurably help: on the `hybrid` strategy,
+  with identical contexts, Claude Sonnet and Claude Opus both scored 0.45
+  against Haiku's 0.40 (difference 0.05, interval 0.00 to 0.15).
+- Switching a mechanism off returns each strategy to the `hybrid` numbers
+  (graph expansion, correction, self-check, routing, multi-hop iteration):
+  see the [ablation run](benchmarks/results/hotpotqa-ablations-20270101/report.md).
+  Graph expansion raised the answer score from 0.40 to 0.50 while *lowering*
+  full evidence coverage from 0.55 to 0.50; neither change is outside noise
+  at this sample size.
 - All citations passed the mechanical integrity check in every strategy.
   That does not mean every answer was right.
 - These models have likely seen Wikipedia, so answer scores partly reflect
-  prior knowledge; the evidence columns are the cleaner signal. The corpus
-  is a bounded distractor pool, not open-domain Wikipedia, and scores are
-  not comparable to HotpotQA leaderboards.
+  prior knowledge. The evidence column is less affected, but not free of
+  it for multi-hop and adaptive, whose model-written sub-questions and
+  bridges steer retrieval. The corpus is a bounded distractor pool, not
+  open-domain Wikipedia, and scores are not comparable to HotpotQA
+  leaderboards.
 - Responses came from models inside an agent harness with uncontrolled
   sampling. Token counts are estimates and latency excludes model time.
 
 Reports and raw records:
 [strategies](benchmarks/results/hotpotqa-strategies-20270101/report.md),
 [Haiku vs Sonnet](benchmarks/results/hotpotqa-haiku-vs-sonnet.md),
-[Haiku vs Opus](benchmarks/results/hotpotqa-haiku-vs-opus.md). Replay:
+[Haiku vs Opus](benchmarks/results/hotpotqa-haiku-vs-opus.md). Replay from
+the root of a clone (the recordings live in `benchmarks/recordings/`):
 
 ```bash
+pip install -e ".[embeddings,eval]"
 ragforge data fetch hotpotqa
 ragforge benchmark run --config configs/benchmarks/hotpotqa-strategies.yaml
 ```
@@ -355,8 +370,8 @@ Details: [SECURITY.md](SECURITY.md).
 
 | Environment | What was run | Result |
 |---|---|---|
-| Windows 11, Python 3.12.13 | lint, strict type check, offline suite (523 tests), opt-in real-model tests (2), packaging tests (6: wheel and sdist built, checked and installed into clean environments), benchmarks | passed |
-| Windows 11, Python 3.11.15 | strict type check, offline suite (523 tests) | passed |
+| Windows 11, Python 3.12.13 | lint, strict type check, offline suite (524 tests), opt-in real-model tests (2), packaging tests (6: wheel and sdist built, checked and installed into clean environments), benchmarks | passed |
+| Windows 11, Python 3.11.15 | strict type check, offline suite (524 tests) | passed |
 | Linux, macOS | nothing | **unverified** |
 | Jenkins | the `Jenkinsfile` has not been executed (no Jenkins on the development machine); its stages were run locally through `scripts/ci.py` | not executed |
 | Docker | `deploy/` files were not built or started | not executed |

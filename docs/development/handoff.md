@@ -29,10 +29,12 @@ PyTorch) and run `pytest -m real_model`.
 - `src/ragforge/evaluation` - datasets, metrics, runner, reports, charts.
 - `src/ragforge/{serving,telemetry}` - optional runtime.
 - `src/ragforge/resources/demo` - bundled corpus and questions.
-- `tests/{unit,contract,integration,e2e,packaging}` - offline by default; a
+- `tests/{unit,contract,integration,e2e,regression,packaging}` - offline by
+  default (`regression` holds one test per defect found so far); a
   fixture in `tests/conftest.py` fails any test that opens a non-loopback
   connection.
-- `configs/benchmarks` - benchmark configurations.
+- `configs/benchmarks` - benchmark configurations; `configs/strategies` -
+  one ready-to-use preset per strategy.
 - `benchmarks/results` - committed runs; `benchmarks/recordings` - recorded
   model responses; `benchmarks/scripts` - replay batching helper.
 - `docs/` - guides, architecture, ADRs, references.
@@ -46,8 +48,11 @@ models answering queued prompts outside the pipeline:
 1. `ragforge benchmark run --config configs/benchmarks/hotpotqa-strategies.yaml --output <run>`
    queues unseen prompts in `benchmarks/recordings/<name>.pending.jsonl`.
 2. `python benchmarks/scripts/replay_batches.py split <recording> --work benchmarks/work/<name>`
-3. Each batch was answered by a Claude Code subagent that could read only its
-   batch file and write only its answers file.
+3. Each batch was answered by a Claude Code subagent that was instructed to
+   read only its batch file and write only its answers file. This was an
+   instruction, not a sandbox: the subagents were general-purpose agents
+   with all tools. The harness reported two or three tool calls per
+   subagent, consistent with one read and one write.
 4. `python benchmarks/scripts/replay_batches.py merge ...`, then
    `ragforge benchmark run ... --resume`. Repeat until nothing is pending.
 
@@ -78,7 +83,12 @@ Scale:
 - BM25 postings, the dense matrix and the graph are in memory and rebuilt on
   open; start-up time and memory grow linearly with the corpus.
 - Embedding on this CPU runs at about 8 documents per second for
-  abstract-sized texts.
+  abstract-sized texts, and it is over 90% of ingestion time with a real
+  model.
+- With `chunk_tokens: 200` (regex tokens), 20% of SciFact chunks exceed the
+  256 word pieces `all-MiniLM-L6-v2` accepts and are truncated for the dense
+  vector. Use a smaller chunk size or `chunking.tokenizer: hf:<model>` to
+  size chunks in model tokens.
 - The HTTP service is single-process and was not load-tested.
 
 Not verified (see status.md): Linux/macOS, Jenkins execution, Docker,

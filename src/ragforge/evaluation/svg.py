@@ -54,6 +54,8 @@ def _with_tip(element: str, tip: str) -> str:
 
 
 def _frame(width: float, height: float, title: str, subtitle: str, body: list[str]) -> str:
+    # Widen the canvas when the title or subtitle would not fit.
+    width = max(width, len(subtitle) * 5.8 + 32, len(title) * 8.6 + 32)
     label = escape(f"{title}. {subtitle}", {'"': "&quot;"})
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width:.0f}" height="{height:.0f}" '
@@ -232,9 +234,14 @@ def scatter_chart(
     y_maximum: float | None = None,
 ) -> str:
     """Labelled points ``(name, x, y)``. Every point carries its name, so one
-    colour is enough and no legend is needed."""
-    left, top_pad, plot_width, plot_height = 64, 62, 520, 300
-    width, height = left + plot_width + 150, top_pad + plot_height + 52
+    colour is enough and no legend is needed.
+
+    Points at the same position share one dot and one label ("a, b"). When a
+    label has to move to avoid another one, a thin leader line ties it to its
+    dot, so a label can never be read against the wrong point.
+    """
+    left, top_pad, plot_width, plot_height = 64, 84, 520, 300
+    width, height = left + plot_width + 190, top_pad + plot_height + 52
     floor = top_pad + plot_height
     x_top = _nice_max(max((x for _, x, _ in points), default=1.0))
     y_top = y_maximum or _nice_max(max((y for _, _, y in points), default=1.0))
@@ -251,20 +258,45 @@ def scatter_chart(
             _text(left - 8, gy + 4, _format(y_top * tick / 4, y_unit), size=11, anchor="end")
         )
     body.append(_text(left + plot_width / 2, height - 8, x_label, size=11, anchor="middle"))
-    body.append(_text(16, top_pad - 8, y_label, size=11))
-    placed: list[float] = []
-    for name, x, y in sorted(points, key=lambda point: -point[2]):
+    body.append(_text(left, top_pad - 12, y_label, size=11))
+
+    groups: dict[tuple[int, int], list[tuple[str, float, float]]] = {}
+    for name, x, y in points:
         cx = left + plot_width * min(x, x_top) / x_top
         cy = top_pad + plot_height * (1 - min(y, y_top) / y_top)
-        label_y = cy + 4
-        while any(abs(label_y - other) < 13 for other in placed):
-            label_y += 13  # nudge labels apart instead of letting them overlap
-        placed.append(label_y)
+        groups.setdefault((round(cx), round(cy)), []).append((name, x, y))
+
+    placed: list[tuple[float, float]] = []  # (label x, label y) already used
+    for (cx, cy), members in sorted(groups.items(), key=lambda item: (item[0][1], item[0][0])):
+        label = ", ".join(name for name, _, _ in members)
+        label_x, label_y = cx + 10.0, cy + 4.0
+        reach = len(label) * _CHAR + 28  # horizontal room the label may need
+
+        def blocked(y: float, cx: int = cx, cy: int = cy, reach: float = reach) -> bool:
+            """True when a label at height ``y`` would sit on another label or dot."""
+            on_label = any(abs(y - py) < 13 and abs(cx - px) < 150 for px, py in placed)
+            on_dot = any(
+                (ox, oy) != (cx, cy) and abs(y - 4 - oy) < 10 and 0 < ox - cx < reach
+                for ox, oy in groups
+            )
+            return on_label or on_dot
+
+        while blocked(label_y):
+            label_y += 13
+        moved = label_y - (cy + 4.0) > 1
+        if moved:
+            label_x = cx + 22.0
+            body.append(
+                f'<line x1="{cx + 6:.1f}" y1="{cy:.1f}" x2="{label_x - 3:.1f}" '
+                f'y2="{label_y - 4:.1f}" stroke="{AXIS}" stroke-width="1"/>'
+            )
+        placed.append((float(cx), label_y))
+        _, x, y = members[0]
         mark = (
             f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="5" fill="{SERIES[0]}" '
             f'stroke="{SURFACE}" stroke-width="2"/>'
         )
-        tip = f"{name}: {x_label} {_format(x, x_unit)}, {y_label} {_format(y, y_unit)}"
+        tip = f"{label}: {x_label} {_format(x, x_unit)}, {y_label} {_format(y, y_unit)}"
         body.append(_with_tip(mark, tip))
-        body.append(_text(cx + 10, label_y, name, size=11, fill=INK))
+        body.append(_text(label_x, label_y, label, size=11, fill=INK))
     return _frame(width, height, title, subtitle, body)
