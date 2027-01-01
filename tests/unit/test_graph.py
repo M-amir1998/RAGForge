@@ -246,17 +246,21 @@ def test_graph_strategy_adds_connected_chunks_and_records_the_path(
     result = pipeline.ask(QUESTION, strategy="graph")
     assert [f"{e.kind}:{e.name}" for e in result.trace][:2] == ["retrieve:hybrid", "graph:expand"]
     event = next(e for e in result.trace if e.kind == "graph")
-    seeds = set(event.data["seeds"])
+    anchors = event.data["anchors"]
     reached = event.data["reached"]
+    assert anchors == event.data["seeds"][:3]  # top_k 5 minus 2 graph slots
     assert reached
-    assert not seeds & {item["chunk_id"] for item in reached}
+    assert not set(anchors) & {item["chunk_id"] for item in reached}
     assert all(item["via"] and item["hops"] >= 1 for item in reached)
     assert result.usage.tool_calls == 1
-    graph_chunks = {item["chunk_id"] for item in reached}
-    in_context = [e for e in result.evidence if e.chunk_id in graph_chunks]
-    assert 0 < len(in_context) <= 2  # graph_slots
-    texts = " ".join(item.text for item in result.evidence)
-    assert "Team Lyra is led by Ines Okafor." in texts
+    # The anchors keep their places; the graph decides the remaining slots.
+    assert [item.chunk_id for item in result.evidence][:3] == anchors
+    slot_ids = [item.chunk_id for item in result.evidence][3:]
+    assert slot_ids == [item["chunk_id"] for item in reached[:2]]
+    # The bridge passage is reached from the Ledger ownership chunk via Team Lyra.
+    bridge = next(e for e in result.evidence if "Team Lyra is led by Ines Okafor." in e.text)
+    path = next(item["via"] for item in reached if item["chunk_id"] == bridge.chunk_id)
+    assert "entity:Team Lyra" in path
 
 
 def test_graph_ablation_uses_the_same_seeds_without_expansion(pipeline: RAGPipeline) -> None:
@@ -264,8 +268,8 @@ def test_graph_ablation_uses_the_same_seeds_without_expansion(pipeline: RAGPipel
     ablated = pipeline.retrieve(QUESTION, strategy="graph", params={"expand": False})
     expanded = pipeline.retrieve(QUESTION, strategy="graph")
     assert ablated.chunk_ids == hybrid.chunk_ids
-    assert expanded.chunk_ids[:3] == hybrid.chunk_ids[:3]  # seeds keep their places
-    assert expanded.chunk_ids != hybrid.chunk_ids
+    assert expanded.chunk_ids[:3] == hybrid.chunk_ids[:3]  # anchors keep their places
+    assert len(expanded.hits) == len(hybrid.hits)
     assert [hit.score.kind.value for hit in expanded.hits[3:]] == ["graph", "graph"]
     no_slots = pipeline.retrieve(QUESTION, strategy="graph", params={"graph_slots": 0})
     assert no_slots.chunk_ids == hybrid.chunk_ids

@@ -32,11 +32,14 @@ class GraphParams(BaseModel):
 class GraphStrategy:
     """Retrieve seed chunks with hybrid search, then follow the evidence graph.
 
-    Expansion goes from the seed chunks through the entities they mention (and
-    through relations between entities) to other chunks. The final evidence is
-    the best ``top_k - graph_slots`` seeds followed by up to ``graph_slots``
-    graph-reached chunks, so the effect of the graph is explicit and bounded.
-    Answers are generated from source chunks only; the graph is never quoted.
+    The best ``top_k - graph_slots`` seeds are the *anchors*: they always stay
+    in the result. Expansion goes from the anchors through the entities they
+    mention (and through relations between entities) to other chunks, which
+    may be lower-ranked seeds or chunks the search did not return at all. The
+    remaining ``graph_slots`` positions go to the best graph-reached chunks;
+    if the graph reaches too few, the next seeds fill in. The effect of the
+    graph is therefore explicit and bounded. Answers are generated from source
+    chunks only; the graph is never quoted.
     """
 
     name = "graph"
@@ -62,15 +65,17 @@ class GraphStrategy:
             )
         settings = toolbox.config.graph
         ctx.charge_tool()
-        seed_ids = [hit.chunk.chunk_id for hit in seeds]
+        slots = min(self.params.graph_slots, max(top_k - 1, 0))
+        anchors = seeds[: top_k - slots]
+        anchor_ids = [hit.chunk.chunk_id for hit in anchors]
         expansions = toolbox.graph.expand(
-            seed_ids,
+            anchor_ids,
             max_hops=settings.max_hops,
             max_neighbors=settings.max_neighbors_per_node,
             limit=settings.max_expanded_chunks,
         )
         if self.params.query_entities:
-            known = set(seed_ids) | {item.chunk_id for item in expansions}
+            known = set(anchor_ids) | {item.chunk_id for item in expansions}
             linked = toolbox.graph.chunks_for_query(question, settings.max_expanded_chunks)
             expansions = sorted(
                 [*expansions, *(item for item in linked if item.chunk_id not in known)],
@@ -79,7 +84,8 @@ class GraphStrategy:
         ctx.event(
             "graph",
             "expand",
-            seeds=seed_ids,
+            seeds=[hit.chunk.chunk_id for hit in seeds],
+            anchors=anchor_ids,
             max_hops=settings.max_hops,
             reached=[
                 {
@@ -91,9 +97,10 @@ class GraphStrategy:
                 for item in expansions
             ],
         )
-        slots = min(self.params.graph_slots, len(expansions), top_k)
-        chosen = expansions[:slots]
-        merged = [*seeds[: top_k - slots], *self._as_hits(chosen, toolbox)]
+        graph_hits = self._as_hits(expansions[:slots], toolbox)
+        taken = set(anchor_ids) | {hit.chunk.chunk_id for hit in graph_hits}
+        fill = [hit for hit in seeds[len(anchors) :] if hit.chunk.chunk_id not in taken]
+        merged = [*anchors, *graph_hits, *fill][:top_k]
         return as_result(question, self.name, merged)
 
     @staticmethod
