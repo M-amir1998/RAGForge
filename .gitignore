@@ -32,6 +32,8 @@ junit*.xml
 /runs/
 benchmarks/cache/
 benchmarks/work/
+# replay queues hold full prompts including retrieved passages
+*.pending.jsonl
 
 # Editors and OS
 .vscode/

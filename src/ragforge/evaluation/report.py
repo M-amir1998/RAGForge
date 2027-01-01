@@ -179,7 +179,9 @@ def _answer_summary(
 
 
 def primary_metric(mode: str, k_values: Sequence[int]) -> str:
-    return f"ndcg@{max(k_values)}" if mode == "retrieval" else "f1"
+    # Sentence-long answers are penalized by token F1 against short references,
+    # so answer runs are compared on "contains reference".
+    return f"ndcg@{max(k_values)}" if mode == "retrieval" else "contains"
 
 
 def summarize(run: Path) -> dict[str, Any]:
@@ -365,18 +367,18 @@ def _charts(summary: dict[str, Any]) -> dict[str, str]:
             (
                 name,
                 float(systems[name]["usage"]["llm_calls"] or 0),
-                float(systems[name]["metrics"]["f1"]),
+                float(systems[name]["metrics"]["contains"]),
             )
             for name in names
-            if "f1" in systems[name]["metrics"]
+            if "contains" in systems[name]["metrics"]
         ]
         if points:
             charts["quality-vs-calls"] = svg.scatter_chart(
-                "Token F1 against model calls per question",
+                "Answers containing the reference against model calls per question",
                 sub,
                 points,
                 x_label="mean model calls per question",
-                y_label="token F1",
+                y_label="contains reference",
                 y_maximum=1.0,
             )
         routes = sorted({route for name in names for route in systems[name].get("routes", {})})
@@ -407,8 +409,10 @@ def _charts(summary: dict[str, Any]) -> dict[str, str]:
 
 
 def _sampling(dataset: dict[str, Any]) -> str:
-    seed = dataset.get("sampling_seed")
-    return "all queries, no sampling" if seed is None else f"sampling seed {seed}"
+    sampled = any("Seeded sample" in note for note in dataset.get("notes", []))
+    if not sampled:
+        return "all judged queries of the split"
+    return f"seeded sample, seed {dataset.get('sampling_seed')}"
 
 
 def _environment_rows(summary: dict[str, Any]) -> list[list[str]]:
@@ -777,7 +781,9 @@ def _limitations(summary: dict[str, Any]) -> list[str]:
         notes.append(
             "Answers are recorded model responses replayed "
             "from a file. The run is reproducible only with "
-            "that recording; the model itself was called outside this package."
+            "that recording; the model itself was called outside this package. Latency and "
+            "token counts do not include the model: replayed calls return instantly and token "
+            "counts are tokenizer estimates."
         )
     failed = sum(info["failed"] for info in summary["systems"].values())
     if failed:

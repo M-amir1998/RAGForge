@@ -384,11 +384,21 @@ def run_benchmark(
     atomic_write_json(manifest_path, manifest)
 
     progress(f"indexing {len(dataset.documents)} documents")
-    manifest["index"] = _build_index(base, dataset, index_dir)
+    index_stats = _build_index(base, dataset, index_dir)
+    # A resumed run finds the index already built; keep the original build
+    # statistics instead of replacing them with "reused".
+    manifest["index"] = previous.get("index") or index_stats
+    manifest["passes"] = int(previous.get("passes", 0)) + 1
     atomic_write_json(manifest_path, manifest)
 
     for system in config.systems:
         stats = _run_system(config, system, base, dataset, output, progress)
+        earlier = manifest["systems"].get(system.name, {})
+        stats["passes"] = int(earlier.get("passes", 0)) + 1
+        stats["queries_run_total"] = int(earlier.get("queries_run_total", 0)) + stats["queries_run"]
+        stats["wall_seconds_total"] = round(
+            float(earlier.get("wall_seconds_total", 0.0)) + stats["wall_seconds"], 3
+        )
         manifest["systems"][system.name] = stats
         atomic_write_json(manifest_path, manifest)
 

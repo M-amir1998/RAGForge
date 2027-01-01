@@ -177,7 +177,8 @@ your environment. The `replay` generation provider supports that:
 
    ```bash
    python benchmarks/scripts/replay_batches.py split <file> --work benchmarks/work --size 12
-   #   answer each benchmarks/work/batch-*.jsonl -> answers-*.jsonl ({"key", "text"} per line)
+   #   answer each benchmarks/work/batch-NNN.jsonl -> answers-NNN.jsonl
+   #   (one {"n": <line number>, "text": "<reply>"} object per line)
    python benchmarks/scripts/replay_batches.py merge <file> --work benchmarks/work --model <label>
    ```
 
@@ -185,12 +186,10 @@ your environment. The `replay` generation provider supports that:
    until nothing is pending. A strategy that makes n model calls in sequence
    needs n rounds.
 
-Batches never contain two prompts about the same question. Reports label such
-runs as replayed recordings. Token counts are estimates in that case, and the
-latency of those runs does not include model time.
-
-The committed HotpotQA run was produced this way; see its report for the
-exact procedure and model labels.
+A batch holds prompts of one purpose and never two prompts about the same
+question. Reports label such runs as replayed recordings. Token counts are
+estimates in that case, and the latency of those runs does not include model
+time.
 
 ## Reproducing a committed run
 
