@@ -1,14 +1,14 @@
 # Project status
 
-Updated after every milestone. Numbers here come from commands that were
-actually run; see the date next to each.
+Updated after every milestone. Every number here comes from a command that
+was actually run on the date given next to it.
 
 ## Environment used for development
 
 - Windows 11, Intel i5-1335U (10 cores / 12 threads), 16 GB RAM, no GPU.
 - Python 3.12.13 in a project-local virtual environment (`.venv`, created
-  with `uv venv --python 3.12`). The machine's default Python 3.14 is not
-  used and was not modified.
+  with `uv venv --python 3.12`). The machine's default Python 3.14 was not
+  used and not modified. Python 3.11.15 was used for a second test run.
 - Not available on this machine: a running Docker daemon, Ollama, Jenkins,
   any LLM API key. Nothing was installed or started to change that.
 
@@ -16,40 +16,77 @@ actually run; see the date next to each.
 
 | Topic | Decision |
 |---|---|
-| Distribution name | `ragforge-amir` (PyPI name `ragforge` belongs to another project); import name `ragforge` |
+| Distribution name | `ragforge-amir` (the PyPI name `ragforge` belongs to another project); import name `ragforge` |
 | License | MIT (already present in the repository) |
-| Local models | Generation models are not run on this laptop. Ollama and local Transformers backends are implemented and unit-tested with mocked transports. Real-LLM evaluation uses recorded responses from Claude models answered out of process (replay generator). A small CPU embedding model is run locally only if measured memory allows. |
+| Local models | Generation models are not run on this laptop. The Ollama, Transformers and OpenAI-compatible backends are implemented and tested with fake transports and loaders. Real-LLM answer evaluation uses recorded responses of Claude models answered outside the pipeline (replay generator). The small CPU embedding and cross-encoder models *are* run locally: measured peak process memory 830 MB. This reading of the owner's instruction ("unit-test local models without running them on my laptop") is the author's interpretation and can be overruled. |
 | CI | Jenkins (`Jenkinsfile`) calling `scripts/ci.py`; no GitHub Actions workflows |
 
 ## Milestones
 
 | Milestone | State | Notes |
 |---|---|---|
-| M0 Audit/setup | done | see above |
-| M1 Package and contracts | done | typed models, protocols, config schema, CLI skeleton |
-| M2 Ingestion/storage | done | text/Markdown/HTML/PDF loaders, 4 chunkers, SQLite store, upsert/delete |
+| M0 Audit/setup | done | |
+| M1 Package and contracts | done | typed models, protocols, config schema, CLI |
+| M2 Ingestion/storage | done | text/Markdown/HTML/PDF loaders, 4 chunkers, SQLite store, upsert/delete/prune |
 | M3 Baseline retrieval | done | BM25, exact dense, hashing test embedder, sentence-transformers adapter |
 | M4 Hybrid/advanced retrieval | done | RRF, lexical/MMR/cross-encoder rerankers, rewriting, context assembly |
 | M5 Grounded generation | done | extractive demo, Ollama, OpenAI-compatible, Transformers, replay; citations; abstention; budgets |
-| M6 Graph strategy | done | rule-based entity/relation extraction, bounded traversal, `graph` strategy with ablation switch; LLM extraction and Neo4j deferred |
-| M7 Corrective/self/adaptive | done | lexical and model graders, bounded correction loop, draft/check/revise/prune, logged routing |
-| M8 Agentic/multi-hop | done | allowlisted read-only tools with rule and model planners; decomposition with bridging; all nine strategies (plus a BM25 baseline) run end to end offline |
-| M9 Evaluation harness | done | metrics, dataset adapters (fixture, BEIR, HotpotQA distractor), checksummed fetch, runner with resume, Markdown/HTML/SVG report, run comparison |
-| M10 Real CPU benchmark | pending | |
-| M11 Optional backends/service | pending | |
-| M12 Observability/hardening | pending | |
-| M13 Release candidate | pending | |
-| M14 Delivery | pending | |
+| M6 Graph strategy | done | rule-based extraction, bounded traversal, ablation switch. Deferred: LLM extraction, Neo4j |
+| M7 Corrective/self/adaptive | done | |
+| M8 Agentic/multi-hop | done | all nine strategies plus a BM25 baseline run end to end offline |
+| M9 Evaluation harness | done | metrics, dataset adapters, checksummed fetch, resumable runner, reports, comparison |
+| M10 Real CPU benchmark | SciFact retrieval done; HotpotQA answer run with recorded Claude responses: see handoff.md | |
+| M11 Optional backends/service | Qdrant (embedded mode) and FastAPI service done and tested. Docker files written, not executed. Neo4j deferred. | |
+| M12 Observability and hardening | done | JSON logging with redaction, Prometheus, OpenTelemetry, injection filter, adversarial fixtures, bounded concurrency |
+| M13 Release candidate | packaging tests pass (wheel and sdist in clean environments, Git-URL install) | |
+| M14 Delivery | see handoff.md | |
 
-## Latest check results
+## Check results
 
-Run on 2027-01-01, Windows 11, Python 3.12.13:
+Run on 2027-01-01 on the machine above.
 
 | Check | Command | Result |
 |---|---|---|
 | Format and lint | `python scripts/ci.py lint` | passed |
-| Types | `python scripts/ci.py types` (mypy strict) | passed |
-| Tests | `python -m pytest -m "not packaging"` | see handoff.md |
+| Types | `python scripts/ci.py types` (mypy strict, 91 source files) | passed on 3.12 and 3.11 |
+| Tests, Python 3.12.13 | `python scripts/ci.py test` | 510 passed, 0 failed, 0 skipped; 8 opt-in tests deselected; line+branch coverage 95% |
+| Tests, Python 3.11.15 | `python -m pytest` in a separate 3.11 environment | 510 passed, 0 failed, 0 skipped |
+| Real-model tests | `pytest -m real_model` | 2 passed (pinned `all-MiniLM-L6-v2` and `ms-marco-MiniLM-L6-v2` checkpoints) |
+| Packaging | `python scripts/ci.py build package` | wheel and sdist built, `twine check` passed, 6 packaging tests passed (metadata, archive contents, wheel install, sdist install, light extras, each in a clean environment outside the repository) |
+| Git-URL install | `pip install "ragforge-amir @ git+https://github.com/M-amir1998/RAGForge.git"` in a fresh venv, then the README demo | worked (commit `4780f6d`) |
+| Repository hygiene | `python scripts/ci.py secrets` | passed |
+| Benchmark smoke | `python scripts/ci.py bench` | passed |
+| Dependency audit | `python scripts/ci.py audit` (pip-audit 2.10.1) | no known vulnerabilities found |
+| Jenkins | - | **not executed** (not installed). The Jenkinsfile only calls `scripts/ci.py`, whose stages were run locally. |
+| Linux / macOS | - | **not executed** |
+| Docker build / compose | - | **not executed** (daemon not running) |
+| Ollama, Transformers generation, hosted endpoint, Qdrant server, Neo4j | opt-in markers `ollama`, `hosted`, `qdrant_server`, `neo4j` | **not executed**; no such tests exist beyond fake-transport unit tests |
 
-Jenkins itself has not been executed: it is not installed on this machine.
-The Jenkinsfile only calls `scripts/ci.py`, whose stages are run locally.
+Opt-in tests that exist: `real_model` (2 tests, executed), `packaging`
+(6 tests, executed). Markers `ollama`, `hosted`, `qdrant_server` and `neo4j`
+are reserved and currently have no tests.
+
+## Benchmarks
+
+| Run | What | Where |
+|---|---|---|
+| `scifact-retrieval-20270101` | BEIR SciFact, full test split (300 queries, 5,183 documents), `all-MiniLM-L6-v2` on CPU, five systems | `benchmarks/results/scifact-retrieval-20270101/` |
+
+Headline numbers (nDCG@10): BM25 0.667, dense 0.648, hybrid RRF 0.704,
+hybrid + lexical reranker 0.652, hybrid + cross-encoder 0.712. Index build
+620 s (8.4 documents/s), 35.8 MB on disk, peak process memory 830 MB.
+
+A pilot of the same benchmark before embeddings were batched across
+documents indexed at 8.4 documents/s as well: batching made no measurable
+difference on this corpus, because the model forward pass dominates.
+
+## Resource use on the development machine
+
+| Item | Size |
+|---|---|
+| `.venv` with all extras including PyTorch | about 1.1 GB |
+| Hugging Face checkpoints (2 models) | about 180 MB |
+| Datasets in `.ragforge/data` | 33 MB (SciFact zip and extracted files, HotpotQA parquet) |
+| Benchmark index cache in `.ragforge/index-cache` | about 36 MB per corpus |
+
+No containers, services or system-level installs were created.

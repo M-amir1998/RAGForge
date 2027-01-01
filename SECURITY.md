@@ -81,5 +81,7 @@ untrusted.
 ## Dependency vulnerabilities
 
 `python scripts/ci.py audit` runs `pip-audit` against the installed
-environment. Results of the last run are recorded in
-`docs/development/status.md`.
+environment. Last run: 2027-01-01, development environment with all extras
+except `neo4j` (including PyTorch and sentence-transformers): "No known
+vulnerabilities found". The audit needs network access and is a separate,
+optional CI stage; re-run it before relying on this statement.

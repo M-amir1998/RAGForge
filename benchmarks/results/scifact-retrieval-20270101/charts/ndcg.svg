@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="737" height="282" viewBox="0 0 737 282" role="img" aria-label="nDCG@10 by system (document level). scifact (test), n=300 queries, embedding sentence-transformers/all-MiniLM-L6-v2, run scifact-retrieval-20270101" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
+<rect width="737" height="282" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-size="15" text-anchor="start" fill="#191919" font-weight="600">nDCG@10 by system (document level)</text>
+<text x="16.0" y="44.0" font-size="11" text-anchor="start" fill="#666666" font-weight="400">scifact (test), n=300 queries, embedding sentence-transformers/all-MiniLM-L6-v2, run scifact-retrieval-20270101</text>
+<line x1="196.8" y1="62.0" x2="196.8" y2="242.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="196.8" y="258.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">0.000</text>
+<line x1="311.8" y1="62.0" x2="311.8" y2="242.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="311.8" y="258.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">0.250</text>
+<line x1="426.8" y1="62.0" x2="426.8" y2="242.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="426.8" y="258.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">0.500</text>
+<line x1="541.8" y1="62.0" x2="541.8" y2="242.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="541.8" y="258.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">0.750</text>
+<line x1="656.8" y1="62.0" x2="656.8" y2="242.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="656.8" y="258.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">1.00</text>
+<text x="426.8" y="276.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">nDCG@10 (0-1, higher is better)</text>
+<text x="186.8" y="83.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">bm25</text>
+<path d="M196.8,69.0 h302.9 q4.0,0 4.0,4.0 v12.0 q0,4.0 -4.0,4.0 h-302.9 z" fill="#257de0"><title>bm25 - nDCG@10: 0.667</title></path>
+<text x="509.7" y="85.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">0.667</text>
+<text x="186.8" y="119.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">dense</text>
+<path d="M196.8,105.0 h293.9 q4.0,0 4.0,4.0 v12.0 q0,4.0 -4.0,4.0 h-293.9 z" fill="#257de0"><title>dense - nDCG@10: 0.648</title></path>
+<text x="500.7" y="121.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">0.648</text>
+<text x="186.8" y="155.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">hybrid-rrf</text>
+<path d="M196.8,141.0 h319.8 q4.0,0 4.0,4.0 v12.0 q0,4.0 -4.0,4.0 h-319.8 z" fill="#257de0"><title>hybrid-rrf - nDCG@10: 0.704</title></path>
+<text x="526.6" y="157.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">0.704</text>
+<text x="186.8" y="191.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">hybrid-rerank-lexical</text>
+<path d="M196.8,177.0 h295.9 q4.0,0 4.0,4.0 v12.0 q0,4.0 -4.0,4.0 h-295.9 z" fill="#257de0"><title>hybrid-rerank-lexical - nDCG@10: 0.652</title></path>
+<text x="502.7" y="193.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">0.652</text>
+<text x="186.8" y="227.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">hybrid-rerank-cross-encoder</text>
+<path d="M196.8,213.0 h323.4 q4.0,0 4.0,4.0 v12.0 q0,4.0 -4.0,4.0 h-323.4 z" fill="#257de0"><title>hybrid-rerank-cross-encoder - nDCG@10: 0.712</title></path>
+<text x="530.2" y="229.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">0.712</text>
+</svg>

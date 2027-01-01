@@ -36,6 +36,24 @@ First development series (`0.1.0.dev0`). Not published to PyPI.
 - Evaluation harness: metrics, dataset adapters (fixture, BEIR, HotpotQA),
   checksummed downloads, resumable runner, Markdown/HTML/SVG reports, run
   comparison.
+- Qdrant dense backend (embedded local mode or server), reconciled against
+  the SQLite store on open.
+- Optional HTTP service (`ragforge serve`): health, readiness, query and
+  strategy endpoints, one error shape, bounded concurrency, timeouts with
+  cooperative cancellation, optional bearer token, versioned OpenAPI.
+- Observability: pipeline observers, opt-in JSON logging with redaction,
+  Prometheus metrics, OpenTelemetry export of recorded traces.
 - CLI: `doctor`, `init`, `ingest`, `ask`, `retrieve`, `strategies list`,
-  `index ...`, `benchmark ...`, `data ...`.
-- Jenkinsfile and the portable `scripts/ci.py` runner.
+  `index ...`, `benchmark ...`, `data ...`, `serve`.
+- Benchmark results with raw records under `benchmarks/results/`.
+- Guides, architecture overview, ADRs, research references and licences.
+- Jenkinsfile and the portable `scripts/ci.py` runner; packaging tests that
+  install the wheel and sdist into clean environments.
+
+### Known limitations
+
+- Ollama, local Transformers and OpenAI-compatible backends are tested
+  against fake transports only.
+- Docker files are unvalidated; Linux and macOS are untested; Jenkins has not
+  executed the pipeline.
+- No Neo4j adapter, no LLM-based graph extraction, no hosted-provider run.
