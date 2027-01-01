@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import time
 from collections.abc import Callable, Iterable, Sequence
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Protocol
 
@@ -34,6 +35,40 @@ from ragforge.indexing.store import SQLiteStore, export_manifest
 
 INDEX_SCHEMA_VERSION = 1
 MANIFEST_FILENAME = "manifest.json"
+
+
+#: Documents are embedded in groups of about this many model batches.
+_GROUP_BATCHES = 4
+
+
+@dataclass(frozen=True)
+class _Prepared:
+    """A chunked document waiting to be embedded and stored."""
+
+    document: Document
+    digest: str
+    replaces: bool
+    chunks: list[Chunk]
+
+
+@dataclass
+class _Outcome:
+    """Accumulates the result of one ``upsert_documents`` call."""
+
+    added: list[str] = field(default_factory=list)
+    updated: list[str] = field(default_factory=list)
+    unchanged: list[str] = field(default_factory=list)
+    failures: list[IngestFailure] = field(default_factory=list)
+    duplicates: dict[str, str] = field(default_factory=dict)
+    written: int = 0
+    removed: int = 0
+
+    def fail(self, document: Document, error: Exception) -> None:
+        self.failures.append(
+            IngestFailure(
+                source=document.source, error_type=type(error).__name__, message=str(error)
+            )
+        )
 
 
 class IndexListener(Protocol):
@@ -206,17 +241,16 @@ class CorpusIndex:
         """Add or replace documents. Idempotent: unchanged content is a no-op.
 
         Every failure is reported per document; the rest of the batch still
-        proceeds. Each document is committed atomically.
+        proceeds. Each document is committed atomically. Chunks of several
+        documents are embedded together (``embed_batch_size`` chunks per model
+        call), which matters with real models where per-call overhead is high.
         """
         started = time.perf_counter()
-        added: list[str] = []
-        updated: list[str] = []
-        unchanged: list[str] = []
-        failures: list[IngestFailure] = []
-        duplicates: dict[str, str] = {}
-        written = removed = 0
+        outcome = _Outcome()
         seen: set[str] = set()
-        document_count, chunk_count = self.store.counts()
+        documents_planned, chunks_planned = self.store.counts()
+        group: list[_Prepared] = []
+        group_chunks = 0
 
         for document in documents:
             try:
@@ -226,54 +260,91 @@ class CorpusIndex:
                 digest = content_hash(document.text)
                 previous = self.store.get_document_version(document.document_id)
                 if previous is not None and previous.content_hash == digest:
-                    unchanged.append(document.document_id)
+                    outcome.unchanged.append(document.document_id)
                     continue
                 chunks = self.chunker.chunk(document)
                 if not chunks:
                     raise IngestionError("document contains no text after normalization")
                 old_chunks = previous.chunk_count if previous else 0
-                if previous is None and document_count + 1 > self.max_documents:
+                if previous is None and documents_planned + 1 > self.max_documents:
                     raise LimitExceededError(f"index is limited to {self.max_documents} documents")
-                if chunk_count - old_chunks + len(chunks) > self.max_chunks:
+                if chunks_planned - old_chunks + len(chunks) > self.max_chunks:
                     raise LimitExceededError(f"index is limited to {self.max_chunks} chunks")
-                vectors = self._embed(chunks)
-                version = DocumentVersion(
-                    document_id=document.document_id,
-                    content_hash=digest,
-                    source=document.source,
-                    ingested_at=self._clock(),
-                    chunk_count=len(chunks),
-                )
-                twin = self.store.find_by_content_hash(digest, exclude=document.document_id)
-                stale = self.store.replace_document(version, chunks, vectors)
             except RAGForgeError as exc:
-                failures.append(
-                    IngestFailure(
-                        source=document.source, error_type=type(exc).__name__, message=str(exc)
-                    )
-                )
+                outcome.fail(document, exc)
                 continue
-            self._apply(chunks, vectors, stale)
-            if twin is not None:
-                duplicates[document.document_id] = twin
-            (updated if previous else added).append(document.document_id)
-            document_count += 0 if previous else 1
-            chunk_count += len(chunks) - len(stale)
-            written += len(chunks)
-            removed += len(stale)
+            documents_planned += 0 if previous else 1
+            chunks_planned += len(chunks) - old_chunks
+            group.append(_Prepared(document, digest, previous is not None, chunks))
+            group_chunks += len(chunks)
+            if group_chunks >= self.embed_batch_size * _GROUP_BATCHES:
+                released = self._commit_group(group, outcome)
+                documents_planned -= released[0]
+                chunks_planned -= released[1]
+                group, group_chunks = [], 0
+        self._commit_group(group, outcome)
 
-        if added or updated:
+        if outcome.added or outcome.updated:
             self._refresh_manifest()
         return IngestReport(
-            added=tuple(added),
-            updated=tuple(updated),
-            unchanged=tuple(unchanged),
-            failures=tuple(failures),
-            duplicate_content=duplicates,
-            chunks_written=written,
-            chunks_removed=removed,
+            added=tuple(outcome.added),
+            updated=tuple(outcome.updated),
+            unchanged=tuple(outcome.unchanged),
+            failures=tuple(outcome.failures),
+            duplicate_content=outcome.duplicates,
+            chunks_written=outcome.written,
+            chunks_removed=outcome.removed,
             elapsed_ms=(time.perf_counter() - started) * 1000.0,
         )
+
+    def _commit_group(self, group: list[_Prepared], outcome: _Outcome) -> tuple[int, int]:
+        """Embed and store a group of prepared documents.
+
+        Returns how many new documents and chunks that had been counted
+        against the limits failed after all, so the caller can release them.
+        """
+        if not group:
+            return 0, 0
+        try:
+            vectors = self._embed([chunk for item in group for chunk in item.chunks])
+            per_document: list[Matrix | RAGForgeError] = []
+            offset = 0
+            for item in group:
+                per_document.append(vectors[offset : offset + len(item.chunks)])
+                offset += len(item.chunks)
+        except RAGForgeError:
+            # One bad document must not take the whole group down: embed each
+            # document on its own to find out which one fails.
+            per_document = []
+            for item in group:
+                try:
+                    per_document.append(self._embed(item.chunks))
+                except RAGForgeError as exc:
+                    per_document.append(exc)
+        released_documents = released_chunks = 0
+        for item, result in zip(group, per_document, strict=True):
+            document = item.document
+            if isinstance(result, RAGForgeError):
+                outcome.fail(document, result)
+                released_documents += 0 if item.replaces else 1
+                released_chunks += len(item.chunks)
+                continue
+            version = DocumentVersion(
+                document_id=document.document_id,
+                content_hash=item.digest,
+                source=document.source,
+                ingested_at=self._clock(),
+                chunk_count=len(item.chunks),
+            )
+            twin = self.store.find_by_content_hash(item.digest, exclude=document.document_id)
+            stale = self.store.replace_document(version, item.chunks, result)
+            self._apply(item.chunks, result, stale)
+            if twin is not None:
+                outcome.duplicates[document.document_id] = twin
+            (outcome.updated if item.replaces else outcome.added).append(document.document_id)
+            outcome.written += len(item.chunks)
+            outcome.removed += len(stale)
+        return released_documents, released_chunks
 
     def delete_documents(self, document_ids: Iterable[str]) -> IngestReport:
         started = time.perf_counter()
