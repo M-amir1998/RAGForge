@@ -56,7 +56,8 @@ def stage_test() -> None:
         "-m",
         "pytest",
         "-m",
-        "not packaging",
+        "not packaging and not real_model and not ollama and not hosted "
+        "and not qdrant_server and not neo4j",
         "--cov=ragforge",
         "--cov-report=term",
         f"--cov-report=xml:{reports / 'coverage.xml'}",

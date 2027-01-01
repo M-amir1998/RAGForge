@@ -76,6 +76,9 @@ class SystemSpec(_Spec):
     #: Pipeline sections to change for this system, e.g. ``{"reranking": {...}}``.
     #: Index-defining sections (embedding, chunking) cannot be overridden.
     overrides: dict[str, dict[str, Any]] = Field(default_factory=dict)
+    #: Timed repetitions for this system only (retrieval mode). Set to 0 for
+    #: expensive systems such as cross-encoder reranking.
+    latency_repeats: int | None = Field(default=None, ge=0, le=20)
 
     @model_validator(mode="after")
     def _one_target(self) -> SystemSpec:
@@ -468,12 +471,15 @@ def _run_system(
                 _retrieval_record(pipeline, system, query, config.retrieval_depth, 0)
             pipeline.clear_caches()
         warmup_seconds = time.perf_counter() - warm_started
+        repeats = (
+            config.latency_repeats if system.latency_repeats is None else system.latency_repeats
+        )
         errors = 0
         for query in pending:
             try:
                 if config.mode == "retrieval":
                     record = _retrieval_record(
-                        pipeline, system, query, config.retrieval_depth, config.latency_repeats
+                        pipeline, system, query, config.retrieval_depth, repeats
                     )
                 else:
                     record = _answer_record(pipeline, system, query)

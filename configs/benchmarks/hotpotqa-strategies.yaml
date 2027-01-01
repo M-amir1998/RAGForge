@@ -1,0 +1,68 @@
+# Nine strategies on a HotpotQA sample with real embeddings and a real LLM
+# whose responses are recorded and replayed.
+#
+# The generator here is the "replay" provider: the pipeline does not call a
+# model itself. Unseen prompts are queued, answered out of process and
+# imported into the recording (see benchmarks/scripts/replay_batches.py and
+# docs/guides/benchmarking.md). To use a model the pipeline can call directly,
+# replace the generation section, for example:
+#   generation: {provider: ollama, model: "qwen2.5:1.5b"}
+#
+# Prerequisites: pip install "ragforge-amir[embeddings,eval]"
+#                ragforge data fetch hotpotqa
+schema_version: 1
+name: hotpotqa-strategies
+description: >-
+  All nine strategies on a seeded sample of 20 HotpotQA development questions
+  (shared distractor corpus), all-MiniLM-L6-v2 embeddings, answers generated
+  by a Claude Haiku model through recorded responses.
+mode: answer
+dataset:
+  name: hotpotqa
+  max_queries: 20
+  seed: 7
+pipeline:
+  chunking: {strategy: recursive, chunk_tokens: 200, overlap_tokens: 20}
+  embedding:
+    provider: sentence-transformers
+    model: sentence-transformers/all-MiniLM-L6-v2
+    revision: 1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+    batch_size: 16
+    threads: 4
+  retrieval: {top_k: 4, candidate_k: 20}
+  context: {max_evidence_tokens: 700, max_evidence_items: 4}
+  graph: {enabled: true, max_hops: 1}
+  generation:
+    provider: replay
+    model: claude-haiku (Claude Code subagent)
+    replay_path: benchmarks/recordings/hotpotqa-haiku.jsonl
+    max_output_tokens: 160
+  budget: {max_llm_calls: 8, max_retrieval_calls: 12, max_seconds: 300}
+index_cache: .ragforge/index-cache
+baseline: hybrid
+systems:
+  - {name: naive, strategy: naive}
+  - {name: hybrid, strategy: hybrid}
+  - name: advanced
+    strategy: advanced
+    params: {rewrite: rule, rerank: lexical, parent_expansion: false}
+  - {name: graph, strategy: graph}
+  - name: corrective
+    description: model-graded retrieval sufficiency, rule-based rewrite
+    strategy: corrective
+    params: {grader: llm}
+  - name: self-eval
+    description: model critic checks every sentence of the draft
+    strategy: self-eval
+    params: {verifier: llm}
+  - name: adaptive
+    description: model router; the multi-step route decomposes with the model
+    strategy: adaptive
+    params: {router: llm, decompose: llm}
+  - name: agentic
+    description: deterministic rule planner (no planning calls), model answer
+    strategy: agentic
+  - name: multi-hop
+    description: model decomposition, intermediate answers as bridges
+    strategy: multi-hop
+    params: {decompose: llm}

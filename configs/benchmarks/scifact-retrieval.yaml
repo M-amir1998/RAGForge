@@ -1,0 +1,61 @@
+# SciFact (BEIR) retrieval comparison with a real CPU embedding model.
+#
+# Prerequisites (one-off, needs network):
+#   pip install "ragforge-amir[embeddings,eval]"
+#   ragforge data fetch scifact          # 2.8 MB, checksum verified
+# The first run downloads the two pinned checkpoints (about 90 MB each).
+#
+#   ragforge benchmark run --config configs/benchmarks/scifact-retrieval.yaml
+#
+# Full test split (300 claims) against the full corpus (5,183 abstracts).
+# No hyper-parameter was tuned on the test labels: RRF k = 60 and equal
+# weights are the library defaults.
+schema_version: 1
+name: scifact-retrieval
+description: >-
+  BM25, dense, hybrid (RRF) and hybrid plus cross-encoder reranking on the
+  full BEIR SciFact test split with all-MiniLM-L6-v2 embeddings on CPU.
+mode: retrieval
+dataset:
+  name: scifact
+  split: test
+pipeline:
+  chunking: {strategy: recursive, chunk_tokens: 200, overlap_tokens: 20}
+  embedding:
+    provider: sentence-transformers
+    model: sentence-transformers/all-MiniLM-L6-v2
+    revision: 1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+    batch_size: 16
+    threads: 4
+  retrieval: {rrf_k: 60, sparse_weight: 1.0, dense_weight: 1.0}
+k_values: [1, 3, 5, 10]
+retrieval_depth: 30
+warmup_queries: 3
+latency_repeats: 2
+index_cache: .ragforge/index-cache
+baseline: bm25
+systems:
+  - name: bm25
+    retriever: bm25
+  - name: dense
+    description: exact cosine over all-MiniLM-L6-v2 embeddings
+    retriever: dense
+  - name: hybrid-rrf
+    description: BM25 and dense fused with Reciprocal Rank Fusion (k=60)
+    retriever: hybrid
+  - name: hybrid-rerank-lexical
+    description: hybrid candidates reordered by query-term coverage (no model)
+    strategy: advanced
+    params: {rewrite: none, rerank: lexical, parent_expansion: false}
+  - name: hybrid-rerank-cross-encoder
+    description: top 30 hybrid candidates rescored by ms-marco-MiniLM-L6-v2
+    strategy: advanced
+    params: {rewrite: none, rerank: configured, parent_expansion: false}
+    latency_repeats: 0   # each query costs 30 forward passes; time it once
+    overrides:
+      reranking:
+        provider: cross-encoder
+        model: cross-encoder/ms-marco-MiniLM-L6-v2
+        revision: 233902d25c440f23af6f7d6e94d2946bac0bee0a
+        candidates: 30
+        batch_size: 16

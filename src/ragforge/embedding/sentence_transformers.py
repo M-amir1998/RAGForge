@@ -21,8 +21,8 @@ class SentenceTransformerEmbedder:
     ``revision`` (a commit hash on the Hugging Face Hub) for reproducible runs.
 
     ``model_factory`` exists for tests: it receives ``(name, revision)`` and
-    returns an object with ``encode`` and
-    ``get_sentence_embedding_dimension``.
+    returns an object with ``encode`` and ``get_embedding_dimension`` (or the
+    older ``get_sentence_embedding_dimension``).
     """
 
     def __init__(
@@ -49,7 +49,10 @@ class SentenceTransformerEmbedder:
     @property
     def identity(self) -> EmbeddingIdentity:
         if self._identity is None:
-            dimension = self._ensure_model().get_sentence_embedding_dimension()
+            model = self._ensure_model()
+            # Renamed in newer sentence-transformers releases; support both.
+            getter = getattr(model, "get_embedding_dimension", None)
+            dimension = getter() if getter else model.get_sentence_embedding_dimension()
             if not isinstance(dimension, int) or dimension <= 0:
                 raise EmbeddingError(f"model {self.model_name} reports no embedding dimension")
             self._identity = EmbeddingIdentity(

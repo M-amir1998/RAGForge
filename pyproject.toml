@@ -42,8 +42,8 @@ qdrant = ["qdrant-client>=1.10"]
 neo4j = ["neo4j>=5.20"]
 serve = ["fastapi>=0.111", "uvicorn>=0.30"]
 telemetry = ["opentelemetry-api>=1.25", "opentelemetry-sdk>=1.25", "prometheus-client>=0.20"]
-# Process memory measurement for benchmarks.
-eval = ["psutil>=5.9"]
+# Benchmarks: process memory measurement and parquet dataset files.
+eval = ["psutil>=5.9", "pyarrow>=15"]
 # Convenience bundle for a realistic CPU-only setup.
 cpu = ["ragforge-amir[embeddings,pdf,eval]"]
 dev = [
@@ -53,6 +53,7 @@ dev = [
     "mypy>=1.10",
     "pip-audit>=2.7",
     "psutil>=5.9",
+    "pyarrow>=15",
     "pytest>=8.2",
     "pytest-cov>=5.0",
     "ruff>=0.5",
@@ -115,7 +116,9 @@ plugins = ["pydantic.mypy"]
 files = ["src/ragforge"]
 
 [[tool.mypy.overrides]]
-# Optional third-party backends are imported lazily and may be absent.
+# Optional third-party backends are imported lazily and may be absent. They
+# are treated as untyped whether or not they are installed, so the type check
+# gives the same result in every environment.
 module = [
     "sentence_transformers.*",
     "transformers.*",
@@ -123,15 +126,18 @@ module = [
     "pypdf.*",
     "qdrant_client.*",
     "neo4j.*",
+    "pyarrow.*",
     "prometheus_client.*",
     "opentelemetry.*",
     "uvicorn.*",
 ]
 ignore_missing_imports = true
+follow_imports = "skip"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-ra --strict-markers --strict-config"
+# Tests that load real checkpoints or contact real services are opt-in.
+addopts = "-ra --strict-markers --strict-config -m 'not packaging and not real_model and not ollama and not hosted and not qdrant_server and not neo4j'"
 markers = [
     "real_model: downloads or loads a real embedding/reranking checkpoint (opt-in)",
     "ollama: needs a running Ollama server (opt-in)",

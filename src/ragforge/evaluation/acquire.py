@@ -56,16 +56,24 @@ SOURCES: dict[str, DatasetSource] = {
     ),
     "hotpotqa": DatasetSource(
         name="hotpotqa",
-        url="http://curtis.ml.cmu.edu/datasets/hotpot/hotpot_dev_distractor_v1.json",
-        filename="hotpot_dev_distractor_v1.json",
-        approx_bytes=46_000_000,
+        # The host named on hotpotqa.github.io (curtis.ml.cmu.edu) no longer
+        # resolves (checked 2027-01-01), so the file comes from the dataset
+        # authors' Hugging Face repository, pinned to one revision.
+        url=(
+            "https://huggingface.co/datasets/hotpotqa/hotpot_qa/resolve/"
+            "1908d6afbbead072334abe2965f91bd2709910ab/distractor/"
+            "validation-00000-of-00001.parquet"
+        ),
+        filename="hotpotqa-distractor-validation.parquet",
+        approx_bytes=27_452_575,
         checksum_algorithm="sha256",
-        # Upstream publishes no checksum. This value is recorded on first
-        # download by `ragforge data fetch` and verified from then on.
-        checksum="",
+        checksum="c20b638ca82b21d04fe12e14ff417ad05153d4d215a65de54497fca4e972f7c6",
         license="CC BY-SA 4.0",
         homepage="https://hotpotqa.github.io/",
-        description="HotpotQA development set, distractor setting (7,405 questions, about 46 MB).",
+        description=(
+            "HotpotQA development set, distractor setting (7,405 questions). Reading the "
+            'parquet file needs pyarrow: pip install "ragforge-amir[eval]".'
+        ),
     ),
 }
 

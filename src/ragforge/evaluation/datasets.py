@@ -18,7 +18,7 @@ from importlib import resources
 from pathlib import Path
 from typing import Any
 
-from ragforge.contracts.errors import EvaluationError
+from ragforge.contracts.errors import EvaluationError, MissingExtraError
 from ragforge.contracts.ids import document_id_for_source, sha256_hex
 from ragforge.contracts.models import Document
 from ragforge.ingestion.loaders import default_loaders
@@ -239,6 +239,54 @@ def load_beir(
 # --------------------------------------------------------------------------- HotpotQA
 
 
+def _read_hotpotqa(path: Path) -> list[dict[str, Any]]:
+    """Read the official JSON release or the Hugging Face parquet export.
+
+    Both are returned in the official shape: ``context`` as a list of
+    ``[title, sentences]`` pairs and ``supporting_facts`` as ``[title, index]``.
+    """
+    if path.suffix == ".parquet":
+        try:
+            import pyarrow.parquet as parquet
+        except ImportError as exc:
+            raise MissingExtraError("reading the HotpotQA parquet file", "eval") from exc
+        try:
+            rows = parquet.read_table(path).to_pylist()
+        except (OSError, ValueError) as exc:
+            raise EvaluationError(f"cannot read HotpotQA file {path}: {exc}") from exc
+        return [
+            {
+                "_id": row["id"],
+                "question": row["question"],
+                "answer": row["answer"],
+                "type": row.get("type"),
+                "level": row.get("level"),
+                "context": [
+                    [title, sentences]
+                    for title, sentences in zip(
+                        row["context"]["title"], row["context"]["sentences"], strict=True
+                    )
+                ],
+                "supporting_facts": [
+                    [title, index]
+                    for title, index in zip(
+                        row["supporting_facts"]["title"],
+                        row["supporting_facts"]["sent_id"],
+                        strict=True,
+                    )
+                ],
+            }
+            for row in rows
+        ]
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise EvaluationError(f"cannot read HotpotQA file {path}: {exc}") from exc
+    if not isinstance(raw, list):
+        raise EvaluationError(f"{path}: expected a JSON list of questions")
+    return raw
+
+
 def load_hotpotqa_distractor(
     path: Path,
     *,
@@ -259,12 +307,7 @@ def load_hotpotqa_distractor(
     Gold evidence is the set of supporting paragraph titles. It is used only
     for scoring, never at query time.
     """
-    try:
-        raw = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
-        raise EvaluationError(f"cannot read HotpotQA file {path}: {exc}") from exc
-    if not isinstance(raw, list):
-        raise EvaluationError(f"{path}: expected a JSON list of questions")
+    raw = _read_hotpotqa(path)
     selected = _sample(sorted(raw, key=lambda entry: entry["_id"]), max_queries, seed)
 
     documents: dict[str, Document] = {}
@@ -300,7 +343,7 @@ def load_hotpotqa_distractor(
         name="hotpotqa-distractor",
         split="validation",
         license="CC BY-SA 4.0",
-        source="https://hotpotqa.github.io/ (hotpot_dev_distractor_v1.json)",
+        source="https://hotpotqa.github.io/ (development set, distractor setting)",
         revision=revision,
         document_count=len(documents),
         query_count=len(queries),

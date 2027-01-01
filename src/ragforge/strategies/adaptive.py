@@ -100,6 +100,8 @@ class AdaptiveParams(BaseModel):
     allow_no_retrieval: bool = True
     #: Force one route for every question (the fixed-policy ablation).
     force: Literal["no_retrieval", "single_step", "multi_step"] | None = None
+    #: How the multi-step route decomposes questions (see the multi-hop strategy).
+    decompose: Literal["rule", "llm"] = "rule"
 
 
 class AdaptiveStrategy:
@@ -120,9 +122,11 @@ class AdaptiveStrategy:
     def __init__(self, params: AdaptiveParams | None = None) -> None:
         self.params = params or AdaptiveParams()
         steps = ["route"] if self.params.router == "llm" else []
+        if self.params.decompose == "llm":
+            steps.append("decompose (multi-step route)")
         self.llm_steps: tuple[str, ...] = (*steps, "direct_answer or answer")
         self._single = hybrid()
-        self._multi = MultiHopStrategy(MultiHopParams())
+        self._multi = MultiHopStrategy(MultiHopParams(decompose=self.params.decompose))
 
     def route(self, question: str, toolbox: Toolbox, ctx: RunContext) -> RouteDecision:
         if self.params.force is not None:

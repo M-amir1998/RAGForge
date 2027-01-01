@@ -136,6 +136,42 @@ def test_hotpotqa_builds_a_shared_deduplicated_corpus(tmp_path: Path) -> None:
     assert any("not comparable" in note for note in dataset.info.notes)
 
 
+def test_hotpotqa_parquet_export_loads_like_the_json_release(tmp_path: Path) -> None:
+    import pyarrow as pa
+    import pyarrow.parquet as parquet
+
+    entries = [hotpot_entry(i) for i in range(8)]
+    json_path = tmp_path / "hotpot.json"
+    json_path.write_text(json.dumps(entries), encoding="utf-8")
+    rows = [
+        {
+            "id": entry["_id"],
+            "question": entry["question"],
+            "answer": entry["answer"],
+            "type": entry["type"],
+            "level": entry["level"],
+            "supporting_facts": {
+                "title": [title for title, _ in entry["supporting_facts"]],
+                "sent_id": [index for _, index in entry["supporting_facts"]],
+            },
+            "context": {
+                "title": [title for title, _ in entry["context"]],
+                "sentences": [sentences for _, sentences in entry["context"]],
+            },
+        }
+        for entry in entries
+    ]
+    parquet_path = tmp_path / "hotpot.parquet"
+    parquet.write_table(pa.Table.from_pylist(rows), parquet_path)
+    from_json = load_hotpotqa_distractor(json_path, max_queries=5, seed=3)
+    from_parquet = load_hotpotqa_distractor(parquet_path, max_queries=5, seed=3)
+    assert from_parquet.queries == from_json.queries
+    assert from_parquet.content_hash() == from_json.content_hash()
+    (tmp_path / "broken.parquet").write_bytes(b"not parquet")
+    with pytest.raises(EvaluationError, match="cannot read HotpotQA file"):
+        load_hotpotqa_distractor(tmp_path / "broken.parquet")
+
+
 def test_hotpotqa_loader_rejects_bad_files(tmp_path: Path) -> None:
     with pytest.raises(EvaluationError, match="cannot read HotpotQA file"):
         load_hotpotqa_distractor(tmp_path / "missing.json")
