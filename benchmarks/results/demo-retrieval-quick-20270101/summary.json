@@ -1,0 +1,712 @@
+{
+  "baseline": "bm25",
+  "completed_at": "2027-01-01T02:59:57+00:00",
+  "dataset": {
+    "content_hash": "0321179ab8d7b5eb",
+    "document_count": 12,
+    "license": "MIT (self-authored synthetic fixture)",
+    "name": "ragforge-demo",
+    "notes": [
+      "Synthetic documentation written for this project; results are regression fixtures, not evidence about real-world quality."
+    ],
+    "query_count": 32,
+    "revision": "0321179ab8d7b5eb",
+    "sampling_seed": null,
+    "source": "bundled with ragforge (ragforge/resources/demo)",
+    "split": "all"
+  },
+  "description": "First-stage retrievers and the reranked advanced strategy on the bundled synthetic corpus, with the deterministic hashing test embedder.",
+  "environment": {
+    "cpu_count": 12,
+    "device": "cpu",
+    "machine": "AMD64",
+    "memory_gb": 16.8,
+    "packages": {
+      "PyYAML": "6.0.5",
+      "numpy": "2.6.0",
+      "psutil": "7.2.2",
+      "pydantic": "2.14.4",
+      "qdrant-client": "1.21.0",
+      "sentence-transformers": "6.3.0",
+      "torch": "2.16.0",
+      "transformers": "5.27.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "python": "3.12.13",
+    "ragforge": "0.1.0.dev0"
+  },
+  "git": {
+    "commit": "c9513d75dba7984321d0d183fcd6103f647a4d56",
+    "dirty": false
+  },
+  "index": {
+    "chunking": {
+      "name": "markdown",
+      "params": {
+        "chunk_tokens": 120,
+        "overlap_tokens": 20
+      },
+      "tokenizer": "regex-v1",
+      "version": 1
+    },
+    "chunks": 37,
+    "content_version": "992a8f803e8ee82a",
+    "documents": 12,
+    "documents_embedded": 12,
+    "documents_per_second": 61.86,
+    "embedding": {
+      "dimension": 384,
+      "kind": "test",
+      "name": "ragforge/hashing-embedder",
+      "normalized": true,
+      "revision": "v1"
+    },
+    "generator": {
+      "kind": "test",
+      "model": "extractive-demo",
+      "provider": "ragforge",
+      "revision": "v1"
+    },
+    "index_bytes": 156370,
+    "ingest_seconds": 0.194,
+    "reused_existing_index": false,
+    "rss_after_bytes": 56745984,
+    "rss_before_bytes": 54816768
+  },
+  "k_values": [
+    1,
+    3,
+    5
+  ],
+  "mode": "retrieval",
+  "name": "demo-retrieval-quick",
+  "peak_rss_bytes": 58073088,
+  "primary_metric": "ndcg@5",
+  "run_id": "demo-retrieval-quick-20270101",
+  "started_at": "2027-01-01T02:59:55+00:00",
+  "status": "completed",
+  "systems": {
+    "bm25": {
+      "by_category": {
+        "contradiction": {
+          "ndcg@5": 1.0,
+          "queries": 2
+        },
+        "exact_identifier": {
+          "ndcg@5": 1.0,
+          "queries": 6
+        },
+        "fact": {
+          "ndcg@5": 1.0,
+          "queries": 6
+        },
+        "injection": {
+          "ndcg@5": 1.0,
+          "queries": 2
+        },
+        "multi_hop": {
+          "ndcg@5": 0.9401379622139018,
+          "queries": 5
+        },
+        "paraphrase": {
+          "ndcg@5": 1.0,
+          "queries": 5
+        },
+        "unicode": {
+          "ndcg@5": 1.0,
+          "queries": 2
+        }
+      },
+      "errors": {},
+      "failed": 0,
+      "judged_queries": 28,
+      "latency_ms": {
+        "mean": 0.46900000000000003,
+        "n": 32,
+        "p50": 0.4105,
+        "p95": 0.8571499999999997,
+        "p99": 1.13125
+      },
+      "metrics": {
+        "all_gold@1": 0.7857142857142857,
+        "all_gold@3": 0.9285714285714286,
+        "all_gold@5": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "map@1": 1.0,
+        "map@3": 0.9642857142857143,
+        "map@5": 0.9785714285714285,
+        "mrr@1": 1.0,
+        "mrr@3": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@1": 1.0,
+        "ndcg@3": 0.9723676566261041,
+        "ndcg@5": 0.9893103503953397,
+        "precision@1": 1.0,
+        "precision@3": 0.38095238095238093,
+        "precision@5": 0.24285714285714288,
+        "recall@1": 0.8928571428571429,
+        "recall@3": 0.9642857142857143,
+        "recall@5": 1.0
+      },
+      "queries": 32,
+      "repeat_latency_ms": {
+        "mean": 0.38934375,
+        "n": 64,
+        "p50": 0.35,
+        "p95": 0.6435,
+        "p99": 0.7953300000000001
+      },
+      "run_stats": {
+        "description": "",
+        "errors_in_this_pass": 0,
+        "generator": {
+          "kind": "test",
+          "model": "extractive-demo",
+          "provider": "ragforge",
+          "revision": "v1"
+        },
+        "index_load_seconds": 0.016,
+        "overrides": {},
+        "params": {},
+        "passes": 1,
+        "queries_run": 32,
+        "queries_run_total": 32,
+        "rss_bytes": 57413632,
+        "target": "bm25",
+        "wall_seconds": 0.069,
+        "wall_seconds_total": 0.069,
+        "warmup_seconds": 0.001
+      }
+    },
+    "dense-hashing": {
+      "by_category": {
+        "contradiction": {
+          "ndcg@5": 1.0,
+          "queries": 2
+        },
+        "exact_identifier": {
+          "ndcg@5": 1.0,
+          "queries": 6
+        },
+        "fact": {
+          "ndcg@5": 1.0,
+          "queries": 6
+        },
+        "injection": {
+          "ndcg@5": 1.0,
+          "queries": 2
+        },
+        "multi_hop": {
+          "ndcg@5": 0.9455120441745608,
+          "queries": 5
+        },
+        "paraphrase": {
+          "ndcg@5": 0.8523719014285831,
+          "queries": 5
+        },
+        "unicode": {
+          "ndcg@5": 0.8154648767857288,
+          "queries": 2
+        }
+      },
+      "errors": {},
+      "failed": 0,
+      "judged_queries": 28,
+      "latency_ms": {
+        "mean": 1.09096875,
+        "n": 32,
+        "p50": 1.0245,
+        "p95": 2.7131,
+        "p99": 2.8366100000000003
+      },
+      "metrics": {
+        "all_gold@1": 0.6785714285714286,
+        "all_gold@3": 0.9285714285714286,
+        "all_gold@5": 1.0,
+        "hit@1": 0.8928571428571429,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "map@1": 0.8928571428571429,
+        "map@3": 0.9107142857142857,
+        "map@5": 0.9267857142857142,
+        "mrr@1": 0.8928571428571429,
+        "mrr@3": 0.9464285714285714,
+        "mrr@5": 0.9464285714285714,
+        "ndcg@1": 0.8928571428571429,
+        "ndcg@3": 0.9328244159373318,
+        "ndcg@5": 0.950726767199542,
+        "precision@1": 0.8928571428571429,
+        "precision@3": 0.38095238095238093,
+        "precision@5": 0.24285714285714288,
+        "recall@1": 0.7857142857142857,
+        "recall@3": 0.9642857142857143,
+        "recall@5": 1.0
+      },
+      "queries": 32,
+      "repeat_latency_ms": {
+        "mean": 0.7625,
+        "n": 64,
+        "p50": 0.7404999999999999,
+        "p95": 1.6308000000000002,
+        "p99": 1.8485999999999998
+      },
+      "run_stats": {
+        "description": "exact cosine over hashing test embeddings",
+        "errors_in_this_pass": 0,
+        "generator": {
+          "kind": "test",
+          "model": "extractive-demo",
+          "provider": "ragforge",
+          "revision": "v1"
+        },
+        "index_load_seconds": 0.013,
+        "overrides": {},
+        "params": {},
+        "passes": 1,
+        "queries_run": 32,
+        "queries_run_total": 32,
+        "rss_bytes": 57393152,
+        "target": "dense",
+        "wall_seconds": 0.115,
+        "wall_seconds_total": 0.115,
+        "warmup_seconds": 0.002
+      },
+      "vs_baseline": {
+        "baseline": "bm25",
+        "ci95": [
+          -0.0834716486869002,
+          0.0009596574929748104
+        ],
+        "mean_difference": -0.03858358319579759,
+        "metric": "ndcg@5",
+        "paired_queries": 28
+      }
+    },
+    "graph": {
+      "by_category": {
+        "contradiction": {
+          "ndcg@5": 1.0,
+          "queries": 2
+        },
+        "exact_identifier": {
+          "ndcg@5": 1.0,
+          "queries": 6
+        },
+        "fact": {
+          "ndcg@5": 1.0,
+          "queries": 6
+        },
+        "injection": {
+          "ndcg@5": 1.0,
+          "queries": 2
+        },
+        "multi_hop": {
+          "ndcg@5": 0.9155810252815118,
+          "queries": 5
+        },
+        "paraphrase": {
+          "ndcg@5": 1.0,
+          "queries": 5
+        },
+        "unicode": {
+          "ndcg@5": 1.0,
+          "queries": 2
+        }
+      },
+      "errors": {},
+      "failed": 0,
+      "judged_queries": 28,
+      "latency_ms": {
+        "mean": 1.3784375,
+        "n": 32,
+        "p50": 1.1395,
+        "p95": 2.34085,
+        "p99": 2.4990300000000003
+      },
+      "metrics": {
+        "all_gold@1": 0.7857142857142857,
+        "all_gold@3": 0.8928571428571429,
+        "all_gold@5": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "map@1": 1.0,
+        "map@3": 0.9464285714285714,
+        "map@5": 0.9696428571428571,
+        "mrr@1": 1.0,
+        "mrr@3": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@1": 1.0,
+        "ndcg@3": 0.9585514849391562,
+        "ndcg@5": 0.9849251830859842,
+        "precision@1": 1.0,
+        "precision@3": 0.369047619047619,
+        "precision@5": 0.24285714285714288,
+        "recall@1": 0.8928571428571429,
+        "recall@3": 0.9464285714285714,
+        "recall@5": 1.0
+      },
+      "queries": 32,
+      "repeat_latency_ms": {
+        "mean": 1.091734375,
+        "n": 64,
+        "p50": 0.942,
+        "p95": 1.7220000000000002,
+        "p99": 2.8854999999999964
+      },
+      "run_stats": {
+        "description": "",
+        "errors_in_this_pass": 0,
+        "generator": {
+          "kind": "test",
+          "model": "extractive-demo",
+          "provider": "ragforge",
+          "revision": "v1"
+        },
+        "index_load_seconds": 0.009,
+        "overrides": {},
+        "params": {},
+        "passes": 1,
+        "queries_run": 32,
+        "queries_run_total": 32,
+        "rss_bytes": 58073088,
+        "target": "graph",
+        "wall_seconds": 0.134,
+        "wall_seconds_total": 0.134,
+        "warmup_seconds": 0.003
+      },
+      "vs_baseline": {
+        "baseline": "bm25",
+        "ci95": [
+          -0.013155501928066147,
+          0.0
+        ],
+        "mean_difference": -0.004385167309355382,
+        "metric": "ndcg@5",
+        "paired_queries": 28
+      }
+    },
+    "hybrid-rerank-lexical": {
+      "by_category": {
+        "contradiction": {
+          "ndcg@5": 1.0,
+          "queries": 2
+        },
+        "exact_identifier": {
+          "ndcg@5": 1.0,
+          "queries": 6
+        },
+        "fact": {
+          "ndcg@5": 1.0,
+          "queries": 6
+        },
+        "injection": {
+          "ndcg@5": 1.0,
+          "queries": 2
+        },
+        "multi_hop": {
+          "ndcg@5": 0.9155810252815118,
+          "queries": 5
+        },
+        "paraphrase": {
+          "ndcg@5": 1.0,
+          "queries": 5
+        },
+        "unicode": {
+          "ndcg@5": 1.0,
+          "queries": 2
+        }
+      },
+      "errors": {},
+      "failed": 0,
+      "judged_queries": 28,
+      "latency_ms": {
+        "mean": 2.123625,
+        "n": 32,
+        "p50": 1.9745,
+        "p95": 4.229799999999999,
+        "p99": 4.67365
+      },
+      "metrics": {
+        "all_gold@1": 0.7857142857142857,
+        "all_gold@3": 0.8928571428571429,
+        "all_gold@5": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "map@1": 1.0,
+        "map@3": 0.9464285714285714,
+        "map@5": 0.9696428571428571,
+        "mrr@1": 1.0,
+        "mrr@3": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@1": 1.0,
+        "ndcg@3": 0.9585514849391562,
+        "ndcg@5": 0.9849251830859842,
+        "precision@1": 1.0,
+        "precision@3": 0.369047619047619,
+        "precision@5": 0.24285714285714288,
+        "recall@1": 0.8928571428571429,
+        "recall@3": 0.9464285714285714,
+        "recall@5": 1.0
+      },
+      "queries": 32,
+      "repeat_latency_ms": {
+        "mean": 1.66209375,
+        "n": 64,
+        "p50": 1.212,
+        "p95": 3.1397,
+        "p99": 4.649509999999997
+      },
+      "run_stats": {
+        "description": "hybrid candidates reordered by the lexical reranker",
+        "errors_in_this_pass": 0,
+        "generator": {
+          "kind": "test",
+          "model": "extractive-demo",
+          "provider": "ragforge",
+          "revision": "v1"
+        },
+        "index_load_seconds": 0.011,
+        "overrides": {},
+        "params": {
+          "parent_expansion": false,
+          "rerank": "lexical",
+          "rewrite": "none"
+        },
+        "passes": 1,
+        "queries_run": 32,
+        "queries_run_total": 32,
+        "rss_bytes": 57724928,
+        "target": "advanced",
+        "wall_seconds": 0.206,
+        "wall_seconds_total": 0.206,
+        "warmup_seconds": 0.007
+      },
+      "vs_baseline": {
+        "baseline": "bm25",
+        "ci95": [
+          -0.013155501928066147,
+          0.0
+        ],
+        "mean_difference": -0.004385167309355382,
+        "metric": "ndcg@5",
+        "paired_queries": 28
+      }
+    },
+    "hybrid-rrf": {
+      "by_category": {
+        "contradiction": {
+          "ndcg@5": 1.0,
+          "queries": 2
+        },
+        "exact_identifier": {
+          "ndcg@5": 1.0,
+          "queries": 6
+        },
+        "fact": {
+          "ndcg@5": 1.0,
+          "queries": 6
+        },
+        "injection": {
+          "ndcg@5": 1.0,
+          "queries": 2
+        },
+        "multi_hop": {
+          "ndcg@5": 0.9155810252815118,
+          "queries": 5
+        },
+        "paraphrase": {
+          "ndcg@5": 1.0,
+          "queries": 5
+        },
+        "unicode": {
+          "ndcg@5": 1.0,
+          "queries": 2
+        }
+      },
+      "errors": {},
+      "failed": 0,
+      "judged_queries": 28,
+      "latency_ms": {
+        "mean": 1.72765625,
+        "n": 32,
+        "p50": 1.6604999999999999,
+        "p95": 3.5606,
+        "p99": 4.051410000000001
+      },
+      "metrics": {
+        "all_gold@1": 0.7857142857142857,
+        "all_gold@3": 0.8928571428571429,
+        "all_gold@5": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "map@1": 1.0,
+        "map@3": 0.9464285714285714,
+        "map@5": 0.9696428571428571,
+        "mrr@1": 1.0,
+        "mrr@3": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@1": 1.0,
+        "ndcg@3": 0.9585514849391562,
+        "ndcg@5": 0.9849251830859842,
+        "precision@1": 1.0,
+        "precision@3": 0.369047619047619,
+        "precision@5": 0.24285714285714288,
+        "recall@1": 0.8928571428571429,
+        "recall@3": 0.9464285714285714,
+        "recall@5": 1.0
+      },
+      "queries": 32,
+      "repeat_latency_ms": {
+        "mean": 1.32509375,
+        "n": 64,
+        "p50": 1.2875,
+        "p95": 2.65885,
+        "p99": 3.43295
+      },
+      "run_stats": {
+        "description": "",
+        "errors_in_this_pass": 0,
+        "generator": {
+          "kind": "test",
+          "model": "extractive-demo",
+          "provider": "ragforge",
+          "revision": "v1"
+        },
+        "index_load_seconds": 0.007,
+        "overrides": {},
+        "params": {},
+        "passes": 1,
+        "queries_run": 32,
+        "queries_run_total": 32,
+        "rss_bytes": 57933824,
+        "target": "hybrid",
+        "wall_seconds": 0.165,
+        "wall_seconds_total": 0.165,
+        "warmup_seconds": 0.002
+      },
+      "vs_baseline": {
+        "baseline": "bm25",
+        "ci95": [
+          -0.013155501928066147,
+          0.0
+        ],
+        "mean_difference": -0.004385167309355382,
+        "metric": "ndcg@5",
+        "paired_queries": 28
+      }
+    },
+    "multi-hop-entities": {
+      "by_category": {
+        "contradiction": {
+          "ndcg@5": 1.0,
+          "queries": 2
+        },
+        "exact_identifier": {
+          "ndcg@5": 1.0,
+          "queries": 6
+        },
+        "fact": {
+          "ndcg@5": 1.0,
+          "queries": 6
+        },
+        "injection": {
+          "ndcg@5": 1.0,
+          "queries": 2
+        },
+        "multi_hop": {
+          "ndcg@5": 0.9754430630676099,
+          "queries": 5
+        },
+        "paraphrase": {
+          "ndcg@5": 1.0,
+          "queries": 5
+        },
+        "unicode": {
+          "ndcg@5": 1.0,
+          "queries": 2
+        }
+      },
+      "errors": {},
+      "failed": 0,
+      "judged_queries": 28,
+      "latency_ms": {
+        "mean": 1.23234375,
+        "n": 32,
+        "p50": 0.904,
+        "p95": 2.51415,
+        "p99": 2.7730600000000005
+      },
+      "metrics": {
+        "all_gold@1": 0.7857142857142857,
+        "all_gold@3": 0.9642857142857143,
+        "all_gold@5": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "map@1": 1.0,
+        "map@3": 0.9821428571428571,
+        "map@5": 0.9910714285714286,
+        "mrr@1": 1.0,
+        "mrr@3": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@1": 1.0,
+        "ndcg@3": 0.9861838283130522,
+        "ndcg@5": 0.9956148326906445,
+        "precision@1": 1.0,
+        "precision@3": 0.39285714285714285,
+        "precision@5": 0.24285714285714288,
+        "recall@1": 0.8928571428571429,
+        "recall@3": 0.9821428571428571,
+        "recall@5": 1.0
+      },
+      "queries": 32,
+      "repeat_latency_ms": {
+        "mean": 1.04859375,
+        "n": 64,
+        "p50": 0.6775,
+        "p95": 1.6464000000000003,
+        "p99": 5.6134699999999835
+      },
+      "run_stats": {
+        "description": "rule decomposition with entity bridging (no model call)",
+        "errors_in_this_pass": 0,
+        "generator": {
+          "kind": "test",
+          "model": "extractive-demo",
+          "provider": "ragforge",
+          "revision": "v1"
+        },
+        "index_load_seconds": 0.008,
+        "overrides": {},
+        "params": {
+          "bridge": "entities"
+        },
+        "passes": 1,
+        "queries_run": 32,
+        "queries_run_total": 32,
+        "rss_bytes": 57778176,
+        "target": "multi-hop",
+        "wall_seconds": 0.126,
+        "wall_seconds_total": 0.126,
+        "warmup_seconds": 0.002
+      },
+      "vs_baseline": {
+        "baseline": "bm25",
+        "ci95": [
+          -0.008770334618710764,
+          0.02329861419527039
+        ],
+        "mean_difference": 0.006304482295305003,
+        "metric": "ndcg@5",
+        "paired_queries": 28
+      }
+    }
+  },
+  "timing_method": "time.perf_counter around each call, single process, sequential queries; first call per query reported as latency, immediate repeats separately"
+}

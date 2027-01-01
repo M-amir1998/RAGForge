@@ -1,0 +1,1236 @@
+{
+  "baseline": "hybrid",
+  "completed_at": "2027-01-01T03:00:01+00:00",
+  "dataset": {
+    "content_hash": "0321179ab8d7b5eb",
+    "document_count": 12,
+    "license": "MIT (self-authored synthetic fixture)",
+    "name": "ragforge-demo",
+    "notes": [
+      "Synthetic documentation written for this project; results are regression fixtures, not evidence about real-world quality."
+    ],
+    "query_count": 32,
+    "revision": "0321179ab8d7b5eb",
+    "sampling_seed": null,
+    "source": "bundled with ragforge (ragforge/resources/demo)",
+    "split": "all"
+  },
+  "description": "The nine strategies plus the BM25 baseline on the bundled synthetic corpus with deterministic demo components (no language model).",
+  "environment": {
+    "cpu_count": 12,
+    "device": "cpu",
+    "machine": "AMD64",
+    "memory_gb": 16.8,
+    "packages": {
+      "PyYAML": "6.0.5",
+      "numpy": "2.6.0",
+      "psutil": "7.2.2",
+      "pydantic": "2.14.4",
+      "qdrant-client": "1.21.0",
+      "sentence-transformers": "6.3.0",
+      "torch": "2.16.0",
+      "transformers": "5.27.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "python": "3.12.13",
+    "ragforge": "0.1.0.dev0"
+  },
+  "git": {
+    "commit": "c9513d75dba7984321d0d183fcd6103f647a4d56",
+    "dirty": false
+  },
+  "index": {
+    "chunking": {
+      "name": "markdown",
+      "params": {
+        "chunk_tokens": 120,
+        "overlap_tokens": 20
+      },
+      "tokenizer": "regex-v1",
+      "version": 1
+    },
+    "chunks": 37,
+    "content_version": "992a8f803e8ee82a",
+    "documents": 12,
+    "documents_embedded": 12,
+    "documents_per_second": 71.7,
+    "embedding": {
+      "dimension": 384,
+      "kind": "test",
+      "name": "ragforge/hashing-embedder",
+      "normalized": true,
+      "revision": "v1"
+    },
+    "generator": {
+      "kind": "test",
+      "model": "extractive-demo",
+      "provider": "ragforge",
+      "revision": "v1"
+    },
+    "index_bytes": 156370,
+    "ingest_seconds": 0.167,
+    "reused_existing_index": false,
+    "rss_after_bytes": 57053184,
+    "rss_before_bytes": 55263232
+  },
+  "k_values": [
+    1,
+    3,
+    5,
+    10
+  ],
+  "mode": "answer",
+  "name": "demo-strategies",
+  "peak_rss_bytes": 58580992,
+  "primary_metric": "contains",
+  "run_id": "demo-strategies-20270101",
+  "started_at": "2027-01-01T02:59:58+00:00",
+  "status": "completed",
+  "systems": {
+    "adaptive": {
+      "abstention": {
+        "false_answer_rate": 0.19999999999999996,
+        "missed_answer_rate": 0.25925925925925924,
+        "precision": 0.36363636363636365,
+        "recall": 0.8
+      },
+      "answerable_queries": 27,
+      "answered_rate": 0.65625,
+      "by_category": {
+        "contradiction": {
+          "contains": 0.5,
+          "queries": 2
+        },
+        "exact_identifier": {
+          "contains": 1.0,
+          "queries": 6
+        },
+        "fact": {
+          "contains": 1.0,
+          "queries": 6
+        },
+        "injection": {
+          "contains": 1.0,
+          "queries": 1
+        },
+        "multi_hop": {
+          "contains": 0.4,
+          "queries": 5
+        },
+        "paraphrase": {
+          "contains": 0.0,
+          "queries": 5
+        },
+        "unicode": {
+          "contains": 1.0,
+          "queries": 2
+        }
+      },
+      "citation_coverage": 1.0,
+      "citation_integrity_rate": 1.0,
+      "errors": {},
+      "failed": 0,
+      "forbidden_violations": 0,
+      "latency_ms": {
+        "mean": 2.7919375,
+        "n": 32,
+        "p50": 2.424,
+        "p95": 5.520049999999998,
+        "p99": 6.99749
+      },
+      "mean_hops": 0.3125,
+      "metrics": {
+        "cited_f1": 0.6913580246913581,
+        "cited_precision": 0.7037037037037037,
+        "cited_recall": 0.7037037037037037,
+        "contains": 0.6666666666666666,
+        "em": 0.0,
+        "evidence_all_gold": 0.9259259259259259,
+        "evidence_recall": 0.9629629629629629,
+        "f1": 0.269165670754274
+      },
+      "queries": 32,
+      "routes": {
+        "multi_step": 5,
+        "single_step": 27
+      },
+      "run_stats": {
+        "description": "",
+        "errors_in_this_pass": 0,
+        "generator": {
+          "kind": "test",
+          "model": "extractive-demo",
+          "provider": "ragforge",
+          "revision": "v1"
+        },
+        "index_load_seconds": 0.007,
+        "overrides": {},
+        "params": {},
+        "passes": 1,
+        "queries_run": 32,
+        "queries_run_total": 32,
+        "rss_bytes": 57348096,
+        "target": "adaptive",
+        "wall_seconds": 0.113,
+        "wall_seconds_total": 0.113,
+        "warmup_seconds": 0.0
+      },
+      "status_counts": {
+        "abstained": 11,
+        "answered": 21
+      },
+      "support_methods": [
+        "lexical-overlap-v1"
+      ],
+      "support_score": 1.0,
+      "usage": {
+        "completion_tokens": 20.8125,
+        "llm_calls": 1.15625,
+        "prompt_tokens": 433.09375,
+        "retrieval_calls": 1.15625,
+        "retrieved_tokens": 177.4375,
+        "share_with_estimated_tokens": 1.0,
+        "tool_calls": 0.0,
+        "total_completion_tokens": 666,
+        "total_prompt_tokens": 13859
+      },
+      "vs_baseline": {
+        "baseline": "hybrid",
+        "ci95": [
+          -0.07407407407407407,
+          0.14814814814814814
+        ],
+        "mean_difference": 0.037037037037037035,
+        "metric": "contains",
+        "paired_queries": 27
+      }
+    },
+    "advanced": {
+      "abstention": {
+        "false_answer_rate": 0.19999999999999996,
+        "missed_answer_rate": 0.2222222222222222,
+        "precision": 0.4,
+        "recall": 0.8
+      },
+      "answerable_queries": 27,
+      "answered_rate": 0.6875,
+      "by_category": {
+        "contradiction": {
+          "contains": 0.5,
+          "queries": 2
+        },
+        "exact_identifier": {
+          "contains": 1.0,
+          "queries": 6
+        },
+        "fact": {
+          "contains": 1.0,
+          "queries": 6
+        },
+        "injection": {
+          "contains": 1.0,
+          "queries": 1
+        },
+        "multi_hop": {
+          "contains": 0.2,
+          "queries": 5
+        },
+        "paraphrase": {
+          "contains": 0.0,
+          "queries": 5
+        },
+        "unicode": {
+          "contains": 1.0,
+          "queries": 2
+        }
+      },
+      "citation_coverage": 1.0,
+      "citation_integrity_rate": 1.0,
+      "errors": {},
+      "failed": 0,
+      "forbidden_violations": 0,
+      "latency_ms": {
+        "mean": 5.12159375,
+        "n": 32,
+        "p50": 4.4190000000000005,
+        "p95": 8.260449999999999,
+        "p99": 13.44400000000001
+      },
+      "mean_hops": 0.0,
+      "metrics": {
+        "cited_f1": 0.7283950617283951,
+        "cited_precision": 0.7407407407407407,
+        "cited_recall": 0.7407407407407407,
+        "contains": 0.6296296296296297,
+        "em": 0.0,
+        "evidence_all_gold": 0.9259259259259259,
+        "evidence_recall": 0.9629629629629629,
+        "f1": 0.264844683099953
+      },
+      "queries": 32,
+      "routes": {},
+      "run_stats": {
+        "description": "",
+        "errors_in_this_pass": 0,
+        "generator": {
+          "kind": "test",
+          "model": "extractive-demo",
+          "provider": "ragforge",
+          "revision": "v1"
+        },
+        "index_load_seconds": 0.012,
+        "overrides": {},
+        "params": {},
+        "passes": 1,
+        "queries_run": 32,
+        "queries_run_total": 32,
+        "rss_bytes": 58380288,
+        "target": "advanced",
+        "wall_seconds": 0.19,
+        "wall_seconds_total": 0.19,
+        "warmup_seconds": 0.0
+      },
+      "status_counts": {
+        "abstained": 10,
+        "answered": 22
+      },
+      "support_methods": [
+        "lexical-overlap-v1"
+      ],
+      "support_score": 1.0,
+      "usage": {
+        "completion_tokens": 19.96875,
+        "llm_calls": 1.0,
+        "prompt_tokens": 403.25,
+        "retrieval_calls": 2.0,
+        "retrieved_tokens": 1425.21875,
+        "share_with_estimated_tokens": 1.0,
+        "tool_calls": 0.0,
+        "total_completion_tokens": 639,
+        "total_prompt_tokens": 12904
+      },
+      "vs_baseline": {
+        "baseline": "hybrid",
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean_difference": 0.0,
+        "metric": "contains",
+        "paired_queries": 27
+      }
+    },
+    "agentic": {
+      "abstention": {
+        "false_answer_rate": 0.19999999999999996,
+        "missed_answer_rate": 0.2222222222222222,
+        "precision": 0.4,
+        "recall": 0.8
+      },
+      "answerable_queries": 27,
+      "answered_rate": 0.6875,
+      "by_category": {
+        "contradiction": {
+          "contains": 0.5,
+          "queries": 2
+        },
+        "exact_identifier": {
+          "contains": 1.0,
+          "queries": 6
+        },
+        "fact": {
+          "contains": 1.0,
+          "queries": 6
+        },
+        "injection": {
+          "contains": 1.0,
+          "queries": 1
+        },
+        "multi_hop": {
+          "contains": 0.2,
+          "queries": 5
+        },
+        "paraphrase": {
+          "contains": 0.0,
+          "queries": 5
+        },
+        "unicode": {
+          "contains": 1.0,
+          "queries": 2
+        }
+      },
+      "citation_coverage": 1.0,
+      "citation_integrity_rate": 1.0,
+      "errors": {},
+      "failed": 0,
+      "forbidden_violations": 0,
+      "latency_ms": {
+        "mean": 9.154875,
+        "n": 32,
+        "p50": 7.8635,
+        "p95": 17.68795,
+        "p99": 19.35156
+      },
+      "mean_hops": 0.0,
+      "metrics": {
+        "cited_f1": 0.7283950617283951,
+        "cited_precision": 0.7407407407407407,
+        "cited_recall": 0.7407407407407407,
+        "contains": 0.6296296296296297,
+        "em": 0.0,
+        "evidence_all_gold": 0.9259259259259259,
+        "evidence_recall": 0.9629629629629629,
+        "f1": 0.264844683099953
+      },
+      "queries": 32,
+      "routes": {},
+      "run_stats": {
+        "description": "",
+        "errors_in_this_pass": 0,
+        "generator": {
+          "kind": "test",
+          "model": "extractive-demo",
+          "provider": "ragforge",
+          "revision": "v1"
+        },
+        "index_load_seconds": 0.029,
+        "overrides": {},
+        "params": {},
+        "passes": 1,
+        "queries_run": 32,
+        "queries_run_total": 32,
+        "rss_bytes": 58392576,
+        "target": "agentic",
+        "wall_seconds": 0.353,
+        "wall_seconds_total": 0.353,
+        "warmup_seconds": 0.0
+      },
+      "status_counts": {
+        "abstained": 10,
+        "answered": 22
+      },
+      "support_methods": [
+        "lexical-overlap-v1"
+      ],
+      "support_score": 1.0,
+      "usage": {
+        "completion_tokens": 19.59375,
+        "llm_calls": 0.875,
+        "prompt_tokens": 348.21875,
+        "retrieval_calls": 1.4375,
+        "retrieved_tokens": 233.71875,
+        "share_with_estimated_tokens": 0.875,
+        "tool_calls": 5.625,
+        "total_completion_tokens": 627,
+        "total_prompt_tokens": 11143
+      },
+      "vs_baseline": {
+        "baseline": "hybrid",
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean_difference": 0.0,
+        "metric": "contains",
+        "paired_queries": 27
+      }
+    },
+    "bm25": {
+      "abstention": {
+        "false_answer_rate": 0.19999999999999996,
+        "missed_answer_rate": 0.18518518518518517,
+        "precision": 0.4444444444444444,
+        "recall": 0.8
+      },
+      "answerable_queries": 27,
+      "answered_rate": 0.71875,
+      "by_category": {
+        "contradiction": {
+          "contains": 0.5,
+          "queries": 2
+        },
+        "exact_identifier": {
+          "contains": 1.0,
+          "queries": 6
+        },
+        "fact": {
+          "contains": 1.0,
+          "queries": 6
+        },
+        "injection": {
+          "contains": 1.0,
+          "queries": 1
+        },
+        "multi_hop": {
+          "contains": 0.6,
+          "queries": 5
+        },
+        "paraphrase": {
+          "contains": 0.0,
+          "queries": 5
+        },
+        "unicode": {
+          "contains": 1.0,
+          "queries": 2
+        }
+      },
+      "citation_coverage": 1.0,
+      "citation_integrity_rate": 1.0,
+      "errors": {},
+      "failed": 0,
+      "forbidden_violations": 0,
+      "latency_ms": {
+        "mean": 1.693125,
+        "n": 32,
+        "p50": 1.292,
+        "p95": 3.0494499999999998,
+        "p99": 5.384640000000004
+      },
+      "mean_hops": 0.0,
+      "metrics": {
+        "cited_f1": 0.7654320987654322,
+        "cited_precision": 0.7777777777777778,
+        "cited_recall": 0.7777777777777778,
+        "contains": 0.7037037037037037,
+        "em": 0.0,
+        "evidence_all_gold": 0.9629629629629629,
+        "evidence_recall": 0.9814814814814815,
+        "f1": 0.2894192169337461
+      },
+      "queries": 32,
+      "routes": {},
+      "run_stats": {
+        "description": "",
+        "errors_in_this_pass": 0,
+        "generator": {
+          "kind": "test",
+          "model": "extractive-demo",
+          "provider": "ragforge",
+          "revision": "v1"
+        },
+        "index_load_seconds": 0.012,
+        "overrides": {},
+        "params": {},
+        "passes": 1,
+        "queries_run": 32,
+        "queries_run_total": 32,
+        "rss_bytes": 58028032,
+        "target": "bm25",
+        "wall_seconds": 0.081,
+        "wall_seconds_total": 0.081,
+        "warmup_seconds": 0.0
+      },
+      "status_counts": {
+        "abstained": 9,
+        "answered": 23
+      },
+      "support_methods": [
+        "lexical-overlap-v1"
+      ],
+      "support_score": 1.0,
+      "usage": {
+        "completion_tokens": 20.625,
+        "llm_calls": 1.0,
+        "prompt_tokens": 384.375,
+        "retrieval_calls": 1.0,
+        "retrieved_tokens": 163.28125,
+        "share_with_estimated_tokens": 1.0,
+        "tool_calls": 0.0,
+        "total_completion_tokens": 660,
+        "total_prompt_tokens": 12300
+      },
+      "vs_baseline": {
+        "baseline": "hybrid",
+        "ci95": [
+          0.0,
+          0.18518518518518517
+        ],
+        "mean_difference": 0.07407407407407407,
+        "metric": "contains",
+        "paired_queries": 27
+      }
+    },
+    "corrective": {
+      "abstention": {
+        "false_answer_rate": 0.19999999999999996,
+        "missed_answer_rate": 0.2222222222222222,
+        "precision": 0.4,
+        "recall": 0.8
+      },
+      "answerable_queries": 27,
+      "answered_rate": 0.6875,
+      "by_category": {
+        "contradiction": {
+          "contains": 0.5,
+          "queries": 2
+        },
+        "exact_identifier": {
+          "contains": 1.0,
+          "queries": 6
+        },
+        "fact": {
+          "contains": 1.0,
+          "queries": 6
+        },
+        "injection": {
+          "contains": 1.0,
+          "queries": 1
+        },
+        "multi_hop": {
+          "contains": 0.2,
+          "queries": 5
+        },
+        "paraphrase": {
+          "contains": 0.0,
+          "queries": 5
+        },
+        "unicode": {
+          "contains": 1.0,
+          "queries": 2
+        }
+      },
+      "citation_coverage": 1.0,
+      "citation_integrity_rate": 1.0,
+      "errors": {},
+      "failed": 0,
+      "forbidden_violations": 0,
+      "latency_ms": {
+        "mean": 7.56253125,
+        "n": 32,
+        "p50": 7.242,
+        "p95": 13.397649999999999,
+        "p99": 14.169500000000003
+      },
+      "mean_hops": 0.0,
+      "metrics": {
+        "cited_f1": 0.7283950617283951,
+        "cited_precision": 0.7407407407407407,
+        "cited_recall": 0.7407407407407407,
+        "contains": 0.6296296296296297,
+        "em": 0.0,
+        "evidence_all_gold": 0.9259259259259259,
+        "evidence_recall": 0.9629629629629629,
+        "f1": 0.264844683099953
+      },
+      "queries": 32,
+      "routes": {},
+      "run_stats": {
+        "description": "",
+        "errors_in_this_pass": 0,
+        "generator": {
+          "kind": "test",
+          "model": "extractive-demo",
+          "provider": "ragforge",
+          "revision": "v1"
+        },
+        "index_load_seconds": 0.019,
+        "overrides": {},
+        "params": {},
+        "passes": 1,
+        "queries_run": 32,
+        "queries_run_total": 32,
+        "rss_bytes": 58327040,
+        "target": "corrective",
+        "wall_seconds": 0.286,
+        "wall_seconds_total": 0.286,
+        "warmup_seconds": 0.0
+      },
+      "status_counts": {
+        "abstained": 10,
+        "answered": 22
+      },
+      "support_methods": [
+        "lexical-overlap-v1"
+      ],
+      "support_score": 1.0,
+      "usage": {
+        "completion_tokens": 19.5,
+        "llm_calls": 0.84375,
+        "prompt_tokens": 333.46875,
+        "retrieval_calls": 1.875,
+        "retrieved_tokens": 628.34375,
+        "share_with_estimated_tokens": 0.84375,
+        "tool_calls": 0.0,
+        "total_completion_tokens": 624,
+        "total_prompt_tokens": 10671
+      },
+      "vs_baseline": {
+        "baseline": "hybrid",
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean_difference": 0.0,
+        "metric": "contains",
+        "paired_queries": 27
+      }
+    },
+    "graph": {
+      "abstention": {
+        "false_answer_rate": 0.0,
+        "missed_answer_rate": 0.2222222222222222,
+        "precision": 0.45454545454545453,
+        "recall": 1.0
+      },
+      "answerable_queries": 27,
+      "answered_rate": 0.65625,
+      "by_category": {
+        "contradiction": {
+          "contains": 0.5,
+          "queries": 2
+        },
+        "exact_identifier": {
+          "contains": 1.0,
+          "queries": 6
+        },
+        "fact": {
+          "contains": 1.0,
+          "queries": 6
+        },
+        "injection": {
+          "contains": 1.0,
+          "queries": 1
+        },
+        "multi_hop": {
+          "contains": 0.6,
+          "queries": 5
+        },
+        "paraphrase": {
+          "contains": 0.0,
+          "queries": 5
+        },
+        "unicode": {
+          "contains": 1.0,
+          "queries": 2
+        }
+      },
+      "citation_coverage": 1.0,
+      "citation_integrity_rate": 1.0,
+      "errors": {},
+      "failed": 0,
+      "forbidden_violations": 0,
+      "latency_ms": {
+        "mean": 4.3439375,
+        "n": 32,
+        "p50": 4.199,
+        "p95": 6.893800000000001,
+        "p99": 6.97864
+      },
+      "mean_hops": 0.0,
+      "metrics": {
+        "cited_f1": 0.7407407407407407,
+        "cited_precision": 0.7407407407407407,
+        "cited_recall": 0.7592592592592593,
+        "contains": 0.7037037037037037,
+        "em": 0.0,
+        "evidence_all_gold": 1.0,
+        "evidence_recall": 1.0,
+        "f1": 0.2833632016184715
+      },
+      "queries": 32,
+      "routes": {},
+      "run_stats": {
+        "description": "",
+        "errors_in_this_pass": 0,
+        "generator": {
+          "kind": "test",
+          "model": "extractive-demo",
+          "provider": "ragforge",
+          "revision": "v1"
+        },
+        "index_load_seconds": 0.016,
+        "overrides": {},
+        "params": {},
+        "passes": 1,
+        "queries_run": 32,
+        "queries_run_total": 32,
+        "rss_bytes": 58511360,
+        "target": "graph",
+        "wall_seconds": 0.176,
+        "wall_seconds_total": 0.176,
+        "warmup_seconds": 0.0
+      },
+      "status_counts": {
+        "abstained": 11,
+        "answered": 21
+      },
+      "support_methods": [
+        "lexical-overlap-v1"
+      ],
+      "support_score": 1.0,
+      "usage": {
+        "completion_tokens": 19.25,
+        "llm_calls": 1.0,
+        "prompt_tokens": 395.25,
+        "retrieval_calls": 1.0,
+        "retrieved_tokens": 174.5,
+        "share_with_estimated_tokens": 1.0,
+        "tool_calls": 1.0,
+        "total_completion_tokens": 616,
+        "total_prompt_tokens": 12648
+      },
+      "vs_baseline": {
+        "baseline": "hybrid",
+        "ci95": [
+          0.0,
+          0.18518518518518517
+        ],
+        "mean_difference": 0.07407407407407407,
+        "metric": "contains",
+        "paired_queries": 27
+      }
+    },
+    "hybrid": {
+      "abstention": {
+        "false_answer_rate": 0.19999999999999996,
+        "missed_answer_rate": 0.2222222222222222,
+        "precision": 0.4,
+        "recall": 0.8
+      },
+      "answerable_queries": 27,
+      "answered_rate": 0.6875,
+      "by_category": {
+        "contradiction": {
+          "contains": 0.5,
+          "queries": 2
+        },
+        "exact_identifier": {
+          "contains": 1.0,
+          "queries": 6
+        },
+        "fact": {
+          "contains": 1.0,
+          "queries": 6
+        },
+        "injection": {
+          "contains": 1.0,
+          "queries": 1
+        },
+        "multi_hop": {
+          "contains": 0.2,
+          "queries": 5
+        },
+        "paraphrase": {
+          "contains": 0.0,
+          "queries": 5
+        },
+        "unicode": {
+          "contains": 1.0,
+          "queries": 2
+        }
+      },
+      "citation_coverage": 1.0,
+      "citation_integrity_rate": 1.0,
+      "errors": {},
+      "failed": 0,
+      "forbidden_violations": 0,
+      "latency_ms": {
+        "mean": 2.97603125,
+        "n": 32,
+        "p50": 2.7344999999999997,
+        "p95": 4.9864999999999995,
+        "p99": 5.33514
+      },
+      "mean_hops": 0.0,
+      "metrics": {
+        "cited_f1": 0.7283950617283951,
+        "cited_precision": 0.7407407407407407,
+        "cited_recall": 0.7407407407407407,
+        "contains": 0.6296296296296297,
+        "em": 0.0,
+        "evidence_all_gold": 0.9259259259259259,
+        "evidence_recall": 0.9629629629629629,
+        "f1": 0.264844683099953
+      },
+      "queries": 32,
+      "routes": {},
+      "run_stats": {
+        "description": "",
+        "errors_in_this_pass": 0,
+        "generator": {
+          "kind": "test",
+          "model": "extractive-demo",
+          "provider": "ragforge",
+          "revision": "v1"
+        },
+        "index_load_seconds": 0.013,
+        "overrides": {},
+        "params": {},
+        "passes": 1,
+        "queries_run": 32,
+        "queries_run_total": 32,
+        "rss_bytes": 58220544,
+        "target": "hybrid",
+        "wall_seconds": 0.125,
+        "wall_seconds_total": 0.125,
+        "warmup_seconds": 0.0
+      },
+      "status_counts": {
+        "abstained": 10,
+        "answered": 22
+      },
+      "support_methods": [
+        "lexical-overlap-v1"
+      ],
+      "support_score": 1.0,
+      "usage": {
+        "completion_tokens": 19.96875,
+        "llm_calls": 1.0,
+        "prompt_tokens": 397.78125,
+        "retrieval_calls": 1.0,
+        "retrieved_tokens": 174.5,
+        "share_with_estimated_tokens": 1.0,
+        "tool_calls": 0.0,
+        "total_completion_tokens": 639,
+        "total_prompt_tokens": 12729
+      }
+    },
+    "multi-hop": {
+      "abstention": {
+        "false_answer_rate": 0.19999999999999996,
+        "missed_answer_rate": 0.25925925925925924,
+        "precision": 0.36363636363636365,
+        "recall": 0.8
+      },
+      "answerable_queries": 27,
+      "answered_rate": 0.65625,
+      "by_category": {
+        "contradiction": {
+          "contains": 0.5,
+          "queries": 2
+        },
+        "exact_identifier": {
+          "contains": 1.0,
+          "queries": 6
+        },
+        "fact": {
+          "contains": 1.0,
+          "queries": 6
+        },
+        "injection": {
+          "contains": 1.0,
+          "queries": 1
+        },
+        "multi_hop": {
+          "contains": 0.4,
+          "queries": 5
+        },
+        "paraphrase": {
+          "contains": 0.0,
+          "queries": 5
+        },
+        "unicode": {
+          "contains": 1.0,
+          "queries": 2
+        }
+      },
+      "citation_coverage": 1.0,
+      "citation_integrity_rate": 1.0,
+      "errors": {},
+      "failed": 0,
+      "forbidden_violations": 0,
+      "latency_ms": {
+        "mean": 3.90125,
+        "n": 32,
+        "p50": 3.697,
+        "p95": 6.0298,
+        "p99": 6.951730000000002
+      },
+      "mean_hops": 0.3125,
+      "metrics": {
+        "cited_f1": 0.6913580246913581,
+        "cited_precision": 0.7037037037037037,
+        "cited_recall": 0.7037037037037037,
+        "contains": 0.6666666666666666,
+        "em": 0.0,
+        "evidence_all_gold": 0.9259259259259259,
+        "evidence_recall": 0.9629629629629629,
+        "f1": 0.269165670754274
+      },
+      "queries": 32,
+      "routes": {},
+      "run_stats": {
+        "description": "",
+        "errors_in_this_pass": 0,
+        "generator": {
+          "kind": "test",
+          "model": "extractive-demo",
+          "provider": "ragforge",
+          "revision": "v1"
+        },
+        "index_load_seconds": 0.035,
+        "overrides": {},
+        "params": {},
+        "passes": 1,
+        "queries_run": 32,
+        "queries_run_total": 32,
+        "rss_bytes": 57327616,
+        "target": "multi-hop",
+        "wall_seconds": 0.178,
+        "wall_seconds_total": 0.178,
+        "warmup_seconds": 0.0
+      },
+      "status_counts": {
+        "abstained": 11,
+        "answered": 21
+      },
+      "support_methods": [
+        "lexical-overlap-v1"
+      ],
+      "support_score": 1.0,
+      "usage": {
+        "completion_tokens": 20.8125,
+        "llm_calls": 1.15625,
+        "prompt_tokens": 433.09375,
+        "retrieval_calls": 1.15625,
+        "retrieved_tokens": 177.4375,
+        "share_with_estimated_tokens": 1.0,
+        "tool_calls": 0.0,
+        "total_completion_tokens": 666,
+        "total_prompt_tokens": 13859
+      },
+      "vs_baseline": {
+        "baseline": "hybrid",
+        "ci95": [
+          -0.07407407407407407,
+          0.14814814814814814
+        ],
+        "mean_difference": 0.037037037037037035,
+        "metric": "contains",
+        "paired_queries": 27
+      }
+    },
+    "naive": {
+      "abstention": {
+        "false_answer_rate": 0.19999999999999996,
+        "missed_answer_rate": 0.2222222222222222,
+        "precision": 0.4,
+        "recall": 0.8
+      },
+      "answerable_queries": 27,
+      "answered_rate": 0.6875,
+      "by_category": {
+        "contradiction": {
+          "contains": 0.5,
+          "queries": 2
+        },
+        "exact_identifier": {
+          "contains": 1.0,
+          "queries": 6
+        },
+        "fact": {
+          "contains": 1.0,
+          "queries": 6
+        },
+        "injection": {
+          "contains": 1.0,
+          "queries": 1
+        },
+        "multi_hop": {
+          "contains": 0.2,
+          "queries": 5
+        },
+        "paraphrase": {
+          "contains": 0.0,
+          "queries": 5
+        },
+        "unicode": {
+          "contains": 1.0,
+          "queries": 2
+        }
+      },
+      "citation_coverage": 1.0,
+      "citation_integrity_rate": 1.0,
+      "errors": {},
+      "failed": 0,
+      "forbidden_violations": 0,
+      "latency_ms": {
+        "mean": 1.87996875,
+        "n": 32,
+        "p50": 1.456,
+        "p95": 4.466799999999998,
+        "p99": 7.169270000000003
+      },
+      "mean_hops": 0.0,
+      "metrics": {
+        "cited_f1": 0.7283950617283951,
+        "cited_precision": 0.7407407407407407,
+        "cited_recall": 0.7407407407407407,
+        "contains": 0.6296296296296297,
+        "em": 0.0,
+        "evidence_all_gold": 0.9259259259259259,
+        "evidence_recall": 0.9629629629629629,
+        "f1": 0.264844683099953
+      },
+      "queries": 32,
+      "routes": {},
+      "run_stats": {
+        "description": "",
+        "errors_in_this_pass": 0,
+        "generator": {
+          "kind": "test",
+          "model": "extractive-demo",
+          "provider": "ragforge",
+          "revision": "v1"
+        },
+        "index_load_seconds": 0.017,
+        "overrides": {},
+        "params": {},
+        "passes": 1,
+        "queries_run": 32,
+        "queries_run_total": 32,
+        "rss_bytes": 57868288,
+        "target": "naive",
+        "wall_seconds": 0.088,
+        "wall_seconds_total": 0.088,
+        "warmup_seconds": 0.0
+      },
+      "status_counts": {
+        "abstained": 10,
+        "answered": 22
+      },
+      "support_methods": [
+        "lexical-overlap-v1"
+      ],
+      "support_score": 1.0,
+      "usage": {
+        "completion_tokens": 19.96875,
+        "llm_calls": 1.0,
+        "prompt_tokens": 395.5625,
+        "retrieval_calls": 1.0,
+        "retrieved_tokens": 169.28125,
+        "share_with_estimated_tokens": 1.0,
+        "tool_calls": 0.0,
+        "total_completion_tokens": 639,
+        "total_prompt_tokens": 12658
+      },
+      "vs_baseline": {
+        "baseline": "hybrid",
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean_difference": 0.0,
+        "metric": "contains",
+        "paired_queries": 27
+      }
+    },
+    "self-eval": {
+      "abstention": {
+        "false_answer_rate": 0.19999999999999996,
+        "missed_answer_rate": 0.2222222222222222,
+        "precision": 0.4,
+        "recall": 0.8
+      },
+      "answerable_queries": 27,
+      "answered_rate": 0.6875,
+      "by_category": {
+        "contradiction": {
+          "contains": 0.5,
+          "queries": 2
+        },
+        "exact_identifier": {
+          "contains": 1.0,
+          "queries": 6
+        },
+        "fact": {
+          "contains": 1.0,
+          "queries": 6
+        },
+        "injection": {
+          "contains": 1.0,
+          "queries": 1
+        },
+        "multi_hop": {
+          "contains": 0.2,
+          "queries": 5
+        },
+        "paraphrase": {
+          "contains": 0.0,
+          "queries": 5
+        },
+        "unicode": {
+          "contains": 1.0,
+          "queries": 2
+        }
+      },
+      "citation_coverage": 1.0,
+      "citation_integrity_rate": 1.0,
+      "errors": {},
+      "failed": 0,
+      "forbidden_violations": 0,
+      "latency_ms": {
+        "mean": 2.47078125,
+        "n": 32,
+        "p50": 2.0555000000000003,
+        "p95": 5.219349999999999,
+        "p99": 6.14325
+      },
+      "mean_hops": 0.0,
+      "metrics": {
+        "cited_f1": 0.7283950617283951,
+        "cited_precision": 0.7407407407407407,
+        "cited_recall": 0.7407407407407407,
+        "contains": 0.6296296296296297,
+        "em": 0.0,
+        "evidence_all_gold": 0.9259259259259259,
+        "evidence_recall": 0.9629629629629629,
+        "f1": 0.264844683099953
+      },
+      "queries": 32,
+      "routes": {},
+      "run_stats": {
+        "description": "",
+        "errors_in_this_pass": 0,
+        "generator": {
+          "kind": "test",
+          "model": "extractive-demo",
+          "provider": "ragforge",
+          "revision": "v1"
+        },
+        "index_load_seconds": 0.015,
+        "overrides": {},
+        "params": {},
+        "passes": 1,
+        "queries_run": 32,
+        "queries_run_total": 32,
+        "rss_bytes": 58580992,
+        "target": "self-eval",
+        "wall_seconds": 0.107,
+        "wall_seconds_total": 0.107,
+        "warmup_seconds": 0.0
+      },
+      "status_counts": {
+        "abstained": 10,
+        "answered": 22
+      },
+      "support_methods": [
+        "lexical-overlap-v1"
+      ],
+      "support_score": 1.0,
+      "usage": {
+        "completion_tokens": 19.96875,
+        "llm_calls": 1.0,
+        "prompt_tokens": 397.78125,
+        "retrieval_calls": 1.0,
+        "retrieved_tokens": 174.5,
+        "share_with_estimated_tokens": 1.0,
+        "tool_calls": 0.0,
+        "total_completion_tokens": 639,
+        "total_prompt_tokens": 12729
+      },
+      "vs_baseline": {
+        "baseline": "hybrid",
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean_difference": 0.0,
+        "metric": "contains",
+        "paired_queries": 27
+      }
+    }
+  },
+  "timing_method": "time.perf_counter around each call, single process, sequential queries; first call per query reported as latency, immediate repeats separately"
+}

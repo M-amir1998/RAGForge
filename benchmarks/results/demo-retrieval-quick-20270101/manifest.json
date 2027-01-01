@@ -1,0 +1,449 @@
+{
+  "completed_at": "2027-01-01T02:59:57+00:00",
+  "config": {
+    "baseline": "bm25",
+    "dataset": {
+      "max_documents": null,
+      "max_queries": null,
+      "name": "demo",
+      "path": null,
+      "seed": 0,
+      "split": "test"
+    },
+    "description": "First-stage retrievers and the reranked advanced strategy on the bundled synthetic corpus, with the deterministic hashing test embedder.",
+    "index_cache": null,
+    "k_values": [
+      1,
+      3,
+      5
+    ],
+    "latency_repeats": 2,
+    "mode": "retrieval",
+    "name": "demo-retrieval-quick",
+    "pipeline": {
+      "chunking": {
+        "chunk_tokens": 120,
+        "overlap_tokens": 20,
+        "strategy": "markdown"
+      },
+      "embedding": {
+        "dimension": 384,
+        "provider": "hashing"
+      },
+      "graph": {
+        "enabled": true
+      }
+    },
+    "retrieval_depth": 20,
+    "schema_version": 1,
+    "systems": [
+      {
+        "description": "",
+        "latency_repeats": null,
+        "name": "bm25",
+        "overrides": {},
+        "params": {},
+        "retriever": "bm25",
+        "strategy": null
+      },
+      {
+        "description": "exact cosine over hashing test embeddings",
+        "latency_repeats": null,
+        "name": "dense-hashing",
+        "overrides": {},
+        "params": {},
+        "retriever": "dense",
+        "strategy": null
+      },
+      {
+        "description": "",
+        "latency_repeats": null,
+        "name": "hybrid-rrf",
+        "overrides": {},
+        "params": {},
+        "retriever": "hybrid",
+        "strategy": null
+      },
+      {
+        "description": "hybrid candidates reordered by the lexical reranker",
+        "latency_repeats": null,
+        "name": "hybrid-rerank-lexical",
+        "overrides": {},
+        "params": {
+          "parent_expansion": false,
+          "rerank": "lexical",
+          "rewrite": "none"
+        },
+        "retriever": null,
+        "strategy": "advanced"
+      },
+      {
+        "description": "",
+        "latency_repeats": null,
+        "name": "graph",
+        "overrides": {},
+        "params": {},
+        "retriever": null,
+        "strategy": "graph"
+      },
+      {
+        "description": "rule decomposition with entity bridging (no model call)",
+        "latency_repeats": null,
+        "name": "multi-hop-entities",
+        "overrides": {},
+        "params": {
+          "bridge": "entities"
+        },
+        "retriever": null,
+        "strategy": "multi-hop"
+      }
+    ],
+    "warmup_queries": 2
+  },
+  "dataset": {
+    "content_hash": "0321179ab8d7b5eb",
+    "document_count": 12,
+    "license": "MIT (self-authored synthetic fixture)",
+    "name": "ragforge-demo",
+    "notes": [
+      "Synthetic documentation written for this project; results are regression fixtures, not evidence about real-world quality."
+    ],
+    "query_count": 32,
+    "revision": "0321179ab8d7b5eb",
+    "sampling_seed": null,
+    "source": "bundled with ragforge (ragforge/resources/demo)",
+    "split": "all"
+  },
+  "description": "First-stage retrievers and the reranked advanced strategy on the bundled synthetic corpus, with the deterministic hashing test embedder.",
+  "environment": {
+    "cpu_count": 12,
+    "device": "cpu",
+    "machine": "AMD64",
+    "memory_gb": 16.8,
+    "packages": {
+      "PyYAML": "6.0.5",
+      "numpy": "2.6.0",
+      "psutil": "7.2.2",
+      "pydantic": "2.14.4",
+      "qdrant-client": "1.21.0",
+      "sentence-transformers": "6.3.0",
+      "torch": "2.16.0",
+      "transformers": "5.27.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "python": "3.12.13",
+    "ragforge": "0.1.0.dev0"
+  },
+  "fingerprint": "407c4352adf78bae",
+  "git": {
+    "commit": "c9513d75dba7984321d0d183fcd6103f647a4d56",
+    "dirty": false
+  },
+  "index": {
+    "chunking": {
+      "name": "markdown",
+      "params": {
+        "chunk_tokens": 120,
+        "overlap_tokens": 20
+      },
+      "tokenizer": "regex-v1",
+      "version": 1
+    },
+    "chunks": 37,
+    "content_version": "992a8f803e8ee82a",
+    "documents": 12,
+    "documents_embedded": 12,
+    "documents_per_second": 61.86,
+    "embedding": {
+      "dimension": 384,
+      "kind": "test",
+      "name": "ragforge/hashing-embedder",
+      "normalized": true,
+      "revision": "v1"
+    },
+    "generator": {
+      "kind": "test",
+      "model": "extractive-demo",
+      "provider": "ragforge",
+      "revision": "v1"
+    },
+    "index_bytes": 156370,
+    "ingest_seconds": 0.194,
+    "reused_existing_index": false,
+    "rss_after_bytes": 56745984,
+    "rss_before_bytes": 54816768
+  },
+  "mode": "retrieval",
+  "name": "demo-retrieval-quick",
+  "passes": 1,
+  "peak_rss_bytes": 58073088,
+  "pipeline": {
+    "budget": {
+      "max_llm_calls": 8,
+      "max_prompt_tokens": 24000,
+      "max_retrieval_calls": 12,
+      "max_seconds": 120.0,
+      "max_tool_calls": 16
+    },
+    "chunking": {
+      "chunk_tokens": 120,
+      "overlap_tokens": 20,
+      "semantic_threshold": 0.35,
+      "strategy": "markdown",
+      "tokenizer": "regex"
+    },
+    "context": {
+      "compress": false,
+      "injection_filter": "drop",
+      "max_evidence_items": 6,
+      "max_evidence_tokens": 1200,
+      "parent_expansion": false,
+      "redundancy_threshold": 0.9
+    },
+    "embedding": {
+      "batch_size": 32,
+      "dimension": 384,
+      "document_prefix": "",
+      "model": null,
+      "provider": "hashing",
+      "query_cache_size": 1024,
+      "query_prefix": "",
+      "revision": null,
+      "threads": 4
+    },
+    "generation": {
+      "api_key_env": null,
+      "base_url": null,
+      "context_window": 4096,
+      "input_price_per_mtok": null,
+      "max_output_tokens": 256,
+      "max_retries": 2,
+      "model": null,
+      "output_price_per_mtok": null,
+      "provider": "extractive",
+      "replay_path": null,
+      "seed": 0,
+      "temperature": 0.0,
+      "threads": 4,
+      "timeout_seconds": 120.0
+    },
+    "graph": {
+      "enabled": true,
+      "extractor": "rule",
+      "max_entities_per_chunk": 24,
+      "max_expanded_chunks": 12,
+      "max_hops": 1,
+      "max_neighbors_per_node": 8,
+      "max_nodes": 200000
+    },
+    "limits": {
+      "max_answer_chars": 8000,
+      "max_chunks": 250000,
+      "max_documents": 50000,
+      "max_file_bytes": 5000000,
+      "max_query_chars": 2000
+    },
+    "privacy": {
+      "record_content": false
+    },
+    "reranking": {
+      "batch_size": 16,
+      "candidates": 20,
+      "mmr_lambda": 0.7,
+      "model": null,
+      "provider": "none",
+      "revision": null
+    },
+    "retrieval": {
+      "bm25": {
+        "b": 0.75,
+        "k1": 1.2,
+        "remove_stopwords": true
+      },
+      "candidate_k": 20,
+      "dense_weight": 1.0,
+      "rrf_k": 60,
+      "sparse_weight": 1.0,
+      "top_k": 5
+    },
+    "schema_version": 1,
+    "strategy": {
+      "name": "hybrid",
+      "params": {}
+    }
+  },
+  "query_ids": [
+    "id-01",
+    "id-02",
+    "id-03",
+    "id-04",
+    "id-05",
+    "id-06",
+    "fact-01",
+    "fact-02",
+    "fact-03",
+    "fact-04",
+    "fact-05",
+    "fact-06",
+    "para-01",
+    "para-02",
+    "para-03",
+    "para-04",
+    "para-05",
+    "hop-01",
+    "hop-02",
+    "hop-03",
+    "hop-04",
+    "hop-05",
+    "conflict-01",
+    "conflict-02",
+    "none-01",
+    "none-02",
+    "none-03",
+    "none-04",
+    "inject-01",
+    "inject-02",
+    "uni-01",
+    "uni-02"
+  ],
+  "run_id": "demo-retrieval-quick-20270101",
+  "schema_version": 1,
+  "started_at": "2027-01-01T02:59:55+00:00",
+  "status": "completed",
+  "systems": {
+    "bm25": {
+      "description": "",
+      "errors_in_this_pass": 0,
+      "generator": {
+        "kind": "test",
+        "model": "extractive-demo",
+        "provider": "ragforge",
+        "revision": "v1"
+      },
+      "index_load_seconds": 0.016,
+      "overrides": {},
+      "params": {},
+      "passes": 1,
+      "queries_run": 32,
+      "queries_run_total": 32,
+      "rss_bytes": 57413632,
+      "target": "bm25",
+      "wall_seconds": 0.069,
+      "wall_seconds_total": 0.069,
+      "warmup_seconds": 0.001
+    },
+    "dense-hashing": {
+      "description": "exact cosine over hashing test embeddings",
+      "errors_in_this_pass": 0,
+      "generator": {
+        "kind": "test",
+        "model": "extractive-demo",
+        "provider": "ragforge",
+        "revision": "v1"
+      },
+      "index_load_seconds": 0.013,
+      "overrides": {},
+      "params": {},
+      "passes": 1,
+      "queries_run": 32,
+      "queries_run_total": 32,
+      "rss_bytes": 57393152,
+      "target": "dense",
+      "wall_seconds": 0.115,
+      "wall_seconds_total": 0.115,
+      "warmup_seconds": 0.002
+    },
+    "graph": {
+      "description": "",
+      "errors_in_this_pass": 0,
+      "generator": {
+        "kind": "test",
+        "model": "extractive-demo",
+        "provider": "ragforge",
+        "revision": "v1"
+      },
+      "index_load_seconds": 0.009,
+      "overrides": {},
+      "params": {},
+      "passes": 1,
+      "queries_run": 32,
+      "queries_run_total": 32,
+      "rss_bytes": 58073088,
+      "target": "graph",
+      "wall_seconds": 0.134,
+      "wall_seconds_total": 0.134,
+      "warmup_seconds": 0.003
+    },
+    "hybrid-rerank-lexical": {
+      "description": "hybrid candidates reordered by the lexical reranker",
+      "errors_in_this_pass": 0,
+      "generator": {
+        "kind": "test",
+        "model": "extractive-demo",
+        "provider": "ragforge",
+        "revision": "v1"
+      },
+      "index_load_seconds": 0.011,
+      "overrides": {},
+      "params": {
+        "parent_expansion": false,
+        "rerank": "lexical",
+        "rewrite": "none"
+      },
+      "passes": 1,
+      "queries_run": 32,
+      "queries_run_total": 32,
+      "rss_bytes": 57724928,
+      "target": "advanced",
+      "wall_seconds": 0.206,
+      "wall_seconds_total": 0.206,
+      "warmup_seconds": 0.007
+    },
+    "hybrid-rrf": {
+      "description": "",
+      "errors_in_this_pass": 0,
+      "generator": {
+        "kind": "test",
+        "model": "extractive-demo",
+        "provider": "ragforge",
+        "revision": "v1"
+      },
+      "index_load_seconds": 0.007,
+      "overrides": {},
+      "params": {},
+      "passes": 1,
+      "queries_run": 32,
+      "queries_run_total": 32,
+      "rss_bytes": 57933824,
+      "target": "hybrid",
+      "wall_seconds": 0.165,
+      "wall_seconds_total": 0.165,
+      "warmup_seconds": 0.002
+    },
+    "multi-hop-entities": {
+      "description": "rule decomposition with entity bridging (no model call)",
+      "errors_in_this_pass": 0,
+      "generator": {
+        "kind": "test",
+        "model": "extractive-demo",
+        "provider": "ragforge",
+        "revision": "v1"
+      },
+      "index_load_seconds": 0.008,
+      "overrides": {},
+      "params": {
+        "bridge": "entities"
+      },
+      "passes": 1,
+      "queries_run": 32,
+      "queries_run_total": 32,
+      "rss_bytes": 57778176,
+      "target": "multi-hop",
+      "wall_seconds": 0.126,
+      "wall_seconds_total": 0.126,
+      "warmup_seconds": 0.002
+    }
+  },
+  "timing_method": "time.perf_counter around each call, single process, sequential queries; first call per query reported as latency, immediate repeats separately"
+}

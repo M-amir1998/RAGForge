@@ -1,0 +1,561 @@
+{
+  "completed_at": "2027-01-01T03:00:01+00:00",
+  "config": {
+    "baseline": "hybrid",
+    "dataset": {
+      "max_documents": null,
+      "max_queries": null,
+      "name": "demo",
+      "path": null,
+      "seed": 0,
+      "split": "test"
+    },
+    "description": "The nine strategies plus the BM25 baseline on the bundled synthetic corpus with deterministic demo components (no language model).",
+    "index_cache": null,
+    "k_values": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "latency_repeats": 2,
+    "mode": "answer",
+    "name": "demo-strategies",
+    "pipeline": {
+      "chunking": {
+        "chunk_tokens": 120,
+        "overlap_tokens": 20,
+        "strategy": "markdown"
+      },
+      "embedding": {
+        "dimension": 384,
+        "provider": "hashing"
+      },
+      "generation": {
+        "provider": "extractive"
+      },
+      "graph": {
+        "enabled": true
+      }
+    },
+    "retrieval_depth": 30,
+    "schema_version": 1,
+    "systems": [
+      {
+        "description": "",
+        "latency_repeats": null,
+        "name": "bm25",
+        "overrides": {},
+        "params": {},
+        "retriever": null,
+        "strategy": "bm25"
+      },
+      {
+        "description": "",
+        "latency_repeats": null,
+        "name": "naive",
+        "overrides": {},
+        "params": {},
+        "retriever": null,
+        "strategy": "naive"
+      },
+      {
+        "description": "",
+        "latency_repeats": null,
+        "name": "hybrid",
+        "overrides": {},
+        "params": {},
+        "retriever": null,
+        "strategy": "hybrid"
+      },
+      {
+        "description": "",
+        "latency_repeats": null,
+        "name": "advanced",
+        "overrides": {},
+        "params": {},
+        "retriever": null,
+        "strategy": "advanced"
+      },
+      {
+        "description": "",
+        "latency_repeats": null,
+        "name": "graph",
+        "overrides": {},
+        "params": {},
+        "retriever": null,
+        "strategy": "graph"
+      },
+      {
+        "description": "",
+        "latency_repeats": null,
+        "name": "corrective",
+        "overrides": {},
+        "params": {},
+        "retriever": null,
+        "strategy": "corrective"
+      },
+      {
+        "description": "",
+        "latency_repeats": null,
+        "name": "self-eval",
+        "overrides": {},
+        "params": {},
+        "retriever": null,
+        "strategy": "self-eval"
+      },
+      {
+        "description": "",
+        "latency_repeats": null,
+        "name": "adaptive",
+        "overrides": {},
+        "params": {},
+        "retriever": null,
+        "strategy": "adaptive"
+      },
+      {
+        "description": "",
+        "latency_repeats": null,
+        "name": "agentic",
+        "overrides": {},
+        "params": {},
+        "retriever": null,
+        "strategy": "agentic"
+      },
+      {
+        "description": "",
+        "latency_repeats": null,
+        "name": "multi-hop",
+        "overrides": {},
+        "params": {},
+        "retriever": null,
+        "strategy": "multi-hop"
+      }
+    ],
+    "warmup_queries": 2
+  },
+  "dataset": {
+    "content_hash": "0321179ab8d7b5eb",
+    "document_count": 12,
+    "license": "MIT (self-authored synthetic fixture)",
+    "name": "ragforge-demo",
+    "notes": [
+      "Synthetic documentation written for this project; results are regression fixtures, not evidence about real-world quality."
+    ],
+    "query_count": 32,
+    "revision": "0321179ab8d7b5eb",
+    "sampling_seed": null,
+    "source": "bundled with ragforge (ragforge/resources/demo)",
+    "split": "all"
+  },
+  "description": "The nine strategies plus the BM25 baseline on the bundled synthetic corpus with deterministic demo components (no language model).",
+  "environment": {
+    "cpu_count": 12,
+    "device": "cpu",
+    "machine": "AMD64",
+    "memory_gb": 16.8,
+    "packages": {
+      "PyYAML": "6.0.5",
+      "numpy": "2.6.0",
+      "psutil": "7.2.2",
+      "pydantic": "2.14.4",
+      "qdrant-client": "1.21.0",
+      "sentence-transformers": "6.3.0",
+      "torch": "2.16.0",
+      "transformers": "5.27.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "python": "3.12.13",
+    "ragforge": "0.1.0.dev0"
+  },
+  "fingerprint": "725fb271f34069f5",
+  "git": {
+    "commit": "c9513d75dba7984321d0d183fcd6103f647a4d56",
+    "dirty": false
+  },
+  "index": {
+    "chunking": {
+      "name": "markdown",
+      "params": {
+        "chunk_tokens": 120,
+        "overlap_tokens": 20
+      },
+      "tokenizer": "regex-v1",
+      "version": 1
+    },
+    "chunks": 37,
+    "content_version": "992a8f803e8ee82a",
+    "documents": 12,
+    "documents_embedded": 12,
+    "documents_per_second": 71.7,
+    "embedding": {
+      "dimension": 384,
+      "kind": "test",
+      "name": "ragforge/hashing-embedder",
+      "normalized": true,
+      "revision": "v1"
+    },
+    "generator": {
+      "kind": "test",
+      "model": "extractive-demo",
+      "provider": "ragforge",
+      "revision": "v1"
+    },
+    "index_bytes": 156370,
+    "ingest_seconds": 0.167,
+    "reused_existing_index": false,
+    "rss_after_bytes": 57053184,
+    "rss_before_bytes": 55263232
+  },
+  "mode": "answer",
+  "name": "demo-strategies",
+  "passes": 1,
+  "peak_rss_bytes": 58580992,
+  "pipeline": {
+    "budget": {
+      "max_llm_calls": 8,
+      "max_prompt_tokens": 24000,
+      "max_retrieval_calls": 12,
+      "max_seconds": 120.0,
+      "max_tool_calls": 16
+    },
+    "chunking": {
+      "chunk_tokens": 120,
+      "overlap_tokens": 20,
+      "semantic_threshold": 0.35,
+      "strategy": "markdown",
+      "tokenizer": "regex"
+    },
+    "context": {
+      "compress": false,
+      "injection_filter": "drop",
+      "max_evidence_items": 6,
+      "max_evidence_tokens": 1200,
+      "parent_expansion": false,
+      "redundancy_threshold": 0.9
+    },
+    "embedding": {
+      "batch_size": 32,
+      "dimension": 384,
+      "document_prefix": "",
+      "model": null,
+      "provider": "hashing",
+      "query_cache_size": 1024,
+      "query_prefix": "",
+      "revision": null,
+      "threads": 4
+    },
+    "generation": {
+      "api_key_env": null,
+      "base_url": null,
+      "context_window": 4096,
+      "input_price_per_mtok": null,
+      "max_output_tokens": 256,
+      "max_retries": 2,
+      "model": null,
+      "output_price_per_mtok": null,
+      "provider": "extractive",
+      "replay_path": null,
+      "seed": 0,
+      "temperature": 0.0,
+      "threads": 4,
+      "timeout_seconds": 120.0
+    },
+    "graph": {
+      "enabled": true,
+      "extractor": "rule",
+      "max_entities_per_chunk": 24,
+      "max_expanded_chunks": 12,
+      "max_hops": 1,
+      "max_neighbors_per_node": 8,
+      "max_nodes": 200000
+    },
+    "limits": {
+      "max_answer_chars": 8000,
+      "max_chunks": 250000,
+      "max_documents": 50000,
+      "max_file_bytes": 5000000,
+      "max_query_chars": 2000
+    },
+    "privacy": {
+      "record_content": false
+    },
+    "reranking": {
+      "batch_size": 16,
+      "candidates": 20,
+      "mmr_lambda": 0.7,
+      "model": null,
+      "provider": "none",
+      "revision": null
+    },
+    "retrieval": {
+      "bm25": {
+        "b": 0.75,
+        "k1": 1.2,
+        "remove_stopwords": true
+      },
+      "candidate_k": 20,
+      "dense_weight": 1.0,
+      "rrf_k": 60,
+      "sparse_weight": 1.0,
+      "top_k": 5
+    },
+    "schema_version": 1,
+    "strategy": {
+      "name": "hybrid",
+      "params": {}
+    }
+  },
+  "query_ids": [
+    "id-01",
+    "id-02",
+    "id-03",
+    "id-04",
+    "id-05",
+    "id-06",
+    "fact-01",
+    "fact-02",
+    "fact-03",
+    "fact-04",
+    "fact-05",
+    "fact-06",
+    "para-01",
+    "para-02",
+    "para-03",
+    "para-04",
+    "para-05",
+    "hop-01",
+    "hop-02",
+    "hop-03",
+    "hop-04",
+    "hop-05",
+    "conflict-01",
+    "conflict-02",
+    "none-01",
+    "none-02",
+    "none-03",
+    "none-04",
+    "inject-01",
+    "inject-02",
+    "uni-01",
+    "uni-02"
+  ],
+  "run_id": "demo-strategies-20270101",
+  "schema_version": 1,
+  "started_at": "2027-01-01T02:59:58+00:00",
+  "status": "completed",
+  "systems": {
+    "adaptive": {
+      "description": "",
+      "errors_in_this_pass": 0,
+      "generator": {
+        "kind": "test",
+        "model": "extractive-demo",
+        "provider": "ragforge",
+        "revision": "v1"
+      },
+      "index_load_seconds": 0.007,
+      "overrides": {},
+      "params": {},
+      "passes": 1,
+      "queries_run": 32,
+      "queries_run_total": 32,
+      "rss_bytes": 57348096,
+      "target": "adaptive",
+      "wall_seconds": 0.113,
+      "wall_seconds_total": 0.113,
+      "warmup_seconds": 0.0
+    },
+    "advanced": {
+      "description": "",
+      "errors_in_this_pass": 0,
+      "generator": {
+        "kind": "test",
+        "model": "extractive-demo",
+        "provider": "ragforge",
+        "revision": "v1"
+      },
+      "index_load_seconds": 0.012,
+      "overrides": {},
+      "params": {},
+      "passes": 1,
+      "queries_run": 32,
+      "queries_run_total": 32,
+      "rss_bytes": 58380288,
+      "target": "advanced",
+      "wall_seconds": 0.19,
+      "wall_seconds_total": 0.19,
+      "warmup_seconds": 0.0
+    },
+    "agentic": {
+      "description": "",
+      "errors_in_this_pass": 0,
+      "generator": {
+        "kind": "test",
+        "model": "extractive-demo",
+        "provider": "ragforge",
+        "revision": "v1"
+      },
+      "index_load_seconds": 0.029,
+      "overrides": {},
+      "params": {},
+      "passes": 1,
+      "queries_run": 32,
+      "queries_run_total": 32,
+      "rss_bytes": 58392576,
+      "target": "agentic",
+      "wall_seconds": 0.353,
+      "wall_seconds_total": 0.353,
+      "warmup_seconds": 0.0
+    },
+    "bm25": {
+      "description": "",
+      "errors_in_this_pass": 0,
+      "generator": {
+        "kind": "test",
+        "model": "extractive-demo",
+        "provider": "ragforge",
+        "revision": "v1"
+      },
+      "index_load_seconds": 0.012,
+      "overrides": {},
+      "params": {},
+      "passes": 1,
+      "queries_run": 32,
+      "queries_run_total": 32,
+      "rss_bytes": 58028032,
+      "target": "bm25",
+      "wall_seconds": 0.081,
+      "wall_seconds_total": 0.081,
+      "warmup_seconds": 0.0
+    },
+    "corrective": {
+      "description": "",
+      "errors_in_this_pass": 0,
+      "generator": {
+        "kind": "test",
+        "model": "extractive-demo",
+        "provider": "ragforge",
+        "revision": "v1"
+      },
+      "index_load_seconds": 0.019,
+      "overrides": {},
+      "params": {},
+      "passes": 1,
+      "queries_run": 32,
+      "queries_run_total": 32,
+      "rss_bytes": 58327040,
+      "target": "corrective",
+      "wall_seconds": 0.286,
+      "wall_seconds_total": 0.286,
+      "warmup_seconds": 0.0
+    },
+    "graph": {
+      "description": "",
+      "errors_in_this_pass": 0,
+      "generator": {
+        "kind": "test",
+        "model": "extractive-demo",
+        "provider": "ragforge",
+        "revision": "v1"
+      },
+      "index_load_seconds": 0.016,
+      "overrides": {},
+      "params": {},
+      "passes": 1,
+      "queries_run": 32,
+      "queries_run_total": 32,
+      "rss_bytes": 58511360,
+      "target": "graph",
+      "wall_seconds": 0.176,
+      "wall_seconds_total": 0.176,
+      "warmup_seconds": 0.0
+    },
+    "hybrid": {
+      "description": "",
+      "errors_in_this_pass": 0,
+      "generator": {
+        "kind": "test",
+        "model": "extractive-demo",
+        "provider": "ragforge",
+        "revision": "v1"
+      },
+      "index_load_seconds": 0.013,
+      "overrides": {},
+      "params": {},
+      "passes": 1,
+      "queries_run": 32,
+      "queries_run_total": 32,
+      "rss_bytes": 58220544,
+      "target": "hybrid",
+      "wall_seconds": 0.125,
+      "wall_seconds_total": 0.125,
+      "warmup_seconds": 0.0
+    },
+    "multi-hop": {
+      "description": "",
+      "errors_in_this_pass": 0,
+      "generator": {
+        "kind": "test",
+        "model": "extractive-demo",
+        "provider": "ragforge",
+        "revision": "v1"
+      },
+      "index_load_seconds": 0.035,
+      "overrides": {},
+      "params": {},
+      "passes": 1,
+      "queries_run": 32,
+      "queries_run_total": 32,
+      "rss_bytes": 57327616,
+      "target": "multi-hop",
+      "wall_seconds": 0.178,
+      "wall_seconds_total": 0.178,
+      "warmup_seconds": 0.0
+    },
+    "naive": {
+      "description": "",
+      "errors_in_this_pass": 0,
+      "generator": {
+        "kind": "test",
+        "model": "extractive-demo",
+        "provider": "ragforge",
+        "revision": "v1"
+      },
+      "index_load_seconds": 0.017,
+      "overrides": {},
+      "params": {},
+      "passes": 1,
+      "queries_run": 32,
+      "queries_run_total": 32,
+      "rss_bytes": 57868288,
+      "target": "naive",
+      "wall_seconds": 0.088,
+      "wall_seconds_total": 0.088,
+      "warmup_seconds": 0.0
+    },
+    "self-eval": {
+      "description": "",
+      "errors_in_this_pass": 0,
+      "generator": {
+        "kind": "test",
+        "model": "extractive-demo",
+        "provider": "ragforge",
+        "revision": "v1"
+      },
+      "index_load_seconds": 0.015,
+      "overrides": {},
+      "params": {},
+      "passes": 1,
+      "queries_run": 32,
+      "queries_run_total": 32,
+      "rss_bytes": 58580992,
+      "target": "self-eval",
+      "wall_seconds": 0.107,
+      "wall_seconds_total": 0.107,
+      "warmup_seconds": 0.0
+    }
+  },
+  "timing_method": "time.perf_counter around each call, single process, sequential queries; first call per query reported as latency, immediate repeats separately"
+}

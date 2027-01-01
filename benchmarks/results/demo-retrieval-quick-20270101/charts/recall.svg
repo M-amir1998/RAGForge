@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="698" height="532" viewBox="0 0 698 532" role="img" aria-label="Recall@k by system (document level). ragforge-demo (all), n=32 queries, embedding ragforge/hashing-embedder, run demo-retrieval-quick-20270101" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
+<rect width="698" height="532" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-size="15" text-anchor="start" fill="#191919" font-weight="600">Recall@k by system (document level)</text>
+<text x="16.0" y="44.0" font-size="11" text-anchor="start" fill="#666666" font-weight="400">ragforge-demo (all), n=32 queries, embedding ragforge/hashing-embedder, run demo-retrieval-quick-20270101</text>
+<rect x="158.4" y="55.0" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="173.4" y="64.0" font-size="11" text-anchor="start" fill="#666666" font-weight="400">Recall@1</text>
+<rect x="242.6" y="55.0" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="257.6" y="64.0" font-size="11" text-anchor="start" fill="#666666" font-weight="400">Recall@3</text>
+<rect x="326.8" y="55.0" width="10" height="10" rx="2" fill="#00b894"/>
+<text x="341.8" y="64.0" font-size="11" text-anchor="start" fill="#666666" font-weight="400">Recall@5</text>
+<line x1="158.4" y1="84.0" x2="158.4" y2="492.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="158.4" y="508.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">0.0%</text>
+<line x1="273.4" y1="84.0" x2="273.4" y2="492.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="273.4" y="508.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">25.0%</text>
+<line x1="388.4" y1="84.0" x2="388.4" y2="492.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="388.4" y="508.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">50.0%</text>
+<line x1="503.4" y1="84.0" x2="503.4" y2="492.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="503.4" y="508.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">75.0%</text>
+<line x1="618.4" y1="84.0" x2="618.4" y2="492.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="618.4" y="508.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">100.0%</text>
+<text x="388.4" y="526.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">share of relevant documents retrieved</text>
+<text x="148.4" y="121.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">bm25</text>
+<path d="M158.4,91.0 h406.7 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-406.7 z" fill="#257de0"><title>bm25 - Recall@1: 89.3%</title></path>
+<text x="575.1" y="103.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">89.3%</text>
+<path d="M158.4,109.0 h439.6 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-439.6 z" fill="#f47230"><title>bm25 - Recall@3: 96.4%</title></path>
+<text x="608.0" y="121.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">96.4%</text>
+<path d="M158.4,127.0 h456.0 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-456.0 z" fill="#00b894"><title>bm25 - Recall@5: 100.0%</title></path>
+<text x="624.4" y="139.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">100.0%</text>
+<text x="148.4" y="189.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">dense-hashing</text>
+<path d="M158.4,159.0 h357.4 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-357.4 z" fill="#257de0"><title>dense-hashing - Recall@1: 78.6%</title></path>
+<text x="525.8" y="171.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">78.6%</text>
+<path d="M158.4,177.0 h439.6 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-439.6 z" fill="#f47230"><title>dense-hashing - Recall@3: 96.4%</title></path>
+<text x="608.0" y="189.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">96.4%</text>
+<path d="M158.4,195.0 h456.0 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-456.0 z" fill="#00b894"><title>dense-hashing - Recall@5: 100.0%</title></path>
+<text x="624.4" y="207.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">100.0%</text>
+<text x="148.4" y="257.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">hybrid-rrf</text>
+<path d="M158.4,227.0 h406.7 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-406.7 z" fill="#257de0"><title>hybrid-rrf - Recall@1: 89.3%</title></path>
+<text x="575.1" y="239.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">89.3%</text>
+<path d="M158.4,245.0 h431.4 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-431.4 z" fill="#f47230"><title>hybrid-rrf - Recall@3: 94.6%</title></path>
+<text x="599.8" y="257.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">94.6%</text>
+<path d="M158.4,263.0 h456.0 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-456.0 z" fill="#00b894"><title>hybrid-rrf - Recall@5: 100.0%</title></path>
+<text x="624.4" y="275.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">100.0%</text>
+<text x="148.4" y="325.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">hybrid-rerank-lexical</text>
+<path d="M158.4,295.0 h406.7 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-406.7 z" fill="#257de0"><title>hybrid-rerank-lexical - Recall@1: 89.3%</title></path>
+<text x="575.1" y="307.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">89.3%</text>
+<path d="M158.4,313.0 h431.4 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-431.4 z" fill="#f47230"><title>hybrid-rerank-lexical - Recall@3: 94.6%</title></path>
+<text x="599.8" y="325.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">94.6%</text>
+<path d="M158.4,331.0 h456.0 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-456.0 z" fill="#00b894"><title>hybrid-rerank-lexical - Recall@5: 100.0%</title></path>
+<text x="624.4" y="343.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">100.0%</text>
+<text x="148.4" y="393.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">graph</text>
+<path d="M158.4,363.0 h406.7 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-406.7 z" fill="#257de0"><title>graph - Recall@1: 89.3%</title></path>
+<text x="575.1" y="375.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">89.3%</text>
+<path d="M158.4,381.0 h431.4 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-431.4 z" fill="#f47230"><title>graph - Recall@3: 94.6%</title></path>
+<text x="599.8" y="393.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">94.6%</text>
+<path d="M158.4,399.0 h456.0 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-456.0 z" fill="#00b894"><title>graph - Recall@5: 100.0%</title></path>
+<text x="624.4" y="411.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">100.0%</text>
+<text x="148.4" y="461.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">multi-hop-entities</text>
+<path d="M158.4,431.0 h406.7 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-406.7 z" fill="#257de0"><title>multi-hop-entities - Recall@1: 89.3%</title></path>
+<text x="575.1" y="443.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">89.3%</text>
+<path d="M158.4,449.0 h447.8 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-447.8 z" fill="#f47230"><title>multi-hop-entities - Recall@3: 98.2%</title></path>
+<text x="616.2" y="461.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">98.2%</text>
+<path d="M158.4,467.0 h456.0 q4.0,0 4.0,4.0 v8.0 q0,4.0 -4.0,4.0 h-456.0 z" fill="#00b894"><title>multi-hop-entities - Recall@5: 100.0%</title></path>
+<text x="624.4" y="479.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">100.0%</text>
+</svg>

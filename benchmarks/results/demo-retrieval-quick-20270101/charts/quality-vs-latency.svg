@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="734" height="414" viewBox="0 0 734 414" role="img" aria-label="nDCG@5 against query latency. ragforge-demo (all), n=32 queries, embedding ragforge/hashing-embedder, run demo-retrieval-quick-20270101" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
+<rect width="734" height="414" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-size="15" text-anchor="start" fill="#191919" font-weight="600">nDCG@5 against query latency</text>
+<text x="16.0" y="44.0" font-size="11" text-anchor="start" fill="#666666" font-weight="400">ragforge-demo (all), n=32 queries, embedding ragforge/hashing-embedder, run demo-retrieval-quick-20270101</text>
+<line x1="64.0" y1="62.0" x2="64.0" y2="362.0" stroke="#c2c2c2" stroke-width="1"/>
+<line x1="64.0" y1="362.0" x2="584.0" y2="362.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="64.0" y="378.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">0.000</text>
+<text x="56.0" y="366.0" font-size="11" text-anchor="end" fill="#666666" font-weight="400">0.000</text>
+<line x1="194.0" y1="62.0" x2="194.0" y2="362.0" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="64.0" y1="287.0" x2="584.0" y2="287.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="194.0" y="378.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">0.500</text>
+<text x="56.0" y="291.0" font-size="11" text-anchor="end" fill="#666666" font-weight="400">0.250</text>
+<line x1="324.0" y1="62.0" x2="324.0" y2="362.0" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="64.0" y1="212.0" x2="584.0" y2="212.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="324.0" y="378.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">1.00</text>
+<text x="56.0" y="216.0" font-size="11" text-anchor="end" fill="#666666" font-weight="400">0.500</text>
+<line x1="454.0" y1="62.0" x2="454.0" y2="362.0" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="64.0" y1="137.0" x2="584.0" y2="137.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="454.0" y="378.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">1.50</text>
+<text x="56.0" y="141.0" font-size="11" text-anchor="end" fill="#666666" font-weight="400">0.750</text>
+<line x1="584.0" y1="62.0" x2="584.0" y2="362.0" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="64.0" y1="62.0" x2="584.0" y2="62.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="584.0" y="378.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">2.00</text>
+<text x="56.0" y="66.0" font-size="11" text-anchor="end" fill="#666666" font-weight="400">1.00</text>
+<text x="324.0" y="406.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">median retrieval latency (ms, first call per query)</text>
+<text x="16.0" y="54.0" font-size="11" text-anchor="start" fill="#666666" font-weight="400">nDCG@5</text>
+<circle cx="299.0" cy="63.3" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>multi-hop-entities: median retrieval latency (ms, first call per query) 0.904, nDCG@5 0.996</title></circle>
+<text x="309.0" y="67.3" font-size="11" text-anchor="start" fill="#191919" font-weight="400">multi-hop-entities</text>
+<circle cx="170.7" cy="65.2" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>bm25: median retrieval latency (ms, first call per query) 0.410, nDCG@5 0.989</title></circle>
+<text x="180.7" y="82.2" font-size="11" text-anchor="start" fill="#191919" font-weight="400">bm25</text>
+<circle cx="495.7" cy="66.5" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>hybrid-rrf: median retrieval latency (ms, first call per query) 1.66, nDCG@5 0.985</title></circle>
+<text x="505.7" y="96.5" font-size="11" text-anchor="start" fill="#191919" font-weight="400">hybrid-rrf</text>
+<circle cx="577.4" cy="66.5" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>hybrid-rerank-lexical: median retrieval latency (ms, first call per query) 1.97, nDCG@5 0.985</title></circle>
+<text x="587.4" y="109.5" font-size="11" text-anchor="start" fill="#191919" font-weight="400">hybrid-rerank-lexical</text>
+<circle cx="360.3" cy="66.5" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>graph: median retrieval latency (ms, first call per query) 1.14, nDCG@5 0.985</title></circle>
+<text x="370.3" y="122.5" font-size="11" text-anchor="start" fill="#191919" font-weight="400">graph</text>
+<circle cx="330.4" cy="76.8" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>dense-hashing: median retrieval latency (ms, first call per query) 1.02, nDCG@5 0.951</title></circle>
+<text x="340.4" y="145.8" font-size="11" text-anchor="start" fill="#191919" font-weight="400">dense-hashing</text>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="698" height="318" viewBox="0 0 698 318" role="img" aria-label="nDCG@5 by system (document level). ragforge-demo (all), n=32 queries, embedding ragforge/hashing-embedder, run demo-retrieval-quick-20270101" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
+<rect width="698" height="318" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-size="15" text-anchor="start" fill="#191919" font-weight="600">nDCG@5 by system (document level)</text>
+<text x="16.0" y="44.0" font-size="11" text-anchor="start" fill="#666666" font-weight="400">ragforge-demo (all), n=32 queries, embedding ragforge/hashing-embedder, run demo-retrieval-quick-20270101</text>
+<line x1="158.4" y1="62.0" x2="158.4" y2="278.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="158.4" y="294.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">0.000</text>
+<line x1="273.4" y1="62.0" x2="273.4" y2="278.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="273.4" y="294.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">0.250</text>
+<line x1="388.4" y1="62.0" x2="388.4" y2="278.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="388.4" y="294.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">0.500</text>
+<line x1="503.4" y1="62.0" x2="503.4" y2="278.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="503.4" y="294.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">0.750</text>
+<line x1="618.4" y1="62.0" x2="618.4" y2="278.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="618.4" y="294.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">1.00</text>
+<text x="388.4" y="312.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="400">nDCG@5 (0-1, higher is better)</text>
+<text x="148.4" y="83.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">bm25</text>
+<path d="M158.4,69.0 h451.1 q4.0,0 4.0,4.0 v12.0 q0,4.0 -4.0,4.0 h-451.1 z" fill="#257de0"><title>bm25 - nDCG@5: 0.989</title></path>
+<text x="619.5" y="85.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">0.989</text>
+<text x="148.4" y="119.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">dense-hashing</text>
+<path d="M158.4,105.0 h433.3 q4.0,0 4.0,4.0 v12.0 q0,4.0 -4.0,4.0 h-433.3 z" fill="#257de0"><title>dense-hashing - nDCG@5: 0.951</title></path>
+<text x="601.7" y="121.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">0.951</text>
+<text x="148.4" y="155.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">hybrid-rrf</text>
+<path d="M158.4,141.0 h449.1 q4.0,0 4.0,4.0 v12.0 q0,4.0 -4.0,4.0 h-449.1 z" fill="#257de0"><title>hybrid-rrf - nDCG@5: 0.985</title></path>
+<text x="617.5" y="157.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">0.985</text>
+<text x="148.4" y="191.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">hybrid-rerank-lexical</text>
+<path d="M158.4,177.0 h449.1 q4.0,0 4.0,4.0 v12.0 q0,4.0 -4.0,4.0 h-449.1 z" fill="#257de0"><title>hybrid-rerank-lexical - nDCG@5: 0.985</title></path>
+<text x="617.5" y="193.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">0.985</text>
+<text x="148.4" y="227.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">graph</text>
+<path d="M158.4,213.0 h449.1 q4.0,0 4.0,4.0 v12.0 q0,4.0 -4.0,4.0 h-449.1 z" fill="#257de0"><title>graph - nDCG@5: 0.985</title></path>
+<text x="617.5" y="229.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">0.985</text>
+<text x="148.4" y="263.0" font-size="12" text-anchor="end" fill="#191919" font-weight="400">multi-hop-entities</text>
+<path d="M158.4,249.0 h454.0 q4.0,0 4.0,4.0 v12.0 q0,4.0 -4.0,4.0 h-454.0 z" fill="#257de0"><title>multi-hop-entities - nDCG@5: 0.996</title></path>
+<text x="622.4" y="265.0" font-size="11" text-anchor="start" fill="#191919" font-weight="400">0.996</text>
+</svg>
