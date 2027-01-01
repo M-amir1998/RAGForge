@@ -31,6 +31,10 @@ generation:
   # model: qwen2.5:1.5b
   max_output_tokens: 256
 
+graph:
+  enabled: true                # needed by the "graph" strategy; costs memory on large corpora
+  max_hops: 1
+
 strategy:
   name: hybrid                 # see: ragforge strategies list
 

@@ -35,6 +35,7 @@ from ragforge.contracts.models import (
 from ragforge.contracts.protocols import Chunker, DenseIndex, Embedder, Filters, Strategy, Tokenizer
 from ragforge.contracts.runtime import Budget, CancellationToken, RunContext
 from ragforge.embedding.cache import CachedEmbedder
+from ragforge.graph import EvidenceGraph, RuleEntityExtractor
 from ragforge.grounding.support import LexicalSupportChecker
 from ragforge.indexing.bm25 import BM25Index
 from ragforge.indexing.corpus import CorpusIndex
@@ -124,6 +125,13 @@ class RAGPipeline:
             sparse_weight=config.retrieval.sparse_weight,
             dense_weight=config.retrieval.dense_weight,
         )
+        graph = None
+        if config.graph.enabled:
+            graph = EvidenceGraph(
+                RuleEntityExtractor(max_entities=config.graph.max_entities_per_chunk),
+                max_nodes=config.graph.max_nodes,
+            )
+            index.add_listener(graph)
         toolbox = Toolbox(
             config=config,
             index=index,
@@ -132,6 +140,7 @@ class RAGPipeline:
             generator=generator,
             support=LexicalSupportChecker(),
             reranker=reranker,
+            graph=graph,
         )
         pipeline = cls(config, toolbox, default_loaders())
         # Fail fast on an unknown strategy name or bad parameters.

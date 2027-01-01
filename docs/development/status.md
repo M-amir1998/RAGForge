@@ -31,7 +31,7 @@ actually run; see the date next to each.
 | M3 Baseline retrieval | done | BM25, exact dense, hashing test embedder, sentence-transformers adapter |
 | M4 Hybrid/advanced retrieval | done | RRF, lexical/MMR/cross-encoder rerankers, rewriting, context assembly |
 | M5 Grounded generation | done | extractive demo, Ollama, OpenAI-compatible, Transformers, replay; citations; abstention; budgets |
-| M6 Graph strategy | pending | |
+| M6 Graph strategy | done | rule-based entity/relation extraction, bounded traversal, `graph` strategy with ablation switch; LLM extraction and Neo4j deferred |
 | M7 Corrective/self/adaptive | pending | |
 | M8 Agentic/multi-hop | pending | |
 | M9 Evaluation harness | pending | |

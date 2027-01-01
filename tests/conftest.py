@@ -49,6 +49,7 @@ def make_config(tmp_path: Path) -> Callable[..., PipelineConfig]:
         data: dict[str, Any] = {
             "index": {"path": str(tmp_path / "index")},
             "chunking": {"strategy": "markdown", "chunk_tokens": 120, "overlap_tokens": 20},
+            "graph": {"enabled": True},
         }
         for key, value in sections.items():
             data[key] = {**data.get(key, {}), **value} if isinstance(value, dict) else value
@@ -76,6 +77,7 @@ def shared_pipeline(
         {
             "index": {"path": str(directory / "index")},
             "chunking": {"strategy": "markdown", "chunk_tokens": 120, "overlap_tokens": 20},
+            "graph": {"enabled": True},
         }
     )
     with RAGPipeline.from_config(config) as instance:

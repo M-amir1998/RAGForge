@@ -13,6 +13,7 @@ from ragforge.contracts.models import MetadataValue
 from ragforge.contracts.protocols import Strategy
 from ragforge.strategies import single_shot
 from ragforge.strategies.advanced import AdvancedParams, AdvancedStrategy
+from ragforge.strategies.graph import GraphParams, GraphStrategy
 from ragforge.strategies.single_shot import SingleShotStrategy
 
 
@@ -57,12 +58,20 @@ def _advanced(params: Mapping[str, MetadataValue]) -> Strategy:
         raise _bad_params("advanced", exc) from exc
 
 
+def _graph(params: Mapping[str, MetadataValue]) -> Strategy:
+    try:
+        return GraphStrategy(GraphParams.model_validate(dict(params)))
+    except ValidationError as exc:
+        raise _bad_params("graph", exc) from exc
+
+
 def _register_builtins() -> None:
     for name, factory in (
         ("naive", _naive),
         ("bm25", _bm25),
         ("hybrid", _hybrid),
         ("advanced", _advanced),
+        ("graph", _graph),
     ):
         if name not in registry.strategies:
             registry.strategies.register(name, factory)
@@ -88,6 +97,8 @@ def list_strategies() -> list[StrategyInfo]:
 __all__ = [
     "AdvancedParams",
     "AdvancedStrategy",
+    "GraphParams",
+    "GraphStrategy",
     "SingleShotStrategy",
     "StrategyInfo",
     "create_strategy",

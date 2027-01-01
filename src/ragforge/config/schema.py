@@ -142,8 +142,12 @@ class GenerationConfig(_Section):
 
 
 class GraphConfig(_Section):
+    """Evidence graph. Off by default: building it costs ingestion time and
+    memory, and only the ``graph`` strategy and the agentic graph tool use it."""
+
     enabled: bool = False
-    extractor: str = "rule"
+    #: Only the deterministic rule-based extractor is bundled.
+    extractor: Literal["rule"] = "rule"
     max_hops: int = Field(default=1, ge=0, le=4)
     max_neighbors_per_node: int = Field(default=8, ge=1, le=200)
     max_expanded_chunks: int = Field(default=12, ge=1, le=500)
