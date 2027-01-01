@@ -1,0 +1,40 @@
+# RAGForge pipeline configuration (schema version 1).
+#
+# This file runs fully offline: the "hashing" embedder and the "extractive"
+# generator are deterministic demo components, not real models. See the
+# comments below and docs/guides/getting-started.md for real-model settings.
+schema_version: 1
+
+index:
+  path: .ragforge/index        # relative to this file
+
+chunking:
+  strategy: markdown           # fixed | recursive | markdown | semantic
+  chunk_tokens: 120
+  overlap_tokens: 20
+
+embedding:
+  provider: hashing            # real model: sentence-transformers
+  # model: sentence-transformers/all-MiniLM-L6-v2
+  # revision: <commit hash>
+
+retrieval:
+  top_k: 5
+  candidate_k: 20
+  rrf_k: 60
+
+reranking:
+  provider: none               # none | lexical | mmr | cross-encoder
+
+generation:
+  provider: extractive         # real model: ollama | openai-compatible | transformers
+  # model: qwen2.5:1.5b
+  max_output_tokens: 256
+
+strategy:
+  name: hybrid                 # see: ragforge strategies list
+
+budget:
+  max_llm_calls: 8
+  max_retrieval_calls: 12
+  max_seconds: 120
