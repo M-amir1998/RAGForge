@@ -19,8 +19,8 @@ keywords = ["rag", "retrieval", "bm25", "hybrid-search", "evaluation", "llm", "c
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
+    # Only platforms the test suite has actually run on are listed.
     "Operating System :: Microsoft :: Windows",
-    "Operating System :: POSIX :: Linux",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",

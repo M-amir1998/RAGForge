@@ -100,15 +100,47 @@ MkDocs site, Grafana dashboard.
 
 ## Decisions that need the owner
 
-1. **Publication.** Nothing was uploaded to PyPI or TestPyPI and no tag or
-   GitHub release was created. To publish `0.1.0`:
-   set `__version__ = "0.1.0"` in `src/ragforge/_version.py`, add a
-   `## [0.1.0]` section to `CHANGELOG.md`, commit, `git tag v0.1.0`,
-   `python scripts/ci.py all`, `python scripts/check_release.py`, then
-   `python -m twine upload --repository testpypi dist/*` first and
-   `python -m twine upload dist/*` after checking the TestPyPI page. After a
-   real publication, test `pip install ragforge-amir` in a clean environment
-   and update the README install section.
+1. **Publication.** Nothing was uploaded to PyPI and no tag or GitHub
+   release was created. The order is: rehearse on TestPyPI, then release.
+
+   *Rehearsal on TestPyPI* (the development version, no tag, no version
+   change):
+
+   - TestPyPI accounts are separate from PyPI accounts. Create one with
+     two-factor authentication and an API token. The first upload of a new
+     project needs an account-wide token; replace it with a project-scoped
+     token afterwards.
+   - Keep the token out of the repository, the shell history and any chat.
+     Put it in `%USERPROFILE%\.pypirc` (`~/.pypirc` elsewhere):
+
+     ```ini
+     [testpypi]
+     username = __token__
+     password = <the token>
+     ```
+
+   - From a clean tree: `python scripts/ci.py all`, then
+     `python -m twine upload --non-interactive --repository testpypi dist/*`.
+     A file name can never be uploaded twice, also not after deleting it, so
+     a second attempt needs a new version (`0.1.0.dev1`).
+   - Check the page at `https://test.pypi.org/project/ragforge-amir/`, then
+     install in a fresh environment. TestPyPI hosts unrelated uploads under
+     the names of real packages, so take the dependencies from PyPI and only
+     this package from TestPyPI:
+
+     ```console
+     pip install "numpy>=1.26" "pydantic>=2.6,<3" "PyYAML>=6.0"
+     pip install --no-deps -i https://test.pypi.org/simple/ ragforge-amir==0.1.0.dev0
+     ragforge init -d demo
+     ```
+
+   *Release `0.1.0` on PyPI* (needs a separate owner decision): set
+   `__version__ = "0.1.0"` in `src/ragforge/_version.py`, add a `## [0.1.0]`
+   section to `CHANGELOG.md`, commit, `python scripts/ci.py all`,
+   `git tag v0.1.0`, `python scripts/check_release.py` (it refuses
+   development versions and untagged commits by design),
+   `python -m twine upload dist/*`. Then test `pip install ragforge-amir` in
+   a clean environment and update the README install section.
 2. **Distribution name.** `ragforge-amir` was free on PyPI on 2027-01-01 and
    is not reserved. Another name needs a change in `pyproject.toml`, the
    error message in `MissingExtraError` and the docs.

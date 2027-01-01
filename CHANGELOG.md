@@ -54,6 +54,13 @@ First development series (`0.1.0.dev0`). Not published to PyPI.
   install the wheel and sdist into clean environments; regression tests for
   defects found during development.
 
+### Changed
+
+- README links and chart images are absolute URLs, so they work on a
+  package index page.
+- The `Operating System :: POSIX :: Linux` classifier is gone until the test
+  suite has run on Linux.
+
 ### Known limitations
 
 - Ollama, local Transformers and OpenAI-compatible backends are tested

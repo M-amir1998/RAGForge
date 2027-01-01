@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -161,6 +162,11 @@ def test_metadata_is_valid_and_names_the_right_distribution(artifacts: dict[str,
         if line.startswith("Provides-Extra:")
     }
     assert provided == EXTRAS
+    description = metadata.split("\n\n", 1)[1]
+    targets = re.findall(r"\]\(([^)\s]+)\)", description)
+    assert targets  # the README is the long description
+    assert all(t.startswith(("https://", "#")) for t in targets)  # none relative
+    assert "POSIX :: Linux" not in metadata  # never run there, so not claimed
     assert artifacts["wheel"].name.startswith("ragforge_amir-")
     assert artifacts["wheel"].name.endswith("-py3-none-any.whl")
 

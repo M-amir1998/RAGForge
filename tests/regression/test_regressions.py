@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -129,3 +130,13 @@ def test_there_is_a_preset_for_each_of_the_nine_strategies() -> None:
         "naive", "hybrid", "advanced", "graph", "corrective",
         "self-eval", "adaptive", "agentic", "multi-hop",
     }  # fmt: skip
+
+
+def test_readme_links_are_absolute_so_they_work_on_a_package_index() -> None:
+    # A package index renders the README away from the repository, where a
+    # relative link is dead and a relative image is not shown.
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    targets = re.findall(r"\]\(([^)\s]+)\)", readme)
+    assert len(targets) > 20
+    relative = [t for t in targets if not t.startswith(("https://", "#", "mailto:"))]
+    assert relative == []
