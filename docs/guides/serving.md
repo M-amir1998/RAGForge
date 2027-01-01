@@ -89,7 +89,8 @@ the `X-Request-ID` response header:
 - A request that exceeds `RAGFORGE_SERVE_TIMEOUT` seconds (default 120) gets
   `504`. Its run is cancelled cooperatively: it stops at the next budget
   check. A model call that is already in flight finishes first, bounded by
-  `generation.timeout_seconds`.
+  `generation.timeout_seconds`, and the request keeps occupying its slot
+  until then, so timed-out requests cannot exceed the concurrency limit.
 - On shutdown the service stops accepting work, lets running queries finish
   and then closes the pipeline.
 - Use one worker process. Every worker would load its own copy of the models

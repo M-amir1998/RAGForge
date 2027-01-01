@@ -1,0 +1,73 @@
+# On/off ablations on the HotpotQA sample, replayed from the Haiku recording.
+#
+# Each pair runs a strategy with its distinctive mechanism on and off. With
+# the mechanism off, the strategy issues exactly the prompt of plain hybrid
+# retrieval, so this configuration needs no model responses beyond those
+# recorded for hotpotqa-strategies.yaml. Run from the root of a clone:
+#
+#   ragforge benchmark run --config configs/benchmarks/hotpotqa-ablations.yaml
+schema_version: 1
+name: hotpotqa-ablations
+description: >-
+  Mechanism on/off pairs (graph expansion, correction, self-check, routing,
+  multi-hop iteration) on the seeded 20-question HotpotQA sample, replayed
+  from recorded Claude Haiku responses.
+mode: answer
+dataset:
+  name: hotpotqa
+  max_queries: 20
+  seed: 7
+pipeline:
+  chunking: {strategy: recursive, chunk_tokens: 200, overlap_tokens: 20}
+  embedding:
+    provider: sentence-transformers
+    model: sentence-transformers/all-MiniLM-L6-v2
+    revision: 1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+    batch_size: 16
+    threads: 4
+  retrieval: {top_k: 4, candidate_k: 20}
+  context: {max_evidence_tokens: 700, max_evidence_items: 4}
+  graph: {enabled: true, max_hops: 1}
+  generation:
+    provider: replay
+    model: claude-haiku (Claude Code subagent)
+    replay_path: benchmarks/recordings/hotpotqa-haiku.jsonl
+    max_output_tokens: 160
+  budget: {max_llm_calls: 8, max_retrieval_calls: 12, max_seconds: 300}
+index_cache: .ragforge/index-cache
+baseline: hybrid
+systems:
+  - {name: hybrid, strategy: hybrid}
+  - {name: graph-on, strategy: graph}
+  - name: graph-off
+    description: same seeds, no graph expansion
+    strategy: graph
+    params: {expand: false}
+  - name: corrective-on
+    strategy: corrective
+    params: {grader: llm}
+  - name: corrective-off
+    description: retrieval is graded but never corrected
+    strategy: corrective
+    params: {grader: llm, correct: false}
+  - name: self-check-on
+    strategy: self-eval
+    params: {verifier: llm}
+  - name: self-check-off
+    description: the draft is returned unchecked
+    strategy: self-eval
+    params: {check: false}
+  - name: adaptive-routing
+    strategy: adaptive
+    params: {router: llm, decompose: llm}
+  - name: fixed-single-step
+    description: every question forced onto the single-step route
+    strategy: adaptive
+    params: {force: single_step}
+  - name: multi-hop-on
+    strategy: multi-hop
+    params: {decompose: llm}
+  - name: multi-hop-off
+    description: single retrieval with the original question
+    strategy: multi-hop
+    params: {iterate: false}

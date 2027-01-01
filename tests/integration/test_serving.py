@@ -219,8 +219,16 @@ def test_slow_queries_time_out_and_are_cancelled(make_client: Callable[..., Test
     client.pipeline.toolbox.generator = ScriptedGenerator({"answer": slow})  # type: ignore[attr-defined]
     response = client.post("/v1/query", json={"question": QUESTION})
     assert (response.status_code, response.json()["error"]["code"]) == (504, "timeout")
+    # The worker is still inside the (slow) model call: its slot stays taken,
+    # so timed-out requests cannot pile up beyond the concurrency limit.
+    assert client.get("/readyz").json()["in_flight"] == 1
     release.set()
     assert finished.wait(timeout=10)
+    for _ in range(200):
+        if client.get("/readyz").json()["in_flight"] == 0:
+            break
+        finished.wait(timeout=0.01)
+    assert client.get("/readyz").json()["in_flight"] == 0
     assert client.get("/healthz").status_code == 200
 
 

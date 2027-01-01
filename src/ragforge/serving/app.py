@@ -228,34 +228,37 @@ def create_app(
             state["in_flight"] += 1
         token = CancellationToken()
         loop = asyncio.get_running_loop()
+
+        def release(_: object) -> None:
+            # The slot is freed when the worker thread really finishes, not when
+            # the HTTP request ends: after a timeout the thread may still be
+            # inside a model call, and it must keep counting against the limit.
+            with state_lock:
+                state["in_flight"] -= 1
+
+        future = loop.run_in_executor(
+            executor,
+            lambda: pipeline.ask(
+                payload.question,
+                strategy=payload.strategy,
+                params=payload.params or None,
+                cancellation=token,
+            ),
+        )
+        future.add_done_callback(release)
         try:
-            future = loop.run_in_executor(
-                executor,
-                lambda: pipeline.ask(
-                    payload.question,
-                    strategy=payload.strategy,
-                    params=payload.params or None,
-                    cancellation=token,
-                ),
-            )
-            try:
-                result = await asyncio.wait_for(asyncio.shield(future), settings.request_timeout)
-            except TimeoutError:
-                token.cancel()  # the worker stops at its next budget check
-                return _error("timeout", "the query did not finish in time", request_id, 504)
-            except asyncio.CancelledError:
-                token.cancel()  # client disconnected or server shutting down
-                raise
-        except (ValueError, LimitExceededError) as exc:
-            return _error("invalid_request", str(exc), request_id, 400)
-        except (ConfigError, StrategyError) as exc:
+            result = await asyncio.wait_for(asyncio.shield(future), settings.request_timeout)
+        except TimeoutError:
+            token.cancel()  # the worker stops at its next budget check
+            return _error("timeout", "the query did not finish in time", request_id, 504)
+        except asyncio.CancelledError:
+            token.cancel()  # client disconnected or server shutting down
+            raise
+        except (ValueError, LimitExceededError, ConfigError, StrategyError) as exc:
             return _error("invalid_request", str(exc), request_id, 400)
         except RAGForgeError as exc:
             logger.warning("query failed (request %s): %s", request_id, type(exc).__name__)
             return _error("query_failed", f"{type(exc).__name__}: {exc}", request_id, 500)
-        finally:
-            with state_lock:
-                state["in_flight"] -= 1
         for observer in observers:
             try:
                 observer(result)
