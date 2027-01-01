@@ -294,7 +294,7 @@ def test_model_critic_is_used_when_configured(pipeline: RAGPipeline) -> None:
     )
     pipeline.toolbox.generator = generator
     result = pipeline.ask(ANSWERABLE, strategy="self-eval", params={"verifier": "llm"})
-    assert generator.purposes() == ["answer", "verify", "revise", "verify", "verify"]
+    assert generator.purposes() == ["answer", "verify", "revise", "verify"]  # no repeated check
     assert result.status is AnswerStatus.ANSWERED
     assert result.quality.support_method == "llm-judge:scripted"
     assert create_strategy("self-eval", {"verifier": "llm"}).llm_steps == (

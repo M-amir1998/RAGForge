@@ -132,7 +132,7 @@ class SelfEvaluatingStrategy:
             report = self._check(draft, checker, ctx, revisions)
 
         if report.score >= self.params.min_support:
-            return finish_draft(question, self.name, draft, toolbox, ctx, support=checker)
+            return finish_draft(question, self.name, draft, toolbox, ctx, support_report=report)
 
         pruned = self._prune(draft, report)
         ctx.event(

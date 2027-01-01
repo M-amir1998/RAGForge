@@ -41,7 +41,8 @@ def l2_normalize(vectors: Matrix) -> Matrix:
     """Scale rows to unit length; all-zero rows are left as zeros."""
     norms = np.linalg.norm(vectors, axis=1, keepdims=True)
     norms[norms == 0.0] = 1.0
-    return (vectors / norms).astype(np.float32, copy=False)
+    normalized: Matrix = (vectors / norms).astype(np.float32, copy=False)
+    return normalized
 
 
 class NumpyDenseIndex:

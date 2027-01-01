@@ -23,7 +23,7 @@ from ragforge.grounding.citations import (
     build_citations,
     parse_answer,
 )
-from ragforge.grounding.support import SupportChecker
+from ragforge.grounding.support import SupportChecker, SupportReport
 from ragforge.orchestration.toolbox import Toolbox
 
 #: Reasons used in ``AnswerResult.reason`` when a run does not fully answer.
@@ -140,6 +140,7 @@ def finish_draft(
     ctx: RunContext,
     *,
     support: SupportChecker | None = None,
+    support_report: SupportReport | None = None,
     retrieval_grade: str | None = None,
     termination: str = "completed",
     partial_reason: str | None = None,
@@ -151,6 +152,9 @@ def finish_draft(
       is never reported as grounded).
     * ``partial_reason`` forces ``PARTIAL`` for runs that answered but hit a
       limit or failed a check.
+
+    Pass ``support_report`` when the strategy has already checked this exact
+    draft, so the check (possibly a model call) is not repeated.
     """
     parsed = draft.parsed
     if parsed.abstained:
@@ -171,7 +175,8 @@ def finish_draft(
         *report.issues,
         *(f"{label}: label not in evidence" for label in parsed.unknown_labels),
     ]
-    support_report = (support or toolbox.support).check(parsed.text, draft.evidence)
+    if support_report is None:
+        support_report = (support or toolbox.support).check(parsed.text, draft.evidence)
     quality = QualitySignals(
         citation_integrity=not issues,
         citation_issues=tuple(issues),
