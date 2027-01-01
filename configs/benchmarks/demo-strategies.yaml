@@ -1,0 +1,33 @@
+# All strategies end to end on the bundled demo corpus, fully offline.
+#
+# Uses the extractive demo generator and the hashing test embedder. The run
+# checks plumbing (citations, abstention, bounded control flow, routing) and
+# produces a complete report; its answer-quality numbers describe the demo
+# components, not a language model.
+#
+#   ragforge benchmark run --config configs/benchmarks/demo-strategies.yaml
+schema_version: 1
+name: demo-strategies
+description: >-
+  The nine strategies plus the BM25 baseline on the bundled synthetic corpus
+  with deterministic demo components (no language model).
+mode: answer
+dataset:
+  name: demo
+pipeline:
+  chunking: {strategy: markdown, chunk_tokens: 120, overlap_tokens: 20}
+  embedding: {provider: hashing, dimension: 384}
+  generation: {provider: extractive}
+  graph: {enabled: true}
+baseline: hybrid
+systems:
+  - {name: bm25, strategy: bm25}
+  - {name: naive, strategy: naive}
+  - {name: hybrid, strategy: hybrid}
+  - {name: advanced, strategy: advanced}
+  - {name: graph, strategy: graph}
+  - {name: corrective, strategy: corrective}
+  - {name: self-eval, strategy: self-eval}
+  - {name: adaptive, strategy: adaptive}
+  - {name: agentic, strategy: agentic}
+  - {name: multi-hop, strategy: multi-hop}

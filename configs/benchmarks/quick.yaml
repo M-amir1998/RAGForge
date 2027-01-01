@@ -1,0 +1,41 @@
+# Quick offline retrieval benchmark on the bundled demo corpus.
+#
+# Runs in a few seconds without network, models or API keys. The "hashing"
+# embedder is a deterministic test component, so the dense and hybrid numbers
+# here are regression fixtures, not evidence about real embedding models.
+#
+#   ragforge benchmark run --config configs/benchmarks/quick.yaml
+schema_version: 1
+name: demo-retrieval-quick
+description: >-
+  First-stage retrievers and the reranked advanced strategy on the bundled
+  synthetic corpus, with the deterministic hashing test embedder.
+mode: retrieval
+dataset:
+  name: demo
+pipeline:
+  chunking: {strategy: markdown, chunk_tokens: 120, overlap_tokens: 20}
+  embedding: {provider: hashing, dimension: 384}
+  graph: {enabled: true}
+k_values: [1, 3, 5]
+retrieval_depth: 20
+latency_repeats: 2
+baseline: bm25
+systems:
+  - name: bm25
+    retriever: bm25
+  - name: dense-hashing
+    description: exact cosine over hashing test embeddings
+    retriever: dense
+  - name: hybrid-rrf
+    retriever: hybrid
+  - name: hybrid-rerank-lexical
+    description: hybrid candidates reordered by the lexical reranker
+    strategy: advanced
+    params: {rewrite: none, rerank: lexical, parent_expansion: false}
+  - name: graph
+    strategy: graph
+  - name: multi-hop-entities
+    description: rule decomposition with entity bridging (no model call)
+    strategy: multi-hop
+    params: {bridge: entities}
