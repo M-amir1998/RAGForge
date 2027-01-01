@@ -1,0 +1,22 @@
+# Strategy preset: adaptive
+# Route to no retrieval, single-step or multi-hop retrieval.
+#
+# Offline by default (hashing test embedder, extractive demo generator).
+# Replace the embedding and generation sections for real models; options
+# marked "llm" in docs/guides/configuration.md need a real generator.
+#
+#   ragforge ingest --config configs/strategies/adaptive.yaml --input <documents>
+#   ragforge ask    --config configs/strategies/adaptive.yaml "<question>"
+schema_version: 1
+
+index:
+  path: ../../.ragforge/index        # shared by all presets in this directory
+
+chunking:
+  strategy: markdown
+  chunk_tokens: 120
+  overlap_tokens: 20
+
+strategy:
+  name: adaptive
+  params: {router: heuristic, allow_no_retrieval: true, decompose: rule}

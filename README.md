@@ -355,8 +355,8 @@ Details: [SECURITY.md](SECURITY.md).
 
 | Environment | What was run | Result |
 |---|---|---|
-| Windows 11, Python 3.12.13 | lint, strict type check, offline suite (510 tests), opt-in real-model tests (2), packaging tests (6: wheel and sdist built, checked and installed into clean environments), benchmarks | passed |
-| Windows 11, Python 3.11.15 | strict type check, offline suite (510 tests) | passed |
+| Windows 11, Python 3.12.13 | lint, strict type check, offline suite (523 tests), opt-in real-model tests (2), packaging tests (6: wheel and sdist built, checked and installed into clean environments), benchmarks | passed |
+| Windows 11, Python 3.11.15 | strict type check, offline suite (523 tests) | passed |
 | Linux, macOS | nothing | **unverified** |
 | Jenkins | the `Jenkinsfile` has not been executed (no Jenkins on the development machine); its stages were run locally through `scripts/ci.py` | not executed |
 | Docker | `deploy/` files were not built or started | not executed |

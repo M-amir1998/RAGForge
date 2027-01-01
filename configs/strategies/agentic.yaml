@@ -1,0 +1,25 @@
+# Strategy preset: agentic
+# Plan-act-observe loop over allowlisted read-only tools.
+#
+# Offline by default (hashing test embedder, extractive demo generator).
+# Replace the embedding and generation sections for real models; options
+# marked "llm" in docs/guides/configuration.md need a real generator.
+#
+#   ragforge ingest --config configs/strategies/agentic.yaml --input <documents>
+#   ragforge ask    --config configs/strategies/agentic.yaml "<question>"
+schema_version: 1
+
+index:
+  path: ../../.ragforge/index        # shared by all presets in this directory
+
+chunking:
+  strategy: markdown
+  chunk_tokens: 120
+  overlap_tokens: 20
+
+graph:
+  enabled: true        # lets the agent use the expand_graph tool
+
+strategy:
+  name: agentic
+  params: {planner: rule, max_steps: 10}

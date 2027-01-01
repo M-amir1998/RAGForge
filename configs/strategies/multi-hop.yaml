@@ -1,0 +1,22 @@
+# Strategy preset: multi-hop
+# Decompose into linked sub-questions and retrieve per hop.
+#
+# Offline by default (hashing test embedder, extractive demo generator).
+# Replace the embedding and generation sections for real models; options
+# marked "llm" in docs/guides/configuration.md need a real generator.
+#
+#   ragforge ingest --config configs/strategies/multi-hop.yaml --input <documents>
+#   ragforge ask    --config configs/strategies/multi-hop.yaml "<question>"
+schema_version: 1
+
+index:
+  path: ../../.ragforge/index        # shared by all presets in this directory
+
+chunking:
+  strategy: markdown
+  chunk_tokens: 120
+  overlap_tokens: 20
+
+strategy:
+  name: multi-hop
+  params: {decompose: rule, bridge: answer, max_hops: 3, per_hop_k: 3}

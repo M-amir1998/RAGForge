@@ -1,0 +1,22 @@
+# Strategy preset: hybrid
+# BM25 and dense retrieval fused with Reciprocal Rank Fusion.
+#
+# Offline by default (hashing test embedder, extractive demo generator).
+# Replace the embedding and generation sections for real models; options
+# marked "llm" in docs/guides/configuration.md need a real generator.
+#
+#   ragforge ingest --config configs/strategies/hybrid.yaml --input <documents>
+#   ragforge ask    --config configs/strategies/hybrid.yaml "<question>"
+schema_version: 1
+
+index:
+  path: ../../.ragforge/index        # shared by all presets in this directory
+
+chunking:
+  strategy: markdown
+  chunk_tokens: 120
+  overlap_tokens: 20
+
+strategy:
+  name: hybrid
+  params: {}

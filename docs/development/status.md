@@ -49,8 +49,8 @@ Run on 2027-01-01 on the machine above.
 |---|---|---|
 | Format and lint | `python scripts/ci.py lint` | passed |
 | Types | `python scripts/ci.py types` (mypy strict, 91 source files) | passed on 3.12 and 3.11 |
-| Tests, Python 3.12.13 | `python scripts/ci.py test` | 510 passed, 0 failed, 0 skipped; 8 opt-in tests deselected; line+branch coverage 95% |
-| Tests, Python 3.11.15 | `python -m pytest` in a separate 3.11 environment | 510 passed, 0 failed, 0 skipped |
+| Tests, Python 3.12.13 | `python scripts/ci.py test` | 523 passed, 0 failed, 0 skipped; 8 opt-in tests deselected; line+branch coverage 95% |
+| Tests, Python 3.11.15 | `python -m pytest` in a separate 3.11 environment | 523 passed, 0 failed, 0 skipped |
 | Real-model tests | `pytest -m real_model` | 2 passed (pinned `all-MiniLM-L6-v2` and `ms-marco-MiniLM-L6-v2` checkpoints) |
 | Packaging | `python scripts/ci.py build package` | wheel and sdist built, `twine check` passed, 6 packaging tests passed (metadata, archive contents, wheel install, sdist install, light extras, each in a clean environment outside the repository) |
 | Git-URL install | `pip install "ragforge-amir @ git+https://github.com/M-amir1998/RAGForge.git"` in a fresh venv, then the README demo | worked (commit `4780f6d`) |

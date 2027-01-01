@@ -7,6 +7,7 @@ future releases migrate or refuse old files explicitly.
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Any, Literal
 
@@ -226,7 +227,10 @@ class PipelineConfig(_Section):
             if value is None:
                 return None
             candidate = Path(value)
-            return str(candidate if candidate.is_absolute() else (base / candidate))
+            if candidate.is_absolute():
+                return str(candidate)
+            # Collapse ".." segments so the same directory always has one spelling.
+            return os.path.normpath(base / candidate)
 
         qdrant = self.index.qdrant.model_copy(update={"path": anchor(self.index.qdrant.path)})
         index = self.index.model_copy(update={"path": anchor(self.index.path), "qdrant": qdrant})
