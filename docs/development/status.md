@@ -53,7 +53,8 @@ Run on 2027-01-01 on the machine above.
 | Tests, Python 3.11.15 | `python -m pytest` in a separate 3.11 environment | 524 passed, 0 failed, 0 skipped |
 | Real-model tests | `pytest -m real_model` | 2 passed (pinned `all-MiniLM-L6-v2` and `ms-marco-MiniLM-L6-v2` checkpoints) |
 | Packaging | `python scripts/ci.py build package` | wheel and sdist built, `twine check` passed, 6 packaging tests passed (metadata, archive contents, wheel install, sdist install, light extras, each in a clean environment outside the repository) |
-| Git-URL install | `pip install "ragforge-amir @ git+https://github.com/M-amir1998/RAGForge.git"` in a fresh venv, then the README demo | worked (commit `4780f6d`) |
+| Git-URL install | `pip install "ragforge-amir @ git+https://github.com/M-amir1998/RAGForge.git"` in a fresh venv, then the README demo | worked (commits `4780f6d` and `c9c08d6`) |
+| Wheel with `embeddings` extra | `pip install "dist/ragforge_amir-0.1.0.dev0-py3-none-any.whl[embeddings]"` in a fresh venv, then ingest and dense retrieval with the pinned MiniLM checkpoint | worked |
 | Contributor install | `pip install -c constraints/dev.txt -e ".[dev,serve,pdf,qdrant,telemetry,eval]"` in a fresh venv, then lint, types, tests | installed; 523 passed |
 | HTTP service as a process | `ragforge serve` on loopback with `RAGFORGE_API_TOKEN` set: `/healthz`, `/readyz`, 401 without token, query with token, `/metrics`, `examples/http_client.py`; stopped afterwards | worked |
 | Repository hygiene | `python scripts/ci.py secrets` | passed |
@@ -105,9 +106,10 @@ the Haiku recording with no additional model responses.
 
 | Item | Size |
 |---|---|
-| `.venv` with all extras including PyTorch | about 1.1 GB |
+| `.venv` with all extras including PyTorch | about 1.2 GB |
 | Hugging Face checkpoints (2 models) | about 180 MB |
-| Datasets in `.ragforge/data` | 33 MB (SciFact zip and extracted files, HotpotQA parquet) |
-| Benchmark index cache in `.ragforge/index-cache` | about 36 MB per corpus |
+| Datasets and benchmark indexes in `.ragforge/` | 72 MB (SciFact, HotpotQA parquet, two cached indexes) |
+| Run directories in `runs/` | 3.5 MB |
+| Built artifacts in `dist/` | 0.5 MB |
 
 No containers, services or system-level installs were created.
